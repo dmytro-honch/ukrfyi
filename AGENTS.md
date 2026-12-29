@@ -12,7 +12,7 @@ React and TypeScript, static frontend, data in JSON files, deployed to GitHub Pa
 - The app is static and its data lives in JSON files in this repo; do not add a database or app backend.
 - Never put tokens or secrets in the frontend or the repo; everything deployed is public.
 - Historical content (events, dates, descriptions) comes from verified authors. Never invent or alter it; use clearly fake placeholders when code needs sample data.
-- The Part 2 form sends data to an intake service (Discord bot or Cloudflare, not chosen yet) that validates it, holds the GitHub token and opens a PR for the maintainer to approve.
+- The Part 2 form sends data to an intake service (Discord bot or Cloudflare, not chosen yet) that validates it, holds the GitHub token and opens a PR into a translation branch (for example `translate`, not `main`). Content reaches `main` only after the maintainer translates and approves it.
 
 ## Where things are
 
