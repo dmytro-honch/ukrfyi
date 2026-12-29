@@ -107,7 +107,7 @@ Arrows point from a part to what it uses, except the one marked "writes". `share
 
 - **Binds:** E01, E03, E04, E05
 - **Prevents:** Translations, dates and shapes of one event drifting apart in separate files.
-- **Rule:** One file holds everything about one event except its image files: type, dates, map shapes, dated entries and the texts in every supported language. A submission needs only the Ukrainian texts; a merge needs all languages (AD-11). The form, the pull request and the site build all use this format.
+- **Rule:** One file holds everything about one event except its image files: types, dates, map shapes, dated entries and the texts in every supported language. A submission needs only the Ukrainian texts; a merge needs all languages (AD-11). The form, the pull request and the site build all use this format.
 
 ### AD-6 — The build splits content by era
 

@@ -11,6 +11,7 @@ sources:
   - ../../../arch-spine-chrono-map/arch-spine-chrono-map.md
   - ../../../../../design/figma/README.md
   - ../../../../../design/figma/tokens/view.css
+  - ../../../../../design/mobile/README.md
 ---
 
 # E01 Map with Events
@@ -53,7 +54,7 @@ Values below are fake test content. The example shows one language where the fil
 ```json
 {
   "id": "test-event",
-  "type": "social",
+  "types": ["social", "economy"],
   "start": { "date": "1600", "approximate": true },
   "end": { "date": "1700-05-01" },
   "title": { "uk": "Тестова подія" },
@@ -70,16 +71,17 @@ Values below are fake test content. The example shows one language where the fil
 }
 ```
 
+- `types` holds one or more different types. Their order matters: it decides the event's colour (AD-18).
 - An event without `end` continues to the present.
 - The first shape starts on the event's start date.
 - `softness` is 0 to 4: 0 is a sharp border line, 4 is a very blurred edge. The author sets it for each area.
 - `description` and `text` are plain Markdown without HTML.
 
-| `type` | Meaning | Colour |
+| Type | Meaning | Colour |
 |---|---|---|
 | `science`, `culture`, `military`, `social`, `economy`, `people` | The six types in the design | `--color-event-*` in the design |
-| `state` | A state, such as the Hetmanate | Teal, `#00d5c8` |
-| `context` | Map-only: a neighbouring state | Grey, `#9aa4b2` |
+| `state` | A state, such as the Hetmanate. Always the only type of its event | Teal, `#00d5c8` |
+| `context` | Map-only: a neighbouring state. Always the only type of its event | Grey, `#9aa4b2` |
 
 A `context` event has a title, dates and shapes, and no description, entries or images.
 
@@ -87,13 +89,13 @@ A `context` event has a title, dates and shapes, and no description, entries or 
 
 | File | Contents | Loaded |
 |---|---|---|
-| `data/<lang>/eras/<era>.json` | For each event of the era: ID, type, dates, title and shapes | When the era opens |
+| `data/<lang>/eras/<era>.json` | For each event of the era: ID, types, dates, title and shapes | When the era opens |
 | `data/<lang>/events/<id>.json` | Description, entries, images and sources | When the visitor opens the event |
 | `<lang>/events/<id>/index.html` | Title and description for link previews; starts the app | When the visitor follows a link |
 
 ### Shared functions
 
-`shared` exports the event format with its validation, the era list, and functions that parse and compare dates, find the step for a date, decide whether an event overlaps a step, and pick the shape and the entries for a step. E02, E03 and E05 use these functions and do not write their own.
+`shared` exports the event format with its validation, the era list, and functions that parse and compare dates, find the step for a date, decide whether an event overlaps a step, pick the shape and the entries for a step, and pick the colour of an event for the current filters. E02, E03 and E05 use these functions and do not write their own.
 
 ## Data schema and migrations
 
@@ -102,7 +104,9 @@ Git holds the event files, so there is no database and no migration at the start
 Validation rejects a file when:
 
 - The ID differs from the file name or is already used.
-- The type is unknown, or a `context` event has article content.
+- `types` is empty, or holds an unknown or repeated type.
+- `state` or `context` stands next to another type.
+- A `context` event has article content.
 - The end is before the start, or a shape or entry lies outside the event's dates.
 - A shape has no point, an area is not a valid polygon, or `softness` is not a whole number from 0 to 4.
 - A text or caption lacks one of the three languages. Submissions skip this check (AD-11).
@@ -132,9 +136,12 @@ What the visitor sees for a selected date and the step that follows it:
 
 | Part | Rule |
 |---|---|
-| Events on the map | Every event that overlaps the step |
-| Shape of an event | The latest shape that starts before the step ends. It replaces the earlier shape completely |
+| Events on the map | Every event that overlaps the step. With an event selected, only that event and the neighbouring states that overlap the step |
+| Shape of an event, including a neighbouring state | The latest shape that starts before the step ends. It replaces the earlier shape completely |
 | Article of the selected event | Every entry that overlaps the step, in date order. With no such entry, the general description |
+| Colour of an event | The colour of its first type that the filters do not hide (AD-18) |
+| Closing the article | Clears the selection and removes the event from the URL |
+| Link to an event without a date | The step that contains the event's start. A date in the link always wins |
 | Labels | States and neighbouring states always show their title. Other events show it on hover or when selected |
 | Several events under one click | The point nearest the click wins, then the smallest area |
 
@@ -165,7 +172,15 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 - **Binds:** E01, E02, E03, E05
 - **Prevents:** Epics recognising states or map-only events in different ways.
-- **Rule:** The type `state` marks a state and behaves like any other event, including its own filter option. The type `context` marks a map-only event (AD-4). No other field changes how an event is listed or shown.
+- **Rule:** The type `state` marks a state. A state behaves like any other event, including its own filter option. The type `context` marks a map-only event (AD-4). An event with the type `state` or `context` has no other type. No other field changes how an event is listed or shown.
+- **Why:** With a second type, a state would stay on the map after the visitor hides states, in the colour of an ordinary event. A battle or a reform of a state is its own event with its own types. Validation can allow combinations later without changing existing files; forbidding them later would mean editing files.
+
+### AD-18 — The first type that the filters show gives the colour
+
+- **Binds:** E01, E02, E03, E05
+- **Prevents:** The map, the list and the timeline showing one event in different colours.
+- **Rule:** A filter hides an event only when it hides every type of the event. One function in `shared` takes the event's types and the hidden types, and returns the first type that is not hidden. The map, the list, the timeline and the selected date take the event's colour from this function. The function never reorders `types`; the author sets the order.
+- **Why:** Until E03 adds filters, no type is hidden, so the first type gives the colour.
 
 ## Stack
 
@@ -175,7 +190,7 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 ## Spine impact and deferred
 
-- **Spine impact:** none of its decisions change. Its contract index can point to this document for the event file, the generated files and the date rules.
+- **Spine impact:** no decision changes its meaning. AD-5 now says "types". The spine's contract index can point to this document for the event file, the generated files and the date rules.
 - **Deferred to the build of E01:** exact edge widths, line widths and zoom limits; how the territory file is cut at the coast; which cities show at which zoom.
 - **First deployment:** the site at `ukr.fyi` shows the fake test events under a visible "test data" notice and asks search engines not to index it. Both go away when real content arrives.
 - **Kept as is:** the base map shows modern water, including the 20th-century Dnipro reservoirs, at every date.

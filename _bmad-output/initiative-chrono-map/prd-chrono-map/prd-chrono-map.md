@@ -2,7 +2,7 @@
 title: "Chronological Map of Ukraine"
 template: prd
 label: "Initiative PRD"
-version: 1.8.0
+version: 1.9.0
 status: final
 created: "2026-12-28"
 updated: "2026-12-29"
@@ -153,13 +153,13 @@ Saved for this epic:
 - An event shows as a point, or as a point with an area. When there is no newer data for a date, the map keeps the older data. When there is an update, the map shows the update.
 - With an event selected, an article on the right describes it at the selected date. If there is no data for that date, it shows the general information about the event.
 - A state is an event: its borders, description and main changes follow the selected date.
-- Map-only events show on the map and cannot be selected.
+- Map-only events show on the map and cannot be selected. Their borders follow the selected date, also while an event is selected.
 - States and neighbouring states always show their name on the map. Other events show it on hover or when selected.
 - An article can contain images, each with a caption, an author, a source and a license.
 - Opening an event selects it, and closing its article clears the selection: its span leaves the timeline and the map again shows everything at the selected date.
 - A close button (✕) in the article's header closes it on every screen size. The header stays visible while the text scrolls. `Esc` also closes the article. Clicking an empty part of the map does not.
 - Picking an event that does not exist at the selected date moves the selected date to the timeline step that contains the event's start. With a 10-year step, an event that starts in 1648 moves the date to 1640.
-- While an event is selected, the map hides the other events and shows an "Unselect" button ("Зняти вибір") near the bottom of its visible part, on every screen size. The button, or clicking the selected event on the map again, clears the selection and closes the article.
+- While an event is selected, the map hides the other events, except neighbouring states, and shows an "Unselect" button ("Зняти вибір") near the bottom of its visible part, on every screen size. The button, or clicking the selected event on the map again, clears the selection and closes the article.
 - An event has the colour of its first type that the filters do not hide.
 - On a phone the article opens as a panel at the bottom, collapsed to its title, date and first lines. A button (⌃ / ⌄) or a tap on the header expands and collapses it; there are no swipe gestures. The browser's Back button closes the article.
 - On a phone the date buttons and the timeline stay visible below the article, collapsed or expanded.
