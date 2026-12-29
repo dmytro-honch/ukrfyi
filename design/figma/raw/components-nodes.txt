@@ -1,0 +1,70 @@
+71:7 FRAME "Frame 26" 0,0,194,124 fill=#ffffff
+71:11 VECTOR "Vector 41" 1057,-440,8,9 fill=#d9d9d9 rad=1
+71:12 VECTOR "Vector 39" 962,-440,9,9 fill=#d9d9d9 rad=1
+71:13 VECTOR "Vector 40" 981,-440,8,9 fill=#d9d9d9 rad=1
+71:14 ELLIPSE "Ellipse 20" 939,-418,18,18 fill=#0084ff stroke=#ffffff sw=2
+71:15 VECTOR "Ellipse 21" 962,-418,18,18 fill=#cc00ff stroke=#ffffff sw=2
+71:16 ELLIPSE "Ellipse 22" 985,-418,18,18 fill=#ffea00 stroke=#ffffff sw=2
+71:17 ELLIPSE "Ellipse 23" 1008,-418,18,18 fill=#ff1e00 stroke=#ffffff sw=2
+71:18 ELLIPSE "Ellipse 25" 1031,-418,18,18 fill=#00ff09 stroke=#ffffff sw=2
+71:19 VECTOR "Vector 64" 1039,-440,9,9 fill=#d9d9d9 rad=1
+71:20 VECTOR "Vector 66" 1019,-440,9,9 fill=#d9d9d9 rad=1
+71:21 VECTOR "Vector 68" 999,-440,9,9 fill=#d9d9d9 rad=1
+71:22 VECTOR "Vector 65" 1041,-441,8,8 fill=#ffffff rad=1
+71:23 VECTOR "Vector 67" 1021,-441,8,8 fill=#ffffff rad=1
+71:24 VECTOR "Vector 69" 1001,-441,8,8 fill=#ffffff rad=1
+71:25 FRAME "Frame 23" 322,-382,48,48
+71:65 FRAME "Frame 20" 607,-52,350,630 fill=#ffffff
+ 71:66 GROUP "Desiplay" 10,70,330,40
+  71:67 RECTANGLE "Rectangle 6" 10,70,330,40 fill=#000000 rad=20
+  71:68 TEXT "Show:" 30,82,35,15 fill=#cdcdcd txt="Show:" Inter Regular 12
+  71:69 TEXT "Famous people" 30,82,290,15 fill=#ffffff txt="Famous people" Inter Bold 12
+  71:70 VECTOR "Vector 31" 230,92,6,4 stroke=#ffffff sw=1
+ 71:71 GROUP "Desiplay" 10,355,330,40
+  71:72 RECTANGLE "Rectangle 6" 10,355,330,40 fill=#000000 rad=20
+  71:73 TEXT "Show:" 30,367,35,15 fill=#cdcdcd txt="Show:" Inter Regular 12
+  71:74 TEXT "Famous people" 30,367,290,15 fill=#ffffff txt="Famous people" Inter Bold 12
+  71:75 VECTOR "Vector 31" 230,377,6,4 stroke=#ffffff sw=1
+ 71:76 GROUP "Desiplay" 10,10,330,40
+  71:77 RECTANGLE "Rectangle 6" 10,10,330,40 fill=#000000 rad=20
+  71:78 TEXT "Show:" 30,22,35,15 fill=#cdcdcd txt="Show:" Inter Regular 12
+  71:79 TEXT "Famous people" 30,22,290,15 fill=#ffffff txt="Famous people" Inter Bold 12
+  71:80 VECTOR "Vector 31" 224,29,6,4 stroke=#ffffff sw=1
+ 71:81 RECTANGLE "Rectangle 58" 10,115,330,221 fill=#000000 rad=20
+ 71:82 RECTANGLE "Rectangle 64" 10,400,330,221 fill=#000000 rad=20
+ 71:83 VECTOR "Vector 38" 170,110,10,5 fill=#000000
+ 71:84 VECTOR "Vector 40" 170,395,10,5 fill=#000000
+ 71:85 VECTOR "Vector 39" 170,323,10,5 fill=#d9d9d9/0.2
+ 71:86 VECTOR "Vector 41" 180,412,10,5 fill=#d9d9d9/0.2
+ 71:87 TEXT "Famous people" 30,146,290,15 fill=#ffffff txt="Famous people" Inter Regular 12
+ 71:88 TEXT "Events" 30,431,290,15 fill=#ffffff txt="Events" Inter Regular 12
+ 71:89 TEXT "Events" 30,182,290,15 fill=#ffffff txt="Events" Inter Regular 12
+ 71:90 TEXT "Fights" 30,467,290,15 fill=#ffffff txt="Fights" Inter Regular 12
+ 71:91 TEXT "Fights" 30,218,290,15 fill=#ffffff txt="Fights" Inter Regular 12
+ 71:92 TEXT "Deals" 30,503,290,15 fill=#ffffff txt="Deals" Inter Regular 12
+ 71:93 TEXT "Deals" 30,254,290,15 fill=#ffffff txt="Deals" Inter Regular 12
+ 71:94 TEXT "Discoveries" 30,539,290,15 fill=#ffffff txt="Discoveries" Inter Regular 12
+ 71:95 TEXT "Discoveries" 30,290,290,15 fill=#ffffff txt="Discoveries" Inter Regular 12
+ 71:96 TEXT "Cultural events" 30,575,290,15 fill=#ffffff txt="Cultural events" Inter Regular 12
+ 71:97 RECTANGLE "Rectangle 59" 20,172,310,1 fill=#d9d9d9/0.2
+ 71:98 RECTANGLE "Rectangle 65" 20,457,310,1 fill=#d9d9d9/0.2
+ 71:99 RECTANGLE "Rectangle 60" 20,208,310,1 fill=#d9d9d9/0.2
+ 71:100 RECTANGLE "Rectangle 66" 20,493,310,1 fill=#d9d9d9/0.2
+ 71:101 RECTANGLE "Rectangle 61" 20,244,310,1 fill=#d9d9d9/0.2
+ 71:102 RECTANGLE "Rectangle 67" 20,529,310,1 fill=#d9d9d9/0.2
+ 71:103 RECTANGLE "Rectangle 62" 20,280,310,1 fill=#d9d9d9/0.2
+ 71:104 RECTANGLE "Rectangle 68" 20,565,310,1 fill=#d9d9d9/0.2
+ 71:105 RECTANGLE "Rectangle 63" 20,315,310,1 fill=#d9d9d9/0.2
+ 71:106 RECTANGLE "Rectangle 69" 20,421,310,1 fill=#d9d9d9/0.2
+71:107 FRAME "Icons" -893,-52,1400,456 fill=#462626
+71:387 RECTANGLE "image 2" -818,493,244,130 fill=IMAGE(58e26e0364b1371786d11fd52fd5943855b02379)
+71:388 RECTANGLE "image 3" -549,493,243,130 fill=IMAGE(55e1b49b8e4cb324c1d0b5181534a47d03ab74e2)
+71:389 RECTANGLE "image 4" -549,493,243,130 fill=IMAGE(192ca44765b0166cce124fb4cb2bbb563311b978)
+71:390 GROUP "Group 39" -349,551,40,40
+71:395 RECTANGLE "Rectangle 3" -349,502,40,40 fill=#000000 rad=20
+71:396 VECTOR "Vector 70" -341,511,25,21 stroke=#ffffff sw=1
+71:397 VECTOR "Ellipse 17" -334,516,11,11 stroke=#ffffff sw=1
+71:398 VECTOR "Ellipse 18" -332,518,7,7 fill=#d9d9d9
+71:399 VECTOR "Vector 76" -469,500.2,12,12.8 stroke=#ffffff sw=1
+71:400 FRAME "Frame 24" 618,-389,339,277 fill=#2f2c2c
+ 71:401 TEXT "- наука та освіта - культура - політика - війна - громадська діяльність " 14,22,277,218 fill=#ffffff txt="- наука та освіта\n- культура\n- політика\n- війна\n- громадська діяльність \n" Inter Regular 15

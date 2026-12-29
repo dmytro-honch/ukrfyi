@@ -1,0 +1,393 @@
+<svg width="1400" height="456" viewBox="0 0 1400 456" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1400" height="456" fill="#1E1E1E"/>
+<g id="Icons">
+<rect width="1400" height="456" fill="#462626"/>
+<g id="Frame 1">
+<g id="Hamburger">
+<path id="Vector 27" d="M14 17H34" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 29" d="M14 31H30" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 28" d="M14 24H24" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+</g>
+<g id="Cross">
+<path id="Vector 1" d="M54 16L70 32" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 2" d="M54 32L70 16" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<g id="Cross_2">
+<path id="Vector 2_2" d="M89 24H111M96 17L89 24L96 31" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<g id="Plus">
+<g id="Group 19">
+<path id="Vector 24" d="M138 14V34" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 25" d="M128 24H148" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+</g>
+<g id="Fullscreen">
+<path id="Vector 3" d="M175.5 14H171V18.5M171 14L178 21" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 5" d="M186.5 34L191 34L191 29.5M191 34L184 27" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 4" d="M191 18.5L191 14L186.5 14M191 14L184 21" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 6" d="M171 29.5L171 34L175.5 34M171 34L178 27" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<g id="Normal screen">
+<path id="Vector 3_2" d="M206.5 21L211 21L211 16.5M211 21L204 14" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 5_2" d="M221.5 27L217 27L217 31.5M217 27L224 34" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 4_2" d="M217 16.5L217 21L221.5 21M217 21L224 14" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 6_2" d="M211 31.5L211 27L206.5 27M211 27L204 34" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<g id="Filter">
+<path id="Vector 26" d="M249 29V23L244 19L244 15L260 15L260 19L255 23V33" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<g id="Show">
+<mask id="stroke0_71_6" fill="white">
+<path d="M292 16V13H288V16L285.95 17.1716L283.828 15.0502L281 17.8787L283.121 20L282 22H279V26H282L283.172 28.0503L281.05 30.1716L283.879 33L286 30.8787L288 32V35H292V32L294.05 30.8284L296.172 32.9498L299 30.1213L296.879 28L298 26H301V22H298L296.828 19.9497L298.95 17.8284L296.121 15L294 17.1213L292 16Z"/>
+</mask>
+<path id="Vector" d="M292 13V16L294 17.1213L296.121 15L298.95 17.8284L296.828 19.9497L298 22H301V26H298L296.879 28L299 30.1213L296.172 32.9498L294.05 30.8284L292 32V35H288V32L286 30.8787L283.879 33L281.05 30.1716L283.172 28.0503L282 26H279V22H282L283.121 20L281 17.8787L283.828 15.0502L285.95 17.1716L288 16V13H292Z" stroke-width="2" stroke-linejoin="round" stroke="#CDCDCD" mask="url(#stroke0_71_6)"/>
+<circle id="Ellipse 16" cx="290" cy="24" r="5" stroke="#CDCDCD"/>
+</g>
+<g id="Show_2">
+<path id="Vector_2" d="M368 13V16L370 17.1213L372.121 15L374.95 17.8284L372.828 19.9497L374 22H377V26H374L372.879 28L375 30.1213L372.172 32.9498L370.05 30.8284L368 32V35H364V32L362 30.8787L359.879 33L357.05 30.1716L359.172 28.0503L358 26H355V22H358L359.121 20L357 17.8787L359.828 15.0502L361.95 17.1716L364 16V13H368Z" stroke-linejoin="round" stroke="#CDCDCD"/>
+<circle id="Ellipse 16_2" cx="366" cy="24" r="4" stroke-width="2" stroke="#CDCDCD"/>
+</g>
+<g id="Hide">
+<path id="Vector_3" d="M332 25C332 26.6569 330.657 28 329 28M324 23C324 21.3431 325.343 20 327 20M334.121 15L332 17.1213L330 16V13H326V16L323.95 17.1716L321.828 15.0502L319 17.8787L321.121 20L320 22H317V26H320L321.172 28.0503L319.05 30.1716M336.95 17.8284L334.828 19.9497L336 22H339V26H336L334.879 28L337 30.1213L334.172 32.9498L332.05 30.8284L330 32V35H326V32L324 30.8787L321.879 33" stroke-linejoin="round" stroke="#CDCDCD"/>
+<path id="Vector 30" d="M339 13L317 35" stroke="#CDCDCD"/>
+</g>
+<g id="Hide_2" clip-path="url(#clip0_71_6)">
+<g id="Vector 30_2" filter="url(#filter0_d_71_6)">
+<path d="M414 14L394 34" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<path id="Vector_4" d="M409 15.0502L408 16H406V13H402V16L399.95 17.1716L397.828 15.0502L395 17.8787L397.121 20L396 22H393V26H396V28L395 29M413 19L412 20V22H415V26H412L410.879 28L413 30.1213L410.172 32.9498L408.05 30.8284L406 32V35H402V32H399.95L399 33" stroke-linecap="round" stroke-linejoin="round" stroke="#CDCDCD"/>
+</g>
+<g id="Sun" clip-path="url(#clip1_71_6)">
+<g id="Group 21">
+<circle id="Ellipse 3" cx="24.3923" cy="62.3923" r="6" fill="#CDCDCD"/>
+<g id="Group 16">
+<path id="Vector 19" d="M26.3923 54.3923H22.3923L24.3923 50.3923L26.3923 54.3923Z" fill="#D9D9D9"/>
+<path id="Vector 22" d="M22.3923 70.3923L26.3923 70.3923L24.3923 74.3923L22.3923 70.3923Z" fill="#D9D9D9"/>
+<path id="Vector 20" d="M32.3923 64.3923L32.3923 60.3923L36.3923 62.3923L32.3923 64.3923Z" fill="#D9D9D9"/>
+<path id="Vector 21" d="M16.3923 60.3923L16.3923 64.3923L12.3923 62.3923L16.3923 60.3923Z" fill="#D9D9D9"/>
+</g>
+<g id="Group 17">
+<path id="Vector 19_2" d="M30.1244 56.4641L26.6603 54.4641L30.3923 52L30.1244 56.4641Z" fill="#D9D9D9"/>
+<path id="Vector 22_2" d="M18.6602 68.3205L22.1243 70.3205L18.3923 72.7846L18.6602 68.3205Z" fill="#D9D9D9"/>
+<path id="Vector 20_2" d="M30.3205 68.1244L32.3205 64.6603L34.7846 68.3923L30.3205 68.1244Z" fill="#D9D9D9"/>
+<path id="Vector 21_2" d="M18.4641 56.6603L16.4641 60.1244L14 56.3923L18.4641 56.6603Z" fill="#D9D9D9"/>
+</g>
+<g id="Group 18">
+<path id="Vector 19_3" d="M32.3206 60.1244L30.3206 56.6603L34.7847 56.3923L32.3206 60.1244Z" fill="#D9D9D9"/>
+<path id="Vector 22_3" d="M16.4642 64.6603L18.4642 68.1244L14.0001 68.3923L16.4642 64.6603Z" fill="#D9D9D9"/>
+<path id="Vector 20_3" d="M26.6603 70.3205L30.1244 68.3205L30.3923 72.7846L26.6603 70.3205Z" fill="#D9D9D9"/>
+<path id="Vector 21_3" d="M22.1244 54.4641L18.6603 56.4641L18.3924 52L22.1244 54.4641Z" fill="#D9D9D9"/>
+</g>
+</g>
+</g>
+<g id="Moon Finished">
+<g id="Group 22">
+<g id="Moon">
+<circle id="Ellipse 3_2" cx="62" cy="62" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4" cx="69" cy="59" r="1" fill="#595959"/>
+<circle id="Ellipse 8" cx="66" cy="67" r="1" fill="#595959"/>
+<circle id="Ellipse 13" cx="57" cy="68" r="1" fill="#595959"/>
+<circle id="Ellipse 5" cx="69" cy="64" r="2" fill="#595959"/>
+<circle id="Ellipse 12" cx="60" cy="69" r="2" fill="#595959"/>
+<circle id="Ellipse 10" cx="59" cy="64" r="2" fill="#595959"/>
+<circle id="Ellipse 6" cx="65.5" cy="62.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7" cx="64" cy="59" r="3" fill="#595959"/>
+<circle id="Ellipse 11" cx="54" cy="64" r="3" fill="#595959"/>
+<circle id="Ellipse 9" cx="56" cy="58" r="4" fill="#595959"/>
+<circle id="Ellipse 14" cx="59.5" cy="60.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15" cx="61.5" cy="62.5" r="0.5" fill="#595959"/>
+</g>
+</g>
+<circle id="Ellipse 3_3" cx="62" cy="62" r="12" fill="black" fill-opacity="0.8"/>
+<path id="Vector 23" d="M68 62C68 54 64 50.6667 62 50C57.5 50 50 52.8 50 62C50 71.2 57.5 74 62 74C64 73.3333 68 70 68 62Z" fill="black" fill-opacity="0.8"/>
+<path id="Vector 24_2" d="M62 62.5V50C57.5 50 50 52.8 50 62C50 71.2 57.5 74 62 74V62.5Z" fill="black" fill-opacity="0.8"/>
+<path id="Vector 25_2" d="M56 62C56 54 60 50 62 50C57.5 50 50 52.8 50 62C50 71.2 57.5 74 62 74C59.7489 74 56 70 56 62Z" fill="black" fill-opacity="0.8"/>
+<path id="Vector 26_2" d="M68 62C68 70 64 74 62 74C66.5 74 74 71.2 74 62C74 52.8 66.5 50 62 50C64.2511 50 68 54 68 62Z" fill="black" fill-opacity="0.8"/>
+<path id="Vector 27_2" d="M62 61.5L62 74C66.5 74 74 71.2 74 62C74 52.8 66.5 50 62 50L62 61.5Z" fill="black" fill-opacity="0.8"/>
+<path id="Vector 28_2" d="M56 62C56 70 60 73.3333 62 74C66.5 74 74 71.2 74 62C74 52.8 66.5 50 62 50C60 50.6667 56 54 56 62Z" fill="black" fill-opacity="0.8"/>
+</g>
+<g id="Phases">
+<g id="Moon_2">
+<g id="Group 22_2">
+<g id="Moon_3">
+<circle id="Ellipse 3_4" cx="24" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_2" cx="31" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_2" cx="28" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_2" cx="19" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_2" cx="31" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_2" cx="22" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_2" cx="21" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_2" cx="27.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_2" cx="26" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_2" cx="16" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_2" cx="18" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_2" cx="21.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_2" cx="23.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<circle id="Ellipse 3_5" cx="24" cy="100" r="12" fill="black" fill-opacity="0.8"/>
+</g>
+</g>
+<g id="Moon_4">
+<g id="Moon_5">
+<circle id="Ellipse 3_6" cx="62" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_3" cx="69" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_3" cx="66" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_3" cx="57" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_3" cx="69" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_3" cx="60" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_3" cx="59" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_3" cx="65.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_3" cx="64" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_3" cx="54" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_3" cx="56" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_3" cx="59.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_3" cx="61.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<path id="Vector 23_2" d="M68 100C68 92 64 88.6667 62 88C57.5 88 50 90.8 50 100C50 109.2 57.5 112 62 112C64 111.333 68 108 68 100Z" fill="black" fill-opacity="0.8"/>
+</g>
+<g id="Moon_6">
+<g id="Moon_7">
+<circle id="Ellipse 3_7" cx="100" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_4" cx="107" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_4" cx="104" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_4" cx="95" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_4" cx="107" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_4" cx="98" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_4" cx="97" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_4" cx="103.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_4" cx="102" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_4" cx="92" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_4" cx="94" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_4" cx="97.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_4" cx="99.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<path id="Vector 23_3" d="M100 100.5V88C95.5 88 88 90.8 88 100C88 109.2 95.5 112 100 112V100.5Z" fill="black" fill-opacity="0.8"/>
+</g>
+<g id="Moon_8">
+<g id="Moon_9">
+<circle id="Ellipse 3_8" cx="138" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_5" cx="145" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_5" cx="142" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_5" cx="133" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_5" cx="145" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_5" cx="136" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_5" cx="135" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_5" cx="141.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_5" cx="140" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_5" cx="130" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_5" cx="132" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_5" cx="135.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_5" cx="137.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<path id="Vector 23_4" d="M132 100C132 92 136 88 138 88C133.5 88 126 90.8 126 100C126 109.2 133.5 112 138 112C135.749 112 132 108 132 100Z" fill="black" fill-opacity="0.8"/>
+</g>
+<g id="Moon_10">
+<g id="Moon_11">
+<circle id="Ellipse 3_9" cx="176" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_6" cx="183" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_6" cx="180" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_6" cx="171" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_6" cx="183" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_6" cx="174" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_6" cx="173" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_6" cx="179.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_6" cx="178" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_6" cx="168" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_6" cx="170" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_6" cx="173.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_6" cx="175.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+</g>
+<g id="Moon_12">
+<g id="Moon_13">
+<circle id="Ellipse 3_10" cx="214" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_7" cx="221" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_7" cx="218" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_7" cx="209" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_7" cx="221" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_7" cx="212" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_7" cx="211" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_7" cx="217.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_7" cx="216" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_7" cx="206" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_7" cx="208" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_7" cx="211.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_7" cx="213.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<path id="Vector 23_5" d="M220 100C220 108 216 112 214 112C218.5 112 226 109.2 226 100C226 90.8 218.5 88 214 88C216.251 88 220 92 220 100Z" fill="black" fill-opacity="0.8"/>
+</g>
+<g id="Moon_14">
+<g id="Moon_15">
+<circle id="Ellipse 3_11" cx="252" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_8" cx="259" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_8" cx="256" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_8" cx="247" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_8" cx="259" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_8" cx="250" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_8" cx="249" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_8" cx="255.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_8" cx="254" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_8" cx="244" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_8" cx="246" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_8" cx="249.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_8" cx="251.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<path id="Vector 23_6" d="M252 99.5L252 112C256.5 112 264 109.2 264 100C264 90.8 256.5 88 252 88L252 99.5Z" fill="black" fill-opacity="0.8"/>
+</g>
+<g id="Moon_16">
+<g id="Moon_17">
+<circle id="Ellipse 3_12" cx="290" cy="100" r="12" fill="#CDCDCD"/>
+<circle id="Ellipse 4_9" cx="297" cy="97" r="1" fill="#595959"/>
+<circle id="Ellipse 8_9" cx="294" cy="105" r="1" fill="#595959"/>
+<circle id="Ellipse 13_9" cx="285" cy="106" r="1" fill="#595959"/>
+<circle id="Ellipse 5_9" cx="297" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 12_9" cx="288" cy="107" r="2" fill="#595959"/>
+<circle id="Ellipse 10_9" cx="287" cy="102" r="2" fill="#595959"/>
+<circle id="Ellipse 6_9" cx="293.5" cy="100.5" r="2.5" fill="#595959"/>
+<circle id="Ellipse 7_9" cx="292" cy="97" r="3" fill="#595959"/>
+<circle id="Ellipse 11_9" cx="282" cy="102" r="3" fill="#595959"/>
+<circle id="Ellipse 9_9" cx="284" cy="96" r="4" fill="#595959"/>
+<circle id="Ellipse 14_9" cx="287.5" cy="98.5" r="0.5" fill="#595959"/>
+<circle id="Ellipse 15_9" cx="289.5" cy="100.5" r="0.5" fill="#595959"/>
+</g>
+<path id="Vector 23_7" d="M284 100C284 108 288 111.333 290 112C294.5 112 302 109.2 302 100C302 90.8 294.5 88 290 88C288 88.6667 284 92 284 100Z" fill="black" fill-opacity="0.8"/>
+</g>
+</g>
+<g id="Group 26">
+<rect id="Rectangle 2" x="10" y="135" width="40" height="40" rx="20" fill="black"/>
+<path id="Vector 35" d="M30 166L24 154C22 150 24 145 30 145C36 145 38 150 36 154L30 166ZM25 152C25.5 154 30 162.5 30 162.5C30 162.5 34.5 154 35 152C35.5 150 35 147 30 147C25 147 24.5 150 25 152Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D9D9D9"/>
+</g>
+<g id="Group 26_2">
+<rect id="Rectangle 2_2" x="60" y="135" width="40" height="40" rx="20" fill="black"/>
+<path id="Vector 35_2" d="M80 166L74 154C72 150 74 145 80 145C86 145 88 150 86 154L80 166ZM75 152C75.5 154 80 162.5 80 162.5C80 162.5 84.5 154 85 152C85.5 150 85 147 80 147C75 147 74.5 150 75 152Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D9D9D9"/>
+</g>
+<g id="Group 24">
+<rect id="Rectangle 3" x="60" y="135" width="40" height="40" rx="20" fill="black"/>
+<path id="Vector 36" d="M80 166L74 154C72 150 74 145 80 145C86 145 88 150 86 154L80 166ZM75 152C75.5 154 80 162.5 80 162.5C80 162.5 84.5 154 85 152C85.5 150 85 147 80 147C75 147 74.5 150 75 152Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D9D9D9" fill-opacity="0.3"/>
+<path id="Vector 37" d="M88 164L70 146L71 145L89 163L88 164Z" fill="#D9D9D9"/>
+</g>
+<g id="Group 34">
+<rect id="Rectangle 2_3" x="10" y="185" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_2">
+<g id="Group 19_2">
+<path id="Vector 24_3" d="M30 195V215" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 25_3" d="M20 205H40" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+</g>
+</g>
+<g id="Group 38">
+<rect id="Rectangle 2_4" x="10" y="235" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_3">
+<g id="Group 19_3">
+<path id="Vector 24_4" d="M30 245V265" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 25_4" d="M20 255H40" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 26_3" d="M37.071 247.929L22.9289 262.071" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+<path id="Vector 27_3" d="M22.929 247.929L37.0711 262.071" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<path id="Vector 62" d="M30 245L32 250L37 248L35 253L40 255L35 257L37 262L32 260L30 265L28 260L23 262L25 257L20 255L25 253L23 248L28 250L30 245Z" stroke-linejoin="round" stroke="#730000"/>
+</g>
+</g>
+<g id="Group 36">
+<rect id="Rectangle 2_5" x="110" y="185" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_4">
+<g id="Group 19_4">
+<path id="Vector 25_5" d="M120 205H140" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+</g>
+</g>
+<g id="Group 40">
+<rect id="Rectangle 2_6" x="60" y="285" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_5">
+<g id="Group 19_5">
+<path id="Vector 25_6" d="M68 314L92 296" stroke-width="2" stroke-linecap="round" stroke="white"/>
+</g>
+<path id="Vector 74" d="M68 305C68 303 74 298 80 298M92 305C92 307 86 312 80 312" stroke-width="2" stroke-linecap="round" stroke="white"/>
+<path id="Vector 75" d="M76 304C76 302.5 77.5 301 79 301M84 306C84 307.5 82.5 309 81 309" stroke-width="2" stroke-linecap="round" stroke="white"/>
+</g>
+</g>
+<g id="Group 42">
+<rect id="Rectangle 2_7" x="110" y="285" width="40" height="40" rx="20" fill="black"/>
+<g id="Show_3">
+<path id="Vector_5" d="M132 294V297L134 298.121L136.121 296L138.95 298.828L136.828 300.95L138 303H141V307H138L136.879 309L139 311.121L136.172 313.95L134.05 311.828L132 313V316H128V313L126 311.879L123.879 314L121.05 311.172L123.172 309.05L122 307H119V303H122L123.121 301L121 298.879L123.828 296.05L125.95 298.172L128 297V294H132Z" stroke-linejoin="round" stroke="#CDCDCD"/>
+<circle id="Ellipse 16_3" cx="130" cy="305" r="4" stroke-width="2" stroke="#CDCDCD"/>
+</g>
+</g>
+<g id="Group 43">
+<rect id="Rectangle 2_8" x="160" y="285" width="40" height="40" rx="20" fill="black"/>
+<g id="Hide_3" clip-path="url(#clip2_71_6)">
+<g id="Vector 30_3" filter="url(#filter1_d_71_6)">
+<path d="M190 295L170 315" stroke-width="2" stroke-linecap="round" stroke="#CDCDCD"/>
+</g>
+<path id="Vector_6" d="M185 296.05L184 297H182V294H178V297L175.95 298.172L173.828 296.05L171 298.879L173.121 301L172 303H169V307H172V309L171 310M189 300L188 301V303H191V307H188L186.879 309L189 311.121L186.172 313.95L184.05 311.828L182 313V316H178V313H175.95L175 314" stroke-linecap="round" stroke-linejoin="round" stroke="#CDCDCD"/>
+</g>
+</g>
+<g id="Group 41">
+<rect id="Rectangle 2_9" x="10" y="285" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_6">
+<path id="Vector 74_2" d="M18 305C18 303 24 298 30 298C36 298 42 303 42 305C42 307 36 312 30 312C24 312 18 307 18 305Z" stroke-width="2" stroke="white"/>
+<path id="Vector 75_2" d="M27 305C27 303.5 28.5 302 30 302C31.5 302 33 303.5 33 305C33 306.5 31.5 308 30 308C28.5 308 27 306.5 27 305Z" stroke-width="2" stroke="white"/>
+</g>
+</g>
+<g id="Group 35">
+<rect id="Rectangle 3_2" x="60" y="185" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_7">
+<g id="Group 19_6">
+<path id="Vector 24_5" d="M80 195V215" stroke-width="2" stroke-linecap="round" stroke="#414141"/>
+<path id="Vector 25_7" d="M70 205H90" stroke-width="2" stroke-linecap="round" stroke="#414141"/>
+</g>
+</g>
+</g>
+<g id="Group 37">
+<rect id="Rectangle 3_3" x="160" y="185" width="40" height="40" rx="20" fill="black"/>
+<g id="Plus_8">
+<g id="Group 19_7">
+<path id="Vector 25_8" d="M170 205H190" stroke-width="2" stroke-linecap="round" stroke="#414141"/>
+</g>
+</g>
+</g>
+<g id="Vector 39">
+<path d="M665 253H666.5C666.776 253 667 253.224 667 253.5C667 253.776 666.776 254 666.5 254H666C665.448 254 665 254.448 665 255V260C665 260.552 665.448 261 666 261H671C671.552 261 672 260.552 672 260V259.5C672 259.224 672.224 259 672.5 259C672.776 259 673 259.224 673 259.5V261C673 261.552 672.552 262 672 262H665C664.448 262 664 261.552 664 261V254C664 253.448 664.448 253 665 253Z" fill="#D9D9D9"/>
+<path d="M669.586 254H669.5C669.224 254 669 253.776 669 253.5C669 253.224 669.224 253 669.5 253H672C672.552 253 673 253.448 673 254V256.5C673 256.776 672.776 257 672.5 257C672.224 257 672 256.776 672 256.5V256.414C672 255.892 671.369 255.631 671 256L668.5 258.5C668.224 258.776 667.776 258.776 667.5 258.5C667.224 258.224 667.224 257.776 667.5 257.5L670 255C670.369 254.631 670.108 254 669.586 254Z" fill="#D9D9D9"/>
+</g>
+<g id="Vector 40">
+<path d="M682 256H685.5C685.776 256 686 256.224 686 256.5C686 256.776 685.776 257 685.5 257H683C682.448 257 682 257.448 682 258V260C682 260.552 682.448 261 683 261H685.5C685.776 261 686 260.776 686 260.5C686 260.224 686.224 260 686.5 260C686.776 260 687 260.224 687 260.5V261C687 261.552 686.552 262 686 262H682C681.448 262 681 261.552 681 261V257C681 256.448 681.448 256 682 256Z" fill="#D9D9D9"/>
+<path d="M688 259H684.5C684.224 259 684 258.776 684 258.5C684 258.224 684.224 258 684.5 258H687C687.552 258 688 257.552 688 257V255C688 254.448 687.552 254 687 254H684.5C684.224 254 684 254.224 684 254.5C684 254.776 683.776 255 683.5 255C683.224 255 683 254.776 683 254.5V254C683 253.448 683.448 253 684 253H688C688.552 253 689 253.448 689 254V258C689 258.552 688.552 259 688 259Z" fill="#D9D9D9"/>
+</g>
+<g id="Vector 41">
+<path d="M701.293 261.293L698.5 258.5C698.224 258.224 698.224 257.776 698.5 257.5C698.776 257.224 699.224 257.224 699.5 257.5L701.293 259.293C701.683 259.683 702.317 259.683 702.707 259.293L704.5 257.5C704.776 257.224 705.224 257.224 705.5 257.5C705.776 257.776 705.776 258.224 705.5 258.5L702.707 261.293C702.317 261.683 701.683 261.683 701.293 261.293Z" fill="#D9D9D9"/>
+<path d="M701.293 257.293L698.5 254.5C698.224 254.224 698.224 253.776 698.5 253.5C698.776 253.224 699.224 253.224 699.5 253.5L701.293 255.293C701.683 255.683 702.317 255.683 702.707 255.293L704.5 253.5C704.776 253.224 705.224 253.224 705.5 253.5C705.776 253.776 705.776 254.224 705.5 254.5L702.707 257.293C702.317 257.683 701.683 257.683 701.293 257.293Z" fill="#D9D9D9"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_71_6" x="389" y="13" width="30" height="30" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_71_6"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_71_6" result="shape"/>
+</filter>
+<filter id="filter1_d_71_6" x="165" y="294" width="30" height="30" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_71_6"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_71_6" result="shape"/>
+</filter>
+<clipPath id="clip0_71_6">
+<rect width="28" height="28" fill="white" transform="translate(390 10)"/>
+</clipPath>
+<clipPath id="clip1_71_6">
+<rect width="28" height="28" fill="white" transform="translate(10 48)"/>
+</clipPath>
+<clipPath id="clip2_71_6">
+<rect width="28" height="28" fill="white" transform="translate(166 291)"/>
+</clipPath>
+</defs>
+</svg>
