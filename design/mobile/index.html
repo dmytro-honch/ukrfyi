@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Мобільний прототип мапи</title>
+<meta name="claude:search" content="Clickable phone prototype of a dark chronological map of Ukraine with fake test events. A person picks an era, opens the event list and filters, steps through dates above a timeline, and opens, expands and closes an event's article in a bottom panel. A mobile wireframe or UI mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+<style>
+/* Colours and sizes come from ../figma/tokens/view.css */
+:root{color-scheme:dark;
+  --panel:rgb(4 1 10/.94);--timeline:rgb(0 0 0/.86);--control:#000;--strong:#fff;--text:#cdcdcd;--muted:#959595;
+  --divider:#d9d9d9;--subtle:#2b2b2b;--accent:#cc00ff;--now:#fff;--land:#4a5566;
+  --science:#0084ff;--culture:#cc00ff;--military:#ff1e00;--social:#00ff08;--economy:#ffbf00;--people:#fff;--state:#00d5c8;
+  --top:calc(56px + env(safe-area-inset-top,0px));--bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#15171b;color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+
+#phone{position:relative;height:100%;overflow:hidden;background:var(--land);isolation:isolate}
+#notes{display:none}
+
+/* Map */
+#map{position:absolute;transform-origin:0 0;width:860px;height:1076px;transition:transform .25s}
+#map>img{display:block;width:860px;height:1076px;-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
+#map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#areas ellipse{cursor:pointer}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center;pointer-events:auto;transition:left .25s,top .25s}
+.pin i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #000;box-shadow:0 0 0 1px rgb(255 255 255/.5)}
+.pin[aria-pressed=true] i{width:18px;height:18px;box-shadow:0 0 0 3px #fff}
+.pin span{position:absolute;top:36px;left:50%;transform:translateX(-50%);width:max-content;max-width:180px;text-align:center;font-size:12px;line-height:1.25;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
+
+/* Top row */
+#top{position:absolute;z-index:5;inset:0 0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 0;display:flex;gap:8px}
+.round{width:40px;height:40px;border-radius:20px;background:var(--control);box-shadow:0 3px 0 rgb(255 255 255/.2);display:grid;place-items:center;flex:none;position:relative}
+.round::after{content:"";position:absolute;inset:-4px}
+.round[aria-expanded=true]{box-shadow:0 0 0 2px var(--text)}
+#era{flex:1;height:40px;border-radius:20px;background:var(--control);box-shadow:0 3px 0 rgb(255 255 255/.2);padding:0 14px 0 18px;text-align:left;font-size:12px;line-height:15px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#era b{display:block;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caret{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+[aria-expanded=true]>.caret{transform:translateY(2px) rotate(225deg)}
+#mark{position:absolute;top:0;right:0;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #000}
+#eras{position:absolute;z-index:6;top:calc(var(--top) + 2px);left:8px;right:8px;max-width:330px;background:#000;border-radius:20px;padding:8px 12px;box-shadow:0 3px 0 rgb(255 255 255/.2)}
+#eras button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 8px;text-align:left;border-top:1px solid var(--subtle)}
+#eras button:first-child{border:0}
+#eras small{color:var(--muted);font-size:12px;white-space:nowrap}
+#eras [aria-current=true]{color:#fff;font-weight:700}
+
+/* List and filters */
+#list{position:absolute;z-index:3;inset:0 0 var(--bottom);padding-top:var(--top);background:var(--panel);display:flex;flex-direction:column}
+#scroll{overflow-y:auto;flex:1;overscroll-behavior:contain;padding-bottom:12px}
+h2{display:flex;align-items:center;gap:8px;margin:10px 0 8px;font-size:13px;color:var(--text)}
+h2::before,h2::after{content:"";height:1px;flex:1;background:var(--divider)}
+#filters{padding:1px 0 6px}
+#filters p{margin:6px 12px}
+.range{display:flex;gap:8px;padding:0 12px 6px}
+.range label{flex:1;display:flex;align-items:center;gap:6px;height:44px;border-radius:22px;background:#000;box-shadow:0 3px 0 rgb(255 255 255/.2);padding:0 14px}
+.range input{width:100%;background:none;border:0;outline:0;font-size:16px;font-weight:700;color:#fff}
+.range label:focus-within{outline:2px solid #fff}
+#types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px}
+#types button{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left}
+#types svg{color:var(--c);width:15px;height:15px}
+#types [aria-checked=false]{color:var(--muted)}
+.link{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px}
+#rows{list-style:none;margin:0;padding:0}
+#rows button{display:grid;grid-template-columns:12px 1fr;gap:2px 12px;width:100%;min-height:56px;padding:9px 14px;text-align:left;border-top:1px solid var(--subtle);align-items:center}
+#rows i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+#rows small{grid-column:2;color:var(--muted);font-size:12px}
+#rows [aria-pressed=true]{background:#000;color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px var(--text)}
+#rows [aria-pressed=true] small{font-weight:400}
+.empty{padding:28px 20px;text-align:center}
+
+/* Clears the selection */
+#unselect{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 160px);height:40px;border-radius:20px;background:#fff;color:#111;font-weight:700;padding:0 18px 0 10px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 10px rgb(0 0 0/.5)}
+#unselect svg{width:22px;height:22px}
+#unselect::after{content:"";position:absolute;inset:-4px}
+
+/* Article */
+#article{position:absolute;z-index:2;left:0;right:0;bottom:var(--bottom);background:var(--panel);display:flex;flex-direction:column;height:148px;transition:height .25s;border-top:1px solid rgb(255 255 255/.18)}
+#article.open{height:calc(100% - var(--top) - var(--bottom) - 4px)}
+#article header{display:flex;align-items:flex-start;padding:4px 6px 0 0;flex:none}
+#head{flex:1;text-align:left;padding:8px 4px 6px 14px;min-height:48px;color:#fff;line-height:1.3}
+#head b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+#article.open #head b{display:block}
+#head small{color:var(--muted);font-size:12px}
+#article header .icon{width:44px;height:44px;display:grid;place-items:center;flex:none}
+#fold svg{transform:rotate(-90deg)}
+.open #fold svg{transform:rotate(90deg)}
+#text{flex:1;overflow:hidden;padding:0 14px;overscroll-behavior:contain}
+#article:not(.open) #text{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.open #text{overflow-y:auto;padding-bottom:20px}
+#text p{margin:0 0 12px;max-width:65ch}
+#text h3{font-size:14px;color:#fff;margin:16px 0 4px}
+
+/* Date and timeline */
+#base{position:absolute;z-index:4;inset:auto 0 0;height:var(--bottom);pointer-events:none}
+#base.solid{background:var(--panel)}
+#date{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:200px;height:40px;border-radius:20px;background:#000;display:flex;align-items:center;justify-content:space-between;pointer-events:auto;user-select:none;-webkit-user-select:none}
+#date button{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:#000;box-shadow:0 0 0 1px #59616e;-webkit-touch-callout:none}
+#date button:disabled{color:#555;cursor:default}
+#date div{text-align:center;font-size:12px;line-height:15px}
+#date b{display:block;color:var(--now);font-size:13px;white-space:nowrap}
+#line{position:absolute;left:0;right:0;top:56px;height:54px;background:var(--timeline);font-size:11px}
+#line *{position:absolute}
+#line u{width:2px;height:2px;margin:-1px;top:26px;background:var(--text)}
+#line u.big{width:8px;height:8px;margin:-4px;border-radius:50%}
+#line .off{opacity:.35}
+#line span{top:34px;white-space:nowrap;line-height:14px}
+#line .sel{top:4px;color:var(--now);font-weight:700}
+#span{height:3px;top:20px;background:var(--c);border-radius:2px}
+#cross{width:13px;height:13px;margin:-6.5px;top:26px;border:2px solid var(--now);border-radius:50%;background:#000}
+.flag{top:10px;width:8px;height:10px}
+
+#toast{position:absolute;z-index:8;left:16px;right:16px;top:calc(var(--top) + 12px);background:#fff;color:#111;border-radius:12px;padding:10px 14px;text-align:center}
+
+/* On a wide screen, show the prototype in a phone frame */
+@media(min-width:600px){
+  body{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);padding:16px}
+  #phone{width:var(--w,390px);height:min(844px,100%);border-radius:18px;box-shadow:0 0 0 9px #000,0 0 0 10px #555;flex:none}
+  #notes{display:block;width:250px}
+  #notes h1{font-size:22px;line-height:1.15;color:#fff;margin:0 0 8px}
+  #notes p{margin:0 0 14px}
+  #notes div{display:grid}
+  #notes button{text-align:left;min-height:44px;border-top:1px solid #333}
+  #notes button[aria-pressed=true]{color:#fff;font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="phone">
+  <div id="map"><img src="map.webp" alt=""><svg viewBox="0 0 860 1076" id="areas" aria-hidden="true"></svg></div>
+  <div id="pins"></div>
+
+  <div id="top">
+    <button id="era" aria-expanded="false"><span>Епоха:<b id="eraName"></b></span><i class="caret"></i></button>
+    <button class="round" id="bList" aria-expanded="false" aria-label="Список подій"></button>
+    <button class="round" id="bFilter" aria-expanded="false" aria-label="Фільтри"></button>
+    <button class="round" id="bMenu" aria-label="Меню"></button>
+  </div>
+  <div id="eras" hidden></div>
+
+  <section id="list" aria-label="Список подій" hidden>
+    <div id="scroll">
+      <div id="filters">
+        <h2>Фільтри</h2>
+        <p>Показувати проміжок часу:</p>
+        <div class="range">
+          <label>Від: <input id="fFrom" inputmode="numeric"></label>
+          <label>До: <input id="fTo" inputmode="numeric"></label>
+        </div>
+        <p>Показувати лише:</p>
+        <div id="types"></div>
+        <button class="link" id="reset">Скинути фільтри</button>
+      </div>
+      <h2>Події</h2>
+      <ul id="rows"></ul>
+      <div class="empty" id="none" hidden></div>
+    </div>
+  </section>
+
+  <button id="unselect" hidden></button>
+
+  <article id="article" hidden>
+    <header>
+      <button id="head" aria-expanded="false" aria-controls="text"><b id="aTitle"></b><small id="aDate"></small></button>
+      <button class="icon" id="fold"></button>
+      <button class="icon" id="close" aria-label="Закрити статтю"></button>
+    </header>
+    <div id="text"></div>
+  </article>
+
+  <div id="base">
+    <div id="date">
+      <button id="prev" aria-label="Попередня дата"></button>
+      <div aria-live="polite">Дата<b id="now"></b></div>
+      <button id="next" aria-label="Наступна дата"></button>
+    </div>
+    <div id="line" aria-hidden="true"></div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+</main>
+
+<aside id="notes">
+  <h1>Мобільний прототип мапи</h1>
+  <p>Усі події вигадані, карта статична.</p>
+  <div id="jumps"></div>
+  <p style="margin-top:18px">Ширина екрана</p>
+  <div id="widths"></div>
+</aside>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// Icons are copies of ../icons/*.svg
+const icon = (box, body) => `<svg width="28" height="28" viewBox="${box}" fill="none" aria-hidden="true">${body}</svg>`;
+const line = d => `<path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+const ICONS = {
+  list: icon('6 6 28 28', [[12,15],[19,8],[26,13]].map(([y,w]) => `<rect x="16" y="${y}" width="${w}" height="2" rx="1" fill="currentColor"/><rect x="9" y="${y-1}" width="4" height="4" rx="2" fill="currentColor"/>`).join('')),
+  filter: icon('0 0 28 28', line('M11 19V13L6 9V5H22V9L17 13V23')),
+  menu: icon('0 0 28 28', line('M4 7H24') + line('M4 21H20') + line('M4 14H14')),
+  close: icon('0 0 28 28', line('M6 6L22 22') + line('M6 22L22 6')),
+  left: icon('6 6 28 28', '<path d="M14 20L23 11L25 13L18 20L25 27L23 29L14 20Z" fill="currentColor"/>'),
+  right: icon('148 6 28 28', '<path d="M169 20L160 29L158 27L165 20L158 13L160 11L169 20Z" fill="currentColor"/>'),
+};
+const box = on => `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 2V9Q0 10 1 10H8Q9 10 9 9V2Q9 1 8 1H1Q0 1 0 2ZM1 8Q1 9 2 9H7Q8 9 8 8V3Q8 2 7 2H2Q1 2 1 3V8Z"/>${on ? '<path d="M3 5L5 7L9 1" stroke="currentColor" stroke-width="1.4" fill="none"/>' : ''}</svg>`;
+for (const [id, name] of [['bList','list'],['bMenu','menu'],['close','close'],['prev','left'],['next','right'],['fold','right']]) $(id).innerHTML = ICONS[name];
+$('unselect').innerHTML = ICONS.close + 'Зняти вибір';
+$('bFilter').innerHTML = ICONS.filter + '<i id="mark" hidden></i>';
+
+const ERAS = [
+  ['Доісторична', -10000, -750, 1000], ['Антична', -750, 375, 100], ['Середньовіччя', 375, 1500, 25],
+  ['Ранній новий час', 1500, 1800, 10], ['Новий час', 1800, 1991, 5], ['Новітній час', 1991, new Date().getFullYear(), 1],
+].map(([name, from, to, step]) => ({name, from, to, step}));
+const TYPES = {science:'наукові', culture:'культурні', military:'військові', social:'соціальні', economy:'економічні', people:'видатні люди', state:'держави'};
+
+// Fake test content only. An event can have several types; the first one the filters show gives the colour. x, y are pixels of map.webp; area is [rx, ry].
+const EVENTS = [
+  {id:1, type:'state', from:1600, to:1750, title:'Тестова держава', x:480, y:560, area:[120,75]},
+  {id:2, type:'culture', from:1540, to:1620, title:'Тестова подія А', x:260, y:550, area:[90,60]},
+  {id:3, type:['social','economy'], from:1580, to:1660, title:'Тестова подія Б з навмисно довгою назвою, яка не вміщується в один рядок', x:235, y:560},
+  {id:4, type:'military', from:1640, to:1658, title:'Тестова подія В', x:600, y:640, area:[70,50]},
+  {id:5, type:'people', from:1650, to:1740, title:'Тестова особа', x:410, y:515},
+  {id:6, type:'economy', from:1650, to:1780, title:'Тестова подія Г', x:535, y:790},
+  {id:7, type:'science', from:1750, to:1790, title:'Тестова подія Ґ', x:680, y:560},
+];
+const FILL = 'Це вигаданий текст для перевірки макета. Він показує, як читається стаття на вузькому екрані, скільки рядків видно у згорнутій панелі та як текст гортається в розгорнутій.';
+
+const S = {era:ERAS[3], date:1650, sel:null, open:false, list:false, filters:false, eras:false, off:new Set, from:null, to:null};
+const css = t => `var(--${t})`;
+const year = n => n < 0 ? `${-n} до н.е.` : `${n}`;
+const last = () => { const {from,to,step} = S.era; return from + Math.floor((to - from - (to === ERAS[5].to ? 0 : 1)) / step) * step; };
+const inEra = e => e.from < S.era.to && e.to > S.era.from;
+const types = e => [].concat(e.type);
+const colour = e => css(types(e).find(t => !S.off.has(t)) || types(e)[0]);
+const passes = e => types(e).some(t => !S.off.has(t)) && (S.from === null || e.to >= S.from) && (S.to === null || e.from <= S.to);
+const atDate = e => e.from < S.date + S.era.step && e.to >= S.date;
+const filtered = () => S.off.size > 0 || S.from !== null || S.to !== null;
+const selected = () => EVENTS.find(e => e.id === S.sel);
+
+/* Actions */
+let pushed = false, ignorePop = false;
+function select(id) {
+  const e = EVENTS.find(e => e.id === id);
+  if (S.sel === null) try { history.pushState({article:1}, ''); pushed = true; } catch {}
+  S.sel = id; S.open = false; S.list = S.filters = S.eras = false;
+  if (!atDate(e)) S.date = Math.max(S.era.from, S.era.from + Math.floor((e.from - S.era.from) / S.era.step) * S.era.step);
+  render(); $('text').scrollTop = 0;
+}
+function deselect(fromBack) {
+  S.sel = null; S.open = false;
+  if (pushed && !fromBack) { ignorePop = true; try { history.back(); } catch {} }
+  pushed = false; render();
+}
+addEventListener('popstate', () => { if (ignorePop) { ignorePop = false; return; } if (S.sel !== null) deselect(true); });
+function move(dir) {
+  const d = S.date + dir * S.era.step;
+  if (d < S.era.from || d > last()) return false;
+  S.date = d; render(); return true;
+}
+function resetFilters() { S.off.clear(); S.from = S.to = null; $('fFrom').value = $('fTo').value = ''; }
+function filterChanged() { const e = selected(); if (e && !passes(e)) deselect(); else render(); }
+let toastTimer;
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 2200); }
+
+/* Drawing */
+function render() {
+  const e = selected(), phone = $('phone'), W = phone.clientWidth, H = phone.clientHeight;
+  $('eraName').textContent = S.era.name;
+  $('era').setAttribute('aria-expanded', S.eras); $('eras').hidden = !S.eras;
+  $('eras').innerHTML = ERAS.map((a, i) => `<button data-era="${i}" aria-current="${a === S.era}">${a.name}<small>${year(a.from)} – ${i === 5 ? 'сьогодні' : year(a.to)}</small></button>`).join('');
+  $('bList').setAttribute('aria-expanded', S.list); $('bFilter').setAttribute('aria-expanded', S.list && S.filters);
+  $('mark').hidden = !filtered();
+  $('bFilter').setAttribute('aria-label', filtered() ? 'Фільтри, активні' : 'Фільтри');
+
+  // List
+  $('list').hidden = !S.list; $('filters').hidden = !S.filters; $('reset').hidden = !filtered();
+  $('fFrom').placeholder = year(S.era.from); $('fTo').placeholder = year(S.era.to);
+  $('types').innerHTML = Object.entries(TYPES).map(([k, n]) => `<button role="checkbox" data-type="${k}" aria-checked="${!S.off.has(k)}" style="--c:${css(k)}">${box(!S.off.has(k))}${n}</button>`).join('');
+  const all = EVENTS.filter(inEra), shown = all.filter(passes);
+  $('rows').innerHTML = shown.map(v => `<li><button data-ev="${v.id}" aria-pressed="${v.id === S.sel}" style="--c:${colour(v)}"><i></i><span>${v.title}</span><small>${v.from} – ${v.to}</small></button></li>`).join('');
+  $('none').hidden = shown.length > 0;
+  $('none').innerHTML = all.length ? 'За цими фільтрами подій немає.<br><button class="link" data-reset>Скинути фільтри</button>' : 'У цій епосі немає тестових подій. Вони є в епосі «Ранній новий час».';
+
+  // Article
+  $('phone').style.setProperty('--now', e ? colour(e) : '#fff');
+  $('unselect').hidden = !e || S.open || S.list;
+  $('article').hidden = !e; $('article').classList.toggle('open', S.open);
+  if (e) {
+    $('aTitle').textContent = e.title; $('aDate').textContent = year(S.date);
+    $('head').setAttribute('aria-expanded', S.open); $('fold').setAttribute('aria-label', S.open ? 'Згорнути статтю' : 'Розгорнути статтю');
+    const lead = atDate(e) ? `Тестовий запис на дату ${S.date}.` : 'На цю дату запису немає, тому тут загальний опис.';
+    $('text').innerHTML = `<p>${lead} ${FILL}</p>` + `<p>${FILL}</p>`.repeat(4) + '<h3>Джерела</h3><p>Тестове джерело</p>';
+    if (!S.open) $('text').scrollTop = 0;
+  }
+  $('base').classList.toggle('solid', !!e || S.list);
+
+  // Map: Ukraine is centred in the part of the screen that stays visible
+  const k = Math.min((W - 12) / 650, 1), low = H - (e ? 312 : 110);
+  const tx = W / 2 - 433 * k, ty = (56 + low) / 2 - 625 * k;
+  $('map').style.transform = `translate(${tx}px,${Math.min(ty, 0)}px) scale(${k})`;
+  const onMap = EVENTS.filter(v => inEra(v) && passes(v) && atDate(v) && (!e || v === e));
+  $('areas').innerHTML = '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>' +
+    onMap.filter(v => v.area).map(v => `<ellipse data-ev="${v.id}" cx="${v.x}" cy="${v.y}" rx="${v.area[0]}" ry="${v.area[1]}" fill="${colour(v)}" fill-opacity=".45" filter="url(#soft)"/>`).join('');
+  $('pins').innerHTML = onMap.map(v => `<button class="pin" data-ev="${v.id}" aria-label="${v.title}" aria-pressed="${v === e}" style="--c:${colour(v)};left:${tx + v.x * k}px;top:${Math.min(ty, 0) + v.y * k}px"><i></i>${v === e || v.type === 'state' ? `<span>${v.title}</span>` : ''}</button>`).join('');
+
+  // Keep names inside the screen
+  for (const n of document.querySelectorAll('.pin span')) {
+    const x = parseFloat(n.parentNode.style.left), half = n.offsetWidth / 2 + 6;
+    n.style.marginLeft = Math.max(half - x, 0) - Math.max(x + half - W, 0) + 'px';
+  }
+
+  $('now').textContent = year(S.date);
+  $('prev').disabled = S.date <= S.era.from; $('next').disabled = S.date >= last();
+  timeline(W, e);
+}
+function timeline(W, e) {
+  const {from, to, step} = S.era, pad = 14, X = v => pad + (v - from) / (to - from) * (W - pad * 2);
+  const off = v => (S.from !== null && v < S.from) || (S.to !== null && v > S.to) ? ' off' : '';
+  const wide = t => t.length * 6.3 + 10, room = Math.max(wide(year(from)), wide(year(to)));
+  const every = [1,2,5,10,20,25,50].map(n => n * step).find(n => n / (to - from) * (W - pad * 2) >= room) || to - from;
+  let h = '';
+  for (let v = from; v < to; v += step) h += `<u class="${off(v)}" style="left:${X(v)}px"></u>`;
+  const labels = [from];
+  for (let v = from + every; X(v) + room / 2 < W - 6 - wide(year(to)); v += every) if (X(v) - wide(year(v)) / 2 > 6 + wide(year(from))) labels.push(v);
+  labels.push(to);
+  for (const v of labels) {
+    const place = v === from ? 'left:6px' : v === to ? 'right:6px' : `left:${X(v)}px;transform:translateX(-50%)`;
+    h += `<u class="big${off(v)}" style="left:${X(v)}px"></u><span class="${off(v)}" style="${place}">${year(v)}</span>`;
+  }
+  if (e) { const a = Math.max(e.from, from), b = Math.min(e.to, to); h += `<i id="span" style="--c:${colour(e)};left:${X(a)}px;width:${X(b) - X(a)}px"></i>`; }
+  if (S.from !== null) h += `<svg class="flag" viewBox="0 0 8 10" style="left:${X(Math.min(Math.max(S.from, from), to))}px"><path d="M0 10V0L8 5Z" fill="#cdcdcd"/></svg>`;
+  if (S.to !== null) h += `<svg class="flag" viewBox="0 0 8 10" style="left:${X(Math.min(Math.max(S.to, from), to)) - 8}px"><path d="M8 0V10L0 5Z" fill="#cdcdcd"/></svg>`;
+  const half = wide(year(S.date)) / 2;
+  h += `<i id="cross" style="left:${X(S.date)}px"></i><span class="sel" style="left:${Math.min(Math.max(X(S.date), half), W - half)}px;transform:translateX(-50%)">${year(S.date)}</span>`;
+  $('line').innerHTML = h;
+}
+
+/* Events */
+$('era').onclick = () => { S.eras = !S.eras; render(); };
+$('bList').onclick = () => { S.eras = false; S.list = !S.list; S.filters = false; render(); };
+$('bFilter').onclick = () => { S.eras = false; if (S.list) S.filters = !S.filters; else S.list = S.filters = true; render(); if (S.filters) $('scroll').scrollTop = 0; };
+$('bMenu').onclick = () => toast('Вміст меню ще не визначено');
+$('head').onclick = $('fold').onclick = () => { S.open = !S.open; render(); };
+$('close').onclick = $('unselect').onclick = () => deselect();
+$('reset').onclick = () => { resetFilters(); render(); };
+$('phone').addEventListener('click', ev => {
+  const t = ev.target.closest('[data-ev],[data-era],[data-type],[data-reset]');
+  if (S.eras && !ev.target.closest('#era,#eras')) { S.eras = false; render(); if (!t) return; }
+  if (!t) return;
+  const d = t.dataset;
+  if (d.ev) { const id = +d.ev; if (id === S.sel) { S.list = S.filters = false; deselect(); } else select(id); }
+  else if (d.era) { S.era = ERAS[+d.era]; S.eras = false; S.date = +d.era === 3 ? 1650 : S.era.from; resetFilters(); if (S.sel !== null) deselect(); else render(); }
+  else if (d.type) { S.off.has(d.type) ? S.off.delete(d.type) : S.off.add(d.type); filterChanged(); $('types').querySelector(`[data-type=${d.type}]`).focus({preventScroll:true}); }
+  else { resetFilters(); render(); }
+});
+for (const [id, key] of [['fFrom','from'],['fTo','to']]) $(id).onchange = () => { const v = $(id).value.trim(); S[key] = /^-?\d+$/.test(v) ? +v : null; filterChanged(); };
+for (const [id, dir] of [['prev',-1],['next',1]]) {
+  const b = $(id); let wait, held = false;
+  const stop = () => { clearTimeout(wait); clearInterval(wait); };
+  b.onpointerdown = () => { held = false; wait = setTimeout(() => { held = true; wait = setInterval(() => move(dir) || stop(), 130); }, 400); };
+  b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
+  b.oncontextmenu = ev => ev.preventDefault();
+  b.onclick = () => { if (!held) move(dir); held = false; };
+}
+addEventListener('keydown', ev => {
+  if (ev.key !== 'Escape') return;
+  if (S.eras) S.eras = false; else if (S.list) S.list = S.filters = false; else if (S.sel !== null) return deselect(); else return;
+  render();
+});
+
+/* Screens for review: #start #list #filters #article #article-open */
+const SCREENS = {start:'Старт', list:'Список подій', filters:'Список із фільтрами', article:'Згорнута стаття', 'article-open':'Розгорнута стаття'};
+function show(name) {
+  resetFilters(); Object.assign(S, {era:ERAS[3], date:1650, sel:null, open:false, list:false, filters:false, eras:false});
+  if (name === 'list') S.list = true;
+  if (name === 'filters') { S.list = S.filters = true; S.off.add('military'); S.from = 1600; $('fFrom').value = 1600; }
+  if (name.startsWith('article')) { select(3); S.open = name === 'article-open'; }
+  render();
+}
+$('jumps').innerHTML = Object.entries(SCREENS).map(([k, n]) => `<button data-screen="${k}">${n}</button>`).join('');
+$('jumps').onclick = ev => { const k = ev.target.dataset.screen; if (k) show(k); };
+$('widths').innerHTML = [360, 390].map(w => `<button data-w="${w}" aria-pressed="${w === 390}">${w} px</button>`).join('');
+$('widths').onclick = ev => { const w = ev.target.dataset.w; if (!w) return; $('phone').style.setProperty('--w', w + 'px'); for (const b of $('widths').children) b.setAttribute('aria-pressed', b === ev.target); render(); };
+const size = new ResizeObserver(() => render()); size.observe($('phone'));
+show(SCREENS[location.hash.slice(1)] ? location.hash.slice(1) : 'start');
+}
+</script>
+</body>
+</html>
