@@ -1,0 +1,46 @@
+# Table order is build order. All three stories touch the same map code, so they form one lane.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Visitors see events on the map of Ukraine"
+description = "A visitor opens the deployed site, in any of the three languages, and sees the test events of the date in the link as points on a map of Ukraine. The maintainer makes the repository public, turns on GitHub Pages and switches the ukr.fyi domain."
+verify = "On ukr.fyi, links with two different dates show different test events, Crimea is part of Ukraine in all three languages, and events still show with the base map blocked."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11", "E01-REQ-12", "E01-REQ-13", "E01-REQ-18", "E01-REQ-29"]
+invariants = ["INV-1", "INV-2", "INV-4", "INV-5", "INV-6"]
+context = ["_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md", "_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md", "design/figma/README.md", "design/figma/tokens/view.css", "design/icons/README.md", "design/mobile/README.md", "design/mobile/index.html"]
+references = ["architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md (AD-15, AD-17, AD-18)", "architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-1, AD-2, AD-3, AD-5, AD-6, AD-8, AD-10, AD-12)", "design — design/figma/README.md", "design — design/mobile/README.md"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Visitors see states and areas change over time"
+description = "Events with an area show it with the edge softness their author chose, and the shape follows the date. States and neighbouring states always carry their names; other events show theirs on hover."
+verify = "Links with two dates show a test state with different borders and its name, and test areas at all five softness levels look distinct."
+covers = ["E01-REQ-14", "E01-REQ-15", "E01-REQ-16", "E01-REQ-17", "E01-REQ-31"]
+invariants = ["INV-6"]
+context = ["_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md", "_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md", "design/figma/README.md", "design/figma/tokens/view.css"]
+references = ["architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md (AD-16, AD-17)", "architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-2, AD-4)", "design — design/figma/README.md"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Visitors read about an event"
+description = "A visitor picks an event on the map or follows its link, reads its article for the selected date on a phone or a wide screen, and closes it to see every event again. The maintainer creates the image storage and puts one test image in it."
+verify = "On ukr.fyi, clicking a test event opens its article and changes the address; that address opens the same article in another browser, and another date shows different text. Each way of closing brings the other events back, also at phone width."
+covers = ["E01-REQ-19", "E01-REQ-20", "E01-REQ-21", "E01-REQ-22", "E01-REQ-23", "E01-REQ-24", "E01-REQ-25", "E01-REQ-26", "E01-REQ-27", "E01-REQ-28", "E01-REQ-30", "E01-REQ-32", "E01-REQ-33", "E01-REQ-34", "E01-REQ-35", "E01-REQ-36", "E01-REQ-37", "E01-REQ-38", "E01-REQ-39", "E01-REQ-40", "E01-REQ-41", "E01-REQ-42", "E01-REQ-43", "E01-REQ-44", "E01-REQ-45", "E01-REQ-46"]
+invariants = ["INV-4", "INV-5", "INV-6"]
+context = ["_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md", "_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md", "design/figma/README.md", "design/figma/tokens/view.css", "design/icons/README.md", "design/mobile/README.md", "design/mobile/index.html"]
+references = ["architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md, section Component and state flows (AD-18)", "architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-4, AD-8, AD-12, AD-14)", "design — design/figma/README.md", "design — design/mobile/README.md"]
+after = [2]
+hitl = true
+risk = "medium"
+refine = true
