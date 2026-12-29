@@ -210,7 +210,7 @@ intake/           the Cloudflare Worker
 ```mermaid
 erDiagram
   ERA }o--o{ EVENT : "overlaps in time"
-  EVENT }o--|| EVENT_TYPE : "has"
+  EVENT }o--|{ EVENT_TYPE : "has, in order"
   EVENT ||--|{ MAP_SHAPE : "appears as"
   EVENT ||--o{ DATED_ENTRY : "is described by"
 ```
