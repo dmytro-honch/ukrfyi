@@ -1,0 +1,581 @@
+{
+ "variables": [
+  [
+   "Schemes/Primary",
+   "COLOR",
+   "#904b3c"
+  ],
+  [
+   "Schemes/Surface Tint",
+   "COLOR",
+   "#904b3c"
+  ],
+  [
+   "Schemes/On Primary",
+   "COLOR",
+   "#ffffff"
+  ],
+  [
+   "Schemes/Primary Container",
+   "COLOR",
+   "#ffdad3"
+  ],
+  [
+   "Schemes/On Primary Container",
+   "COLOR",
+   "#733427"
+  ],
+  [
+   "Schemes/Secondary",
+   "COLOR",
+   "#77574f"
+  ],
+  [
+   "Schemes/On Secondary",
+   "COLOR",
+   "#ffffff"
+  ],
+  [
+   "Schemes/Secondary Container",
+   "COLOR",
+   "#ffdad3"
+  ],
+  [
+   "Schemes/On Secondary Container",
+   "COLOR",
+   "#5d3f39"
+  ],
+  [
+   "Schemes/Tertiary",
+   "COLOR",
+   "#6e5d2e"
+  ],
+  [
+   "Schemes/On Tertiary",
+   "COLOR",
+   "#ffffff"
+  ],
+  [
+   "Schemes/Tertiary Container",
+   "COLOR",
+   "#f8e0a6"
+  ],
+  [
+   "Schemes/On Tertiary Container",
+   "COLOR",
+   "#544519"
+  ],
+  [
+   "Schemes/Error",
+   "COLOR",
+   "#ba1a1a"
+  ],
+  [
+   "Schemes/On Error",
+   "COLOR",
+   "#ffffff"
+  ],
+  [
+   "Schemes/Error Container",
+   "COLOR",
+   "#ffdad6"
+  ],
+  [
+   "Schemes/On Error Container",
+   "COLOR",
+   "#93000a"
+  ],
+  [
+   "Schemes/Background",
+   "COLOR",
+   "#fff8f6"
+  ],
+  [
+   "Schemes/On Background",
+   "COLOR",
+   "#231917"
+  ],
+  [
+   "Schemes/Surface",
+   "COLOR",
+   "#fff8f6"
+  ],
+  [
+   "Schemes/On Surface",
+   "COLOR",
+   "#231918"
+  ],
+  [
+   "Schemes/Surface Variant",
+   "COLOR",
+   "#f5ddd9"
+  ],
+  [
+   "Schemes/On Surface Variant",
+   "COLOR",
+   "#534340"
+  ],
+  [
+   "Schemes/Outline",
+   "COLOR",
+   "#85736f"
+  ],
+  [
+   "Schemes/Outline Variant",
+   "COLOR",
+   "#d8c2bd"
+  ],
+  [
+   "Schemes/Shadow",
+   "COLOR",
+   "#000000"
+  ],
+  [
+   "Schemes/Scrim",
+   "COLOR",
+   "#000000"
+  ],
+  [
+   "Schemes/Inverse Surface",
+   "COLOR",
+   "#392e2c"
+  ],
+  [
+   "Schemes/Inverse On Surface",
+   "COLOR",
+   "#ffede9"
+  ],
+  [
+   "Schemes/Inverse Primary",
+   "COLOR",
+   "#ffb4a4"
+  ],
+  [
+   "Schemes/Primary Fixed",
+   "COLOR",
+   "#ffdad3"
+  ],
+  [
+   "Schemes/On Primary Fixed",
+   "COLOR",
+   "#3a0a03"
+  ],
+  [
+   "Schemes/Primary Fixed Dim",
+   "COLOR",
+   "#ffb4a4"
+  ],
+  [
+   "Schemes/On Primary Fixed Variant",
+   "COLOR",
+   "#733427"
+  ],
+  [
+   "Schemes/Secondary Fixed",
+   "COLOR",
+   "#ffdad3"
+  ],
+  [
+   "Schemes/On Secondary Fixed",
+   "COLOR",
+   "#2c1510"
+  ],
+  [
+   "Schemes/Secondary Fixed Dim",
+   "COLOR",
+   "#e7bdb4"
+  ],
+  [
+   "Schemes/On Secondary Fixed Variant",
+   "COLOR",
+   "#5d3f39"
+  ],
+  [
+   "Schemes/Tertiary Fixed",
+   "COLOR",
+   "#f8e0a6"
+  ],
+  [
+   "Schemes/On Tertiary Fixed",
+   "COLOR",
+   "#241a00"
+  ],
+  [
+   "Schemes/Tertiary Fixed Dim",
+   "COLOR",
+   "#dbc48c"
+  ],
+  [
+   "Schemes/On Tertiary Fixed Variant",
+   "COLOR",
+   "#544519"
+  ],
+  [
+   "Schemes/Surface Dim",
+   "COLOR",
+   "#e8d6d3"
+  ],
+  [
+   "Schemes/Surface Bright",
+   "COLOR",
+   "#fff8f6"
+  ],
+  [
+   "Schemes/Surface Container Lowest",
+   "COLOR",
+   "#ffffff"
+  ],
+  [
+   "Schemes/Surface Container Low",
+   "COLOR",
+   "#fff0ee"
+  ],
+  [
+   "Schemes/Surface Container",
+   "COLOR",
+   "#fceae6"
+  ],
+  [
+   "Schemes/Surface Container High",
+   "COLOR",
+   "#f7e4e1"
+  ],
+  [
+   "Schemes/Surface Container Highest",
+   "COLOR",
+   "#f1dfdb"
+  ]
+ ],
+ "text": [
+  {
+   "name": "material-theme/display/large",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 57,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 64
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": -0.25
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/display/medium",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 45,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 52
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/display/small",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 36,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 44
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/headline/large",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 32,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 40
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/headline/medium",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 28,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 36
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/headline/small",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 24,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 32
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/body/large",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 16,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 24
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.5
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/body/medium",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 14,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 20
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.25
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/body/small",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 12,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 16
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.4000000059604645
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/label/large",
+   "font": {
+    "family": "Roboto",
+    "style": "Medium",
+    "variationSettings": {
+     "wght": 500,
+     "wdth": 100
+    }
+   },
+   "size": 14,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 20
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.10000000149011612
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/label/medium",
+   "font": {
+    "family": "Roboto",
+    "style": "Medium",
+    "variationSettings": {
+     "wght": 500,
+     "wdth": 100
+    }
+   },
+   "size": 12,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 16
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.5
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/label/small",
+   "font": {
+    "family": "Roboto",
+    "style": "Medium",
+    "variationSettings": {
+     "wght": 500,
+     "wdth": 100
+    }
+   },
+   "size": 11,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 16
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.5
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/title/large",
+   "font": {
+    "family": "Roboto",
+    "style": "Regular",
+    "variationSettings": {
+     "wght": 400,
+     "wdth": 100
+    }
+   },
+   "size": 22,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 28
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/title/medium",
+   "font": {
+    "family": "Roboto",
+    "style": "Medium",
+    "variationSettings": {
+     "wght": 500,
+     "wdth": 100
+    }
+   },
+   "size": 16,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 24
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.15000000596046448
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  },
+  {
+   "name": "material-theme/title/small",
+   "font": {
+    "family": "Roboto",
+    "style": "Medium",
+    "variationSettings": {
+     "wght": 500,
+     "wdth": 100
+    }
+   },
+   "size": 14,
+   "lh": {
+    "unit": "PIXELS",
+    "value": 20
+   },
+   "ls": {
+    "unit": "PIXELS",
+    "value": 0.10000000149011612
+   },
+   "case": "ORIGINAL",
+   "deco": "NONE"
+  }
+ ]
+}

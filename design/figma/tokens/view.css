@@ -1,0 +1,39 @@
+/* Colours and sizes the View frame really uses. Names are ours; the layers have raw values. */
+:root {
+  --color-panel: rgb(4 1 10 / 0.9);
+  --color-timeline-bg: rgb(0 0 0 / 0.8);
+  --color-control-bg: #000000;
+  --color-row-active-bg: #000000;
+  --color-text-strong: #ffffff;
+  --color-text: #cdcdcd;
+  --color-text-muted: #888888;
+  --color-icon: #cdcdcd;
+  --color-marker: #d9d9d9;
+  --color-divider: #d9d9d9;
+  --color-divider-subtle: #232323;
+  --color-accent: #cc00ff;
+  --color-culture-area: rgb(196 196 0 / 0.5);
+  --color-region-fill: rgb(255 255 255 / 0.2);
+  --color-region-stroke: rgb(0 0 0 / 0.1);
+  --color-event-science: #0084ff;
+  --color-event-culture: #cc00ff;
+  --color-event-military: #ff1e00;
+  --color-event-social: #00ff08;
+  --color-event-economy: #ffbf00;
+  --color-event-people: #ffffff;
+  --opacity-inactive: 0.2;
+  --shadow-control: 0 3px 0 0 rgb(255 255 255 / 0.2);
+  --blur-culture-area: 25px;
+  --radius-control: 20px;
+  --radius-input: 13px;
+  --radius-marker: 1px;
+  --size-control: 40px;
+  --size-input-height: 25px;
+  --size-panel-width: 360px;
+  --size-description-width: 500px;
+  --size-timeline-height: 54px;
+  --font-family: 'Inter', sans-serif;
+  --font-size: 12px;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+}

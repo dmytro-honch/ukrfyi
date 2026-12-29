@@ -1,0 +1,203 @@
+0:3 FRAME "View" 0,0,1920,960 fill=#ffffff
+ 1:6 RECTANGLE "image 1" 0,0,1920,1081 fill=IMAGE(c6f3088b492338b7dcd66db1db077021e4a8bd96,FILL)
+ 0:5 FRAME "ukraine 1" 1036,405,642,429 HIDDEN
+  0:6 GROUP "Group 23" 1036.26,405.51,641.46,428.22
+   0:7 VECTOR "UA-40" 1435.07,812.59,19.44,21.14 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:8 VECTOR "UA-43" 1403.19,740.79,147.78,92.67 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:9 VECTOR "UA-71" 1301.28,527.65,116.53,96.79 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:10 VECTOR "UA-74" 1332.46,405.51,106.95,115.7 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:11 VECTOR "UA-77" 1134.52,612.47,93.14,50.55 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:12 VECTOR "UA-12" 1420.28,584.48,141.08,92.58 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:13 VECTOR "UA-14" 1547.42,582.18,90.45,125.78 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:14 VECTOR "UA-26" 1086.15,564.54,74.8,98.56 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:15 VECTOR "UA-63" 1487.57,514.89,114.75,105.34 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:16 VECTOR "UA-65" 1368.94,669.6,127.23,93.92 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:17 VECTOR "UA-68" 1178.01,507.33,62.63,117.12 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:18 VECTOR "UA-30" 1323.43,507.55,20.94,21.3 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:19 VECTOR "UA-32" 1289.22,454.48,102.63,130.92 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:20 VECTOR "UA-35" 1306.38,581.63,146.98,80.16 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:21 VECTOR "UA-09" 1593.37,535.47,84.36,122.26 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:22 VECTOR "UA-46" 1054.14,503.37,98.74,106.7 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:23 VECTOR "UA-48" 1322.68,636.17,105.39,93.97 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:24 VECTOR "UA-51" 1251.78,636.14,109.66,156.64 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:25 VECTOR "UA-53" 1389.37,509.58,120.5,100.29 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:26 VECTOR "UA-56" 1140.92,430.37,93.71,109.68 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:27 VECTOR "UA-59" 1419.71,406.15,97.06,128.05 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:28 VECTOR "UA-61" 1127.76,525.54,61.27,95.94 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:29 VECTOR "UA-21" 1036.26,589.69,88.29,64.27 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:30 VECTOR "UA-05" 1221.99,546.42,93.93,98.59 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:31 VECTOR "UA-07" 1088.38,429.3,88.66,95.1 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:32 VECTOR "UA-23" 1462.1,640.8,110.04,107.64 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+   0:33 VECTOR "UA-18" 1215.52,445.72,90.3,117.44 fill=#ffffff/0.2 stroke=#000000/0.1 sw=1 INSIDE
+ 24:158 VECTOR "Vector 56" 1167.29,465.95,292.22,269.32 fill=#c4c400/0.5 fx=[{"t":"LAYER_BLUR","r":25,"v":true}]
+ 24:79 GROUP "Legend_1" 0,0,360,896
+  55:1504 RECTANGLE "Rectangle 78" 0,0,360,896 fill=#04010a/0.9
+  13:2 TEXT "" 29,381,320,15 fill=#cdcdcd txt="Буго-дністровська культура" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  43:72 VECTOR "Vector 42" 10,384,9,9 fill=#d9d9d9 rad=1
+  55:1126 VECTOR "Vector 65" 10,476,9,9 fill=#d9d9d9 rad=1
+  55:1127 VECTOR "Vector 66" 10,522,9,9 fill=#d9d9d9 rad=1
+  55:1128 VECTOR "Vector 67" 10,568,9,9 fill=#d9d9d9 rad=1
+  15:6 TEXT "" 100,401,250,15 fill=#888888 txt="6500 до н.е. — 5000 до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:52 RECTANGLE "Rectangle 71" 8,421,352,1 fill=#232323
+  60:7 RECTANGLE "Rectangle 79" 8,375,352,1 fill=#232323
+  15:89 TEXT "" 29,473,320,15 fill=#cdcdcd txt="Середньостогівська культура" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:93 TEXT "" 100,493,250,15 fill=#888888 txt="4500 до н.е. — 3500 до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:95 RECTANGLE "Rectangle 73" 8,513,352,1 fill=#232323
+  15:111 TEXT "" 29,565,320,30 fill=#cdcdcd txt="Культура шнурової кераміки (Культура бойових сокир)" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:115 TEXT "" 100,600,250,15 fill=#888888 txt="2900 до н.е. — 2300 до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:117 RECTANGLE "Rectangle 75" 8,620,352,1 fill=#232323
+  24:180 RECTANGLE "Rectangle 77" 0,422,360,45 fill=#000000
+  15:54 TEXT "" 30,427,320,15 fill=#cdcdcd txt="Трипільська культура" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:56 TEXT "" 100,447,250,15 fill=#888888 txt="5400 до н.е. — 2700 до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:77 RECTANGLE "Rectangle 72" 8,467,352,1 fill=#232323
+  15:90 TEXT "" 29,519,320,15 fill=#cdcdcd txt="Ямна культура" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1125 VECTOR "Vector 64" 10,430,9,9 fill=#d9d9d9 rad=1
+  43:74 VECTOR "Vector 63" 12,429,8,8 fill=#ffffff rad=1
+  15:94 TEXT "" 100,539,250,15 fill=#888888 txt="3300 до н.е. — 2600 до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  15:96 RECTANGLE "Rectangle 74" 8,559,352,1 fill=#232323
+ 55:1134 GROUP "Selector Eras" 10,10,231,40
+  55:1135 RECTANGLE "Rectangle 6" 10,10,231,40 fill=#000000 rad=20 fx=[{"t":"DROP_SHADOW","r":0,"s":0,"o":{"x":0,"y":3},"c":"#ffffff/0.2","v":true}]
+  55:1136 TEXT "" 30,14,27.05,15 fill=#cdcdcd txt="Age:" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1137 TEXT "" 30,31,65,15 fill=#ffffff txt="Prehistoric" align=LEFT/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+  55:1138 VECTOR "Vector 31" 100,38,6.24,4 stroke=#ffffff sw=1 INSIDE
+ 55:1139 GROUP "Timeline" 0,906,1920,54
+  55:1140 VECTOR "Rectangle 6" 0,906,1920,54 fill=#000000/0.8
+  55:1141 TEXT "" 5,942,54,15 fill=#cdcdcd txt="10000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1142 TEXT "" 401,942,48,15 fill=#cdcdcd txt="8000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1143 TEXT "" 1193,942,48,15 fill=#888888 txt="4000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1144 TEXT "" 797,942,48,15 fill=#ffffff txt="6000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1145 TEXT "" 1589,942,48,15 fill=#888888 txt="2000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1146 TEXT "" 1827,942,40,15 fill=#888888 txt="750 bc" align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1147 TEXT "" 203,942,48,15 fill=#cdcdcd txt="9000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1148 TEXT "" 599,942,47,15 fill=#cdcdcd txt="7000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1149 TEXT "" 1391,942,48,15 fill=#888888 txt="3000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1150 TEXT "" 995,942,48,15 fill=#888888 txt="5000 bc" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  55:1151 GROUP "Scale" 5,929,1910,8
+   55:1152 GROUP "small pionts" 5,929,1910,8
+    55:1153 RECTANGLE "Rectangle 120" 5,929,8,8 fill=#cdcdcd rad=6
+    55:1154 RECTANGLE "Rectangle 121" 203,929,8,8 fill=#cdcdcd rad=6
+    55:1155 RECTANGLE "Rectangle 122" 401,929,8,8 fill=#cdcdcd rad=6
+    55:1156 RECTANGLE "Rectangle 123" 599,929,8,8 fill=#cdcdcd rad=6
+    55:1157 RECTANGLE "Rectangle 124" 797,929,8,8 fill=#cdcdcd rad=6
+    55:1158 RECTANGLE "Rectangle 125" 995,929,8,8 fill=#888888 rad=6
+    55:1159 RECTANGLE "Rectangle 126" 1193,929,8,8 fill=#888888 rad=6
+    55:1160 RECTANGLE "Rectangle 127" 1391,929,8,8 fill=#888888 rad=6
+    55:1161 RECTANGLE "Rectangle 128" 1589,929,8,8 fill=#888888 rad=6
+    55:1162 RECTANGLE "Rectangle 129" 1787,929,8,8 fill=#888888 rad=6
+    55:1163 RECTANGLE "Rectangle 130" 1907,929,8,8 fill=#888888 rad=6
+   55:1164 GROUP "big points" 5,932,1910,2
+    TICKS x,w,h: 17,2,2 ; 5,2,2 ; 809,2,2 ; 413,2,2 ; 1205,2,2 ; 215,2,2 ; 1007,2,2 ; 611,2,2 ; 1403,2,2 ; 1631,2,2 ; 113,2,2 ; 905,2,2 ... last 1721 fill=#cdcdcd
+  55:1476 GROUP "Period" 701,922,296,15
+   55:1477 RECTANGLE "Period" 701,922,296,2 fill=#cc00ff rad=1
+   55:1478 ELLIPSE "Date" 710,929,8,8 stroke=#cc00ff sw=2 INSIDE
+  64:3 RECTANGLE "Rectangle 538" 8,909,2,17 fill=#cdcdcd
+  64:4 RECTANGLE "Rectangle 539" 800,909,2,17 fill=#d9d9d9
+  64:5 VECTOR "Vector 80" 12,910,8,10 fill=#cdcdcd
+  64:6 VECTOR "Vector 81" 798,921,8,10 rot=180 fill=#d9d9d9
+ 55:1479 GROUP "Year picker - Until" 869,856,182,40
+  55:1480 GROUP "selected year" 897,856,126,40
+   55:1481 VECTOR "Vector 77" 897,856,126,40 fill=#000000
+   55:1482 TEXT "" 925,860,70,15 fill=#cdcdcd txt="Date" align=CENTER/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   55:1483 TEXT "" 925,877,70,15 fill=#cc00ff txt=" 6 400 bc" align=CENTER/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT|Inter Bold 12 lh=auto ls=0PERCENT
+  55:1484 GROUP "right" 1011,856,40,40
+   55:1485 RECTANGLE "Rectangle 11" 1011,856,40,40 fill=#000000 rad=20
+   55:1486 VECTOR "Vector 34" 1038,885,11,18 rot=-180 fill=#cdcdcd
+  55:1487 GROUP "left" 869,856,40,40
+   55:1488 RECTANGLE "Rectangle 12" 869,856,40,40 fill=#000000 rad=20
+   55:1489 VECTOR "Vector 79" 883,867,11,18 rot=0 fill=#cdcdcd
+ 72:424 GROUP "Group 58" 10,70,320,295
+  72:423 GROUP "Group 57" 10,165,145,165
+   72:417 GROUP "Group 51" 20,190,135,15
+    72:411 GROUP "Group 45" 20,193,10,10 op=0.2
+     70:37 VECTOR "Vector 68" 20,194,9,9 fill=#0084ff rad=1
+     70:38 VECTOR "Vector 69" 22,193,8,8 fill=#0084ff rad=1
+    70:6 TEXT "" 35,190,120,15 fill=#888888 txt="наукові" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   72:418 GROUP "Group 52" 20,240,135,15
+    72:413 GROUP "Group 47" 20,243,10,10 op=0.2
+     70:43 VECTOR "Vector 74" 20,244,9,9 fill=#ff1e00 rad=1
+     70:46 VECTOR "Vector 77" 22,243,8,8 fill=#ff1e00/0 rad=1
+    70:34 TEXT "" 35,240,120,15 fill=#888888 txt="військові" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   72:420 GROUP "Group 54" 20,215,135,15
+    72:412 GROUP "Group 46" 20,218,10,10
+     70:39 VECTOR "Vector 70" 20,219,9,9 fill=#cc00ff rad=1
+     70:40 VECTOR "Vector 71" 22,218,8,8 fill=#cc00ff rad=1
+    70:7 TEXT "" 35,215,120,15 fill=#cdcdcd txt="культурні" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   72:421 GROUP "Group 55" 20,265,135,15
+    72:414 GROUP "Group 48" 20,268,10,10 op=0.2
+     70:44 VECTOR "Vector 75" 20,269,9,9 fill=#00ff08 rad=1
+     70:47 VECTOR "Vector 78" 22,268,8,8 fill=#00ff08 rad=1
+    70:35 TEXT "" 35,265,120,15 fill=#888888 txt="соціальні" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   72:419 GROUP "Group 53" 20,290,135,15
+    72:415 GROUP "Group 49" 20,293,10,10 op=0.2
+     70:41 VECTOR "Vector 72" 20,294,9,9 fill=#ffbf00 rad=1
+     70:42 VECTOR "Vector 73" 22,293,8,8 fill=#ffbf00 rad=1
+    70:8 TEXT "" 35,290,120,15 fill=#888888 txt="економічні" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   72:422 GROUP "Group 56" 20,315,135,15
+    72:416 GROUP "Group 50" 20,318,10,10 op=0.2
+     70:45 VECTOR "Vector 76" 20,319,9,9 fill=#ffffff rad=1
+     70:48 VECTOR "Vector 79" 22,318,8,8 fill=#ffffff rad=1
+    70:36 TEXT "" 35,315,120,15 fill=#888888 txt="видатних людей" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   55:1516 TEXT "" 10,165,102,15 fill=#cdcdcd txt="Показувати ліше:" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+  72:408 GROUP "Group 44" 10,70,320,295
+   55:1514 TEXT "" 10,95,162,15 fill=#cdcdcd txt="Показувати проміжок часу:" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   71:403 GROUP "Group 41" 20,120,310,25
+    72:405 GROUP "Time input - from" 20,120,151,25 fx=[{"t":"DROP_SHADOW","r":0,"s":0,"o":{"x":0,"y":3},"c":"#ffffff/0.2","v":true}]
+     55:1507 RECTANGLE "Rectangle 540" 20,120,151,25 fill=#000000 rad=13
+     55:1510 TEXT "" 62,125,50,15 fill=#ffffff txt="10000" align=CENTER/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+     55:1512 TEXT "" 122,125,39,15 fill=#cdcdcd txt="до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+     55:1505 TEXT "" 30,125,22,15 fill=#cdcdcd txt="Від:" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+    72:406 GROUP "Time input - up to" 181,120,149,25
+     55:1509 RECTANGLE "Rectangle 541" 181,120,149,25 fill=#000000 rad=13 fx=[{"t":"DROP_SHADOW","r":0,"s":0,"o":{"x":0,"y":3},"c":"#ffffff/0.2","v":true}]
+     55:1513 TEXT "" 281,125,39,15 fill=#cdcdcd txt="до н.е." align=RIGHT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+     55:1511 TEXT "" 221,125,50,15 fill=#ffffff txt="6000" align=CENTER/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+     55:1506 TEXT "" 191,125,20,15 fill=#cdcdcd txt="До:" align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+   86:20 TEXT "" 161,70,37,15 fill=#cdcdcd txt="Filters" align=CENTER/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+   86:23 TEXT "" 159,350,41,15 fill=#cdcdcd txt="Events" align=CENTER/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+   86:24 TEXT "" 159,350,41,15 fill=#cdcdcd txt="Events" align=CENTER/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+ 57:1699 GROUP "Toggle hide/show " 1870,80,40,40
+  57:1700 RECTANGLE "Rectangle 2" 1870,80,40,40 fill=#000000 rad=20
+  57:1703 VECTOR "Vector 25" 1878,109,30,0 rot=36.87 stroke=#cdcdcd sw=2 CENTER
+  57:1705 VECTOR "Vector 74" 1878,93,24,14 stroke=#cdcdcd sw=2 INSIDE
+  57:1706 VECTOR "Vector 75" 1886,96,8,8 stroke=#cdcdcd sw=2 CENTER
+ 86:57 GROUP "Settings" 1870,693,40,40
+  57:1708 RECTANGLE "Rectangle 2" 1870,693,40,40 fill=#000000 rad=20
+  57:1709 VECTOR "Vector" 1879,702,22,22 stroke=#cdcdcd sw=1 CENTER
+  57:1710 ELLIPSE "Ellipse 16" 1886,709,8,8 stroke=#cdcdcd sw=2 CENTER
+ 57:1711 GROUP "Zoom in" 1870,743,40,40
+  57:1712 RECTANGLE "Rectangle 2" 1870,743,40,40 fill=#000000 rad=20
+  57:1714 GROUP "Group 19" 1880,753,20,20
+   57:1715 VECTOR "Vector 24" 1890,753,0,20 stroke=#cdcdcd sw=2 CENTER
+   57:1716 VECTOR "Vector 25" 1880,763,20,0 stroke=#cdcdcd sw=2 CENTER
+ 86:56 GROUP "Zoom out" 1870,793,40,40
+  57:1717 RECTANGLE "Rectangle 554" 1870,793,40,40 fill=#000000 rad=20
+  57:1718 GROUP "Group 35" 1880,813,20,0
+   57:1724 GROUP "Group 19" 1880,813,20,0
+    57:1725 VECTOR "Vector 25" 1880,813,20,0 stroke=#cdcdcd sw=2 CENTER
+ 64:7 VECTOR "Rectangle 557" 716,941,4,3 rot=-180 fill=#cc00ff
+ 64:15 VECTOR "Rectangle 558" 712,925,4,3 rot=0 fill=#cc00ff
+ 64:16 VECTOR "Rectangle 559" 706,935,4,3 rot=90 fill=#cc00ff
+ 64:357 VECTOR "Rectangle 560" 722,931,4,3 rot=-90 fill=#cc00ff
+ 56:1675 GROUP "Toggle events" 263,10,40,40 fx=[{"t":"DROP_SHADOW","r":0,"s":0,"o":{"x":0,"y":3},"c":"#ffffff/0.2","v":true}]
+  56:1676 RECTANGLE "Rectangle 2" 263,10,40,40 fill=#000000 rad=20
+  56:1677 RECTANGLE "Rectangle 3" 279,22,15,2 fill=#cdcdcd rad=2
+  56:1678 RECTANGLE "Rectangle 4" 279,29,8,2 fill=#cdcdcd rad=2
+  56:1679 RECTANGLE "Rectangle 5" 279,36,13,2 fill=#cdcdcd rad=2
+  86:53 RECTANGLE "Rectangle 567" 272,21,4,4 fill=#cdcdcd rad=4
+  86:54 RECTANGLE "Rectangle 568" 272,28,4,4 fill=#cdcdcd rad=4
+  86:55 RECTANGLE "Rectangle 569" 272,35,4,4 fill=#cdcdcd rad=4
+ 72:426 GROUP "Toggle filters" 310,10,40,40 fx=[{"t":"DROP_SHADOW","r":0,"s":0,"o":{"x":0,"y":3},"c":"#ffffff/0.2","v":true}]
+  55:1499 RECTANGLE "Rectangle 3" 310,10,40,40 fill=#000000 stroke=#cdcdcd sw=2 INSIDE rad=20
+  55:1503 VECTOR "Vector 26" 322,21,16,18 stroke=#cdcdcd sw=2 CENTER
+ 86:19 RECTANGLE "Rectangle 563" 0,77,156,1 fill=#d9d9d9
+ 86:25 RECTANGLE "Rectangle 565" 0,357,154,1 fill=#d9d9d9
+ 86:21 RECTANGLE "Rectangle 564" 203,77,156,1 fill=#d9d9d9
+ 86:26 RECTANGLE "Rectangle 566" 205,357,154,1 fill=#d9d9d9
+ 86:44 GROUP "Current date description" 1420,130,500,533
+  64:2 RECTANGLE "Rectangle 80" 1420,130,500,533 fill=#04010a/0.9
+  86:42 TEXT "" 1430,140,198,15 fill=#cdcdcd txt="Трипільська культура - 6 400 bc" align=LEFT/TOP seg=Inter Bold 12 lh=auto ls=0PERCENT
+  86:43 TEXT "" 1430,165,480,480 fill=#ffffff txt="Кукуте́нь-трипі́льська культу́ра, або просто Трипі́льська культу́ра, також Трипілля[1][2], культу́ра Кукуте́нь (рум. Cultura Cucuteni), культурна спільність Трипі́лля-Кукуте́нь — археологічна культура часів неоліту і раннього енеоліту, українська назва якої походить від назви села Трипілля на Київщині, а румунська — від назви румунського села Кукутень, де наприкінці XIX ст. були незалежно відкриті перші археологічні знахідки артефактів цієї культури.\n\nТрипільська культура зародилася близько 5400—5300 років до н. е.[3] на теренах румунського Прикарпаття в нижній течії басейну річки Серет і набула найбільшого піднесення та поширення між 4200 та 3200 роками до н. е., коли її представники розселилися на територіях сучасної Правобережної України, Східної Румунії та Молдови, займаючи площу понад 350 тис. км². В цей час поселення трипільців (протоміста) були найбільшими у Європі: кількість мешканців деяких з них перевищувала 15 тис. осіб,[4] а загальна чисельність населення в цей період дослідниками оцінюється від 400 тис. до 2 млн осіб.[5] Занепад культури почався бл. 3200 до н. е. через поступові кліматичні перетворення, які спричинили зміну способів господарювання населення і його перехід до кочового скотарства. Остаточно зникла бл. 2700 до н. е.[3]\n\nУкраїна. Трипільська культура є однією з основних землеробських культур кам'яно-мідної доби (енеоліту) на теренах України. Площа поширення трипільців на нинішніх українських землях становила близько 190 тис. км²; вони займали територію від Карпат до Дніпра, від Полісся до Чорного моря. В Україні перші пам'ятки цієї культури були відкриті чеським археологом Вікентієм Хвойкою у кін. XIX ст. Станом на 2012 рік в нашій країні було виявлено понад 2300 пам'яток трипільців.[3]\n\nПитання походження трипільців до кінця не з'ясоване: більшість археологів схиляється до думки, що основу ранньотрипільської культури становили південні землеробсько-скотарські племена культур балканського походження, які, однак, у процесі поширення на нові східні території вбирали в себе на різних етапах елементи місцевих неолітичних та енеолітичних культур." align=LEFT/TOP seg=Inter Regular 12 lh=auto ls=0PERCENT
+ 86:45 GROUP "Hamburger Menu" 1870,10,40,40
+  86:46 RECTANGLE "Rectangle 2" 1870,10,40,40 fill=#000000 rad=20
+  86:47 RECTANGLE "Rectangle 3" 1879,22,22,2 fill=#cdcdcd rad=2
+  86:48 RECTANGLE "Rectangle 4" 1879,29,12,2 fill=#cdcdcd rad=2
+  86:49 RECTANGLE "Rectangle 5" 1879,36,18,2 fill=#cdcdcd rad=2
