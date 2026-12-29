@@ -53,7 +53,8 @@ Constraints:
 
 - Interface in Ukrainian, English and Polish, open to more languages.
 - A static frontend (React, TypeScript) on GitHub Pages with data in JSON files.
-- A ready-made solution for the map and its markers, for example OpenStreetMap if it is free. The Figma design is a guide, not a pixel-exact target.
+- A ready-made map: MapLibre with OpenFreeMap, which uses OpenStreetMap data (see the [architecture](../arch-spine-chrono-map/arch-spine-chrono-map.md)). It shows modern country borders and Ukraine's oblasts and cities as a quiet background to the history. Crimea is part of Ukraine. The Figma design is a guide, not a pixel-exact target.
+- A simplified mobile version: the map fills the screen, and the list and the article open over it.
 - Authors open the form at a separate address that nothing on the site links to.
 
 Also in the first release: the event list and the filters.
@@ -79,14 +80,18 @@ Never: visitor accounts and comments.
 | Noun | What it is | Record |
 |---|---|---|
 | Era | A named period, such as Prehistoric or Ancient, with a from and to date | JSON |
-| Event | Something with a time span, a type and general information | JSON |
-| Event type | Scientific, cultural, military, social, economic, notable people | JSON |
+| Event | Something with a time span, a type, a place and general information, optionally with images. A state, such as the Hetmanate, is an event | JSON |
+| Event type | Scientific, cultural, military, social, economic, notable people, states. Also a map-only type for neighbouring states | JSON |
 | Dated entry | What an event's article says at a specific date | JSON |
 | Map shape | Where an event appears on the map | JSON |
 | Selected date | The date the visitor is looking at | Page state, URL |
 | Submission | Content an author sends. States: received, pull request into the translation branch, translated, merged into `main` | Intake service, then GitHub |
 
-A map shape is a point or an area. It can change over time. A source is optional for an event; authors are expected to give sources.
+A map shape is a point or an area. Every event has at least one point; an area is optional. Map shapes can change over time. An area's edge has a softness from 0 (sharp border) to 4 (very blurred).
+
+A map-only event gives context, for example a neighbouring state. It shows only on the map: a visitor cannot select it, filters do not hide it, and it does not appear in the event list, on the timeline or in an article.
+
+Dates from 15 October 1582 use the Gregorian calendar. Earlier dates stay as the sources give them. A source is optional for an event; authors are expected to give sources.
 
 Eras and their timeline steps:
 
@@ -107,15 +112,16 @@ Eras and their timeline steps:
   3. Moves the selected date with the buttons above the timeline (E02).
   4. Sees on the map everything happening at that date (E01).
   5. Optionally picks an event from the list, sees its span on the timeline and reads its article for the selected date (E03, E02, E01).
-- **UJ-2 Author:** opens the unlinked form address and creates or edits an event (E05). The intake service opens a pull request into a translation branch (for example `translate`). The maintainer translates the content and then merges it into `main`.
+- **UJ-2 Author:** opens the unlinked form address, enters the personal token the maintainer issued, and creates or edits an event (E05). The intake service opens a separate pull request for the submission into the translation branch (for example `translate`). The maintainer translates the content in that pull request, merges it, and then merges the translation branch into `main`.
 
 ```mermaid
 flowchart LR
   A[Verified author] --> F[Form]
-  F --> S[Intake service: verify, add token]
+  F --> S[Intake service: check author token, add GitHub token]
   S --> T[Pull request into translation branch]
-  T --> R[Maintainer translates and approves]
-  R --> M[main]
+  T --> R[Maintainer translates in the pull request]
+  R --> B[Translation branch]
+  B -->|maintainer approves| M[main]
   M --> P[GitHub Pages]
 ```
 
@@ -144,8 +150,12 @@ Saved for this epic:
 - With no event selected, the map shows everything happening at the selected date.
 - "At the selected date" means every event that overlaps the period from the selected date to the next timeline step. With 1650 selected and a 10-year step, that is 1650-1659.
 - Dates can be more precise than a year (month and day) in the data and the article.
-- An event shows as a point, an area or both. When there is no newer data for a date, the map keeps the older data. When there is an update, the map shows the update.
+- An event shows as a point, or as a point with an area. When there is no newer data for a date, the map keeps the older data. When there is an update, the map shows the update.
 - With an event selected, an article on the right describes it at the selected date. If there is no data for that date, it shows the general information about the event.
+- A state is an event: its borders, description and main changes follow the selected date.
+- Map-only events show on the map and cannot be selected.
+- States and neighbouring states always show their name on the map. Other events show it on hover or when selected.
+- An article can contain images, each with a caption, an author, a source and a license.
 
 ### E02: Timeline and eras
 Owns CAP-2. A visitor chooses an era and moves through time.
@@ -154,8 +164,8 @@ Needs: E01.
 
 Saved for this epic:
 - The timeline is at the bottom. A selector at the top chooses the era, which changes the timeline's from and to dates and the event list.
-- For now, only the buttons above the timeline change the date. The timeline itself does not.
-- The timeline shows the from and to dates.
+- The timeline only informs, on every device. Only the left and right buttons above it change the date; holding a button keeps moving it.
+- The timeline shows the whole era. It always shows the from and to dates and the selected date, and only as many other dates as fit the screen width.
 - A period filter shows as flags and colour, darker outside the period.
 - A selected event shows its span on the timeline. Without a selected event, events do not show on the timeline.
 - A crosshair marks the current date.
@@ -171,10 +181,11 @@ Saved for this epic:
 - An icon at the top hides the list.
 - The filter opens above the list. It filters events by type and by a from and to period.
 - Filters apply to the list and to the map.
+- Map-only events are not in the list, and filters do not hide them on the map.
 
 ### E04: Direct links and languages
 Owns CAP-4. A link opens the same language, period, filters, date and event for whoever follows it.
-Done when: a copied link shows the same view in another browser, in each of the three languages.
+Done when: a copied link shows the same view in another browser, in each of the three languages, and a link to an event shows the event's title in its preview.
 Needs: E01, E02, E03.
 
 ### E05: Contribution form
@@ -184,23 +195,28 @@ Needs: E01 (data format).
 
 Saved for this epic:
 - The form creates new events and edits existing ones, working with their JSON.
-- The author can draw the event's area in the form. The field is optional, because drawing can cause problems.
+- The author sets the event's point. The author can also draw its area; that field is optional, because drawing can cause problems. For each area the author chooses how blurred its edge is, from 0 to 4.
+- The author can add images. An image stays private until its event is in `main`.
+- The maintainer gives each author a personal token and can revoke it.
 
 ## Deferred decisions and risks
 
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
-| OQ-1 **Intake service** | Discord bot or Cloudflare service for form submissions? | Maintainer, with architecture | Before Part 2 is built |
-| OQ-2 **Map solution** | Which ready-made map solution? | Architecture | Before Part 1 is built |
-| OQ-3 **Mobile** | What does the app do on mobile screens? The design does not cover them. | Maintainer | Before Part 1 is built |
-| OQ-4 **Author verification** | How does the intake service know a submission comes from a verified author? | Maintainer, with architecture | Before Part 2 is built |
+| OQ-3 **Mobile panels** | How do the event list and the article open and close on a phone? The rest of the mobile layout is settled. | Maintainer, with UX | Before Part 1 is built |
 | OQ-5 **Success measure** | What must be true after release to call it a success, and how is it measured? The maintainer will define this. | Maintainer | Before release |
-| OQ-6 **Event without a shape** | The area field in the form is optional. Does an event need at least a point, or can it appear in the list only? | Maintainer | Before E01 is built |
+
+Settled on 2026-12-29:
+
+- **OQ-1 Intake service:** a Cloudflare Worker.
+- **OQ-2 Map solution:** MapLibre with OpenFreeMap.
+- **OQ-4 Author verification:** a personal token that the maintainer issues and can revoke.
+- **OQ-6 Event without a shape:** not allowed; every event has at least one point.
 
 **Risks**
 
-- **Unlinked form address:** an unlinked address does not protect the form, because anyone who learns it can submit. The intake service needs to verify the author (OQ-4).
-- **Ready-made map:** standard OpenStreetMap tiles show present-day borders and labels, and the public tile server has a usage policy with no availability guarantee. Architecture checks this under OQ-2.
+- **Unlinked form address:** an unlinked address does not protect the form, because anyone who learns it can submit. The intake service accepts a submission only with a valid author token. If a token leaks, the maintainer revokes it.
+- **Ready-made map:** OpenFreeMap gives no availability guarantee. Events, the timeline and articles keep working without it, and the same map data can be self-hosted.
 - **One translator:** every item waits for the maintainer to translate it before publication, and a new language needs all published content translated first.
 
 ## Assumptions
@@ -211,5 +227,5 @@ Inferred during drafting and accepted only as part of a general approval. Confir
 - **Order:** E01 comes first, with fake test events and a GitHub Pages deploy.
 - **Done when:** the completion check of E01 to E05.
 - **Date precision (E01):** data and articles can hold month and day.
-- **Timing:** when OQ-3 (mobile) and OQ-5 (success measure) are needed.
+- **Timing:** when OQ-3 (mobile panels) and OQ-5 (success measure) are needed.
 - **Translator risk:** the "One translator" risk.
