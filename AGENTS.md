@@ -12,13 +12,15 @@ React and TypeScript, static frontend, data in JSON files, deployed to GitHub Pa
 - The app is static and its data lives in JSON files in this repo; do not add a database or app backend.
 - Never put tokens or secrets in the frontend or the repo; everything deployed is public.
 - Historical content (events, dates, descriptions) comes from verified authors. Never invent or alter it; use clearly fake placeholders when code needs sample data.
-- The Part 2 form sends data to an intake service (Discord bot or Cloudflare, not chosen yet) that validates it, holds the GitHub token and opens a PR into a translation branch (for example `translate`, not `main`). Content reaches `main` only after the maintainer translates and approves it.
+- The Part 2 form is an unlinked page of this site. It sends data to a Cloudflare Worker that checks the author's personal token, validates the data, holds the GitHub token and opens one PR per submission into `translate`, not `main`. The maintainer translates in that PR; content reaches `main` only after the maintainer approves it.
+- On the map, Crimea is part of Ukraine.
 
 ## Where things are
 
 - Building or changing UI: read `design/figma/README.md`, not the Figma MCP (free plan). Go to Figma only if the maintainer says the design changed.
 - Adding an icon: use `design/icons/README.md`.
-- Working on the map: use a ready-made map solution (not chosen yet); the Figma map and its assets are reference only.
+- Designing or building anything: read the architecture first, `_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md`.
+- Working on the map or the event format: MapLibre GL with OpenFreeMap; read `_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md`. The Figma map and its assets are reference only.
 - Planning documents and tickets: `_bmad-output/`.
 
 ## Running and verifying
