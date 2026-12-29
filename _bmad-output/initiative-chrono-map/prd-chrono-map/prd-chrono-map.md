@@ -2,7 +2,7 @@
 title: "Chronological Map of Ukraine"
 template: prd
 label: "Initiative PRD"
-version: 1.5.0
+version: 1.8.0
 status: final
 created: "2026-12-28"
 updated: "2026-12-29"
@@ -80,7 +80,7 @@ Never: visitor accounts and comments.
 | Noun | What it is | Record |
 |---|---|---|
 | Era | A named period, such as Prehistoric or Ancient, with a from and to date | JSON |
-| Event | Something with a time span, a type, a place and general information, optionally with images. A state, such as the Hetmanate, is an event | JSON |
+| Event | Something with a time span, one or more types in order, a place and general information, optionally with images. A state, such as the Hetmanate, is an event | JSON |
 | Event type | Scientific, cultural, military, social, economic, notable people, states. Also a map-only type for neighbouring states | JSON |
 | Dated entry | What an event's article says at a specific date | JSON |
 | Map shape | Where an event appears on the map | JSON |
@@ -156,6 +156,13 @@ Saved for this epic:
 - Map-only events show on the map and cannot be selected.
 - States and neighbouring states always show their name on the map. Other events show it on hover or when selected.
 - An article can contain images, each with a caption, an author, a source and a license.
+- Opening an event selects it, and closing its article clears the selection: its span leaves the timeline and the map again shows everything at the selected date.
+- A close button (✕) in the article's header closes it on every screen size. The header stays visible while the text scrolls. `Esc` also closes the article. Clicking an empty part of the map does not.
+- Picking an event that does not exist at the selected date moves the selected date to the timeline step that contains the event's start. With a 10-year step, an event that starts in 1648 moves the date to 1640.
+- While an event is selected, the map hides the other events and shows an "Unselect" button ("Зняти вибір") near the bottom of its visible part, on every screen size. The button, or clicking the selected event on the map again, clears the selection and closes the article.
+- An event has the colour of its first type that the filters do not hide.
+- On a phone the article opens as a panel at the bottom, collapsed to its title, date and first lines. A button (⌃ / ⌄) or a tap on the header expands and collapses it; there are no swipe gestures. The browser's Back button closes the article.
+- On a phone the date buttons and the timeline stay visible below the article, collapsed or expanded.
 
 ### E02: Timeline and eras
 Owns CAP-2. A visitor chooses an era and moves through time.
@@ -169,6 +176,7 @@ Saved for this epic:
 - A period filter shows as flags and colour, darker outside the period.
 - A selected event shows its span on the timeline. Without a selected event, events do not show on the timeline.
 - A crosshair marks the current date.
+- With an event selected, the selected date and its crosshair have the event's colour (see E01).
 - Each era has its own step (see the era table). The design shows 100-year dates in the prehistoric era by mistake: the step there is 1000 years and the visitor cannot move by 100.
 
 ### E03: Event list and filters
@@ -182,6 +190,12 @@ Saved for this epic:
 - The filter opens above the list. It filters events by type and by a from and to period.
 - Filters apply to the list and to the map.
 - Map-only events are not in the list, and filters do not hide them on the map.
+- Clicking the selected event in the list again clears the selection and closes its article.
+- On a phone the era selector, the list and the filters start closed. The list and filter buttons, to the right of the era selector, open and close them.
+- On a phone the list opens at full width between the top row and the date buttons. The filter button opens the same panel with the filters above the list.
+- On a phone, picking an event closes the list and shows the collapsed article. A list opened while an article is open covers it; closing the list shows the article again.
+- The filter button shows a mark while any filter is active.
+- Changing the era clears the selection and closes the article. So does a filter that hides the selected event.
 
 ### E04: Direct links and languages
 Owns CAP-4. A link opens the same language, period, filters, date and event for whoever follows it.
@@ -203,13 +217,13 @@ Saved for this epic:
 
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
-| OQ-3 **Mobile panels** | How do the event list and the article open and close on a phone? The rest of the mobile layout is settled. | Maintainer, with UX | Before Part 1 is built |
 | OQ-5 **Success measure** | What must be true after release to call it a success, and how is it measured? The maintainer will define this. | Maintainer | Before release |
 
 Settled on 2026-12-29:
 
 - **OQ-1 Intake service:** a Cloudflare Worker.
 - **OQ-2 Map solution:** MapLibre with OpenFreeMap.
+- **OQ-3 Mobile panels:** the list and the article open and close with buttons, without swipes; the rules are in E01 and E03.
 - **OQ-4 Author verification:** a personal token that the maintainer issues and can revoke.
 - **OQ-6 Event without a shape:** not allowed; every event has at least one point.
 
@@ -227,5 +241,5 @@ Inferred during drafting and accepted only as part of a general approval. Confir
 - **Order:** E01 comes first, with fake test events and a GitHub Pages deploy.
 - **Done when:** the completion check of E01 to E05.
 - **Date precision (E01):** data and articles can hold month and day.
-- **Timing:** when OQ-3 (mobile panels) and OQ-5 (success measure) are needed.
+- **Timing:** when OQ-5 (success measure) is needed.
 - **Translator risk:** the "One translator" risk.
