@@ -1,0 +1,150 @@
+---
+type: epic
+title: "Map with events"
+parent: initiative-chrono-map
+covers: [CAP-1]
+okrs: []
+invariants: [INV-1, INV-2, INV-4, INV-5, INV-6]
+sources:
+  - _bmad-output/initiative-chrono-map/prd-chrono-map/prd-chrono-map.md
+  - _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md
+  - _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md
+companions:
+  - design/mobile/README.md
+  - _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md
+after: []
+refined: true
+risk: high
+---
+
+# Map with events
+
+## Description
+
+The first working version of the site: a map of Ukraine that shows the events of a selected date and an article about each event. It tests the map solution and the event format, which every other epic depends on. Its content is a few clearly fake test events.
+
+## Outcome
+
+A visitor sees on the map everything happening at the selected date and reads about an event.
+
+## Invariants
+
+- **INV-1 — Reviewed content:** The product shall publish content only from the `main` branch, through pull requests that the maintainer approves.
+- **INV-2 — No exposed secrets:** The frontend and the repository shall not contain tokens or secrets.
+- **INV-4 — Addressable view:** The app shall keep the language, the period, the filters, the selected date and the selected event in the URL.
+- **INV-5 — Translatable interface:** The app shall take every interface string from translation resources.
+- **INV-6 — Translated before publishing:** IF a content item lacks a translation in a supported language, THEN the maintainer shall keep the item out of `main`.
+
+## Requirements
+
+Base map
+
+- **E01-REQ-01 — Base map:** The map shall show modern country borders, Ukraine's oblast borders and cities as a background quieter than the events.
+- **E01-REQ-02 — Crimea:** The map shall show Crimea as part of Ukraine, with the ordinary oblast border at Perekop.
+- **E01-REQ-03 — Place names:** The map shall label places in the interface language: Ukrainian, English or Polish.
+- **E01-REQ-04 — Credits:** The map shall credit geoBoundaries and OpenStreetMap.
+- **E01-REQ-05 — Base map failure:** IF the base map does not load, THEN the app shall show the events and Ukraine's territory on a plain background.
+
+Content and publishing
+
+- **E01-REQ-06 — Validation:** IF an event file breaks a validation rule of the epic design, THEN the content check shall fail the pull request.
+- **E01-REQ-07 — Deployment:** WHEN a pull request merges into `main`, GitHub Actions shall deploy the site to `ukr.fyi`.
+- **E01-REQ-08 — Test notice:** WHILE the site holds test content, the app shall show a "test data" notice.
+- **E01-REQ-09 — No indexing:** WHILE the site holds test content, every page shall ask search engines not to index it.
+
+Events at a date
+
+- **E01-REQ-10 — Date from the URL:** WHEN a visitor opens a link with a date, the app shall use that date as the selected date.
+- **E01-REQ-11 — Default date:** IF the URL has neither a date nor an event, THEN the app shall use a fixed default date.
+- **E01-REQ-12 — Events shown:** WHILE no event is selected, the map shall show every event that overlaps the period from the selected date up to, but not including, the next step of the era.
+- **E01-REQ-13 — Point:** The map shall show each event as a point in the colour of its first type that the filters do not hide.
+- **E01-REQ-31 — Area:** WHERE the current shape has an area, the map shall show the area with the point.
+- **E01-REQ-14 — Current shape:** The map shall draw the latest shape of an event or a neighbouring state that starts before the step ends, in place of its earlier shapes.
+- **E01-REQ-15 — Soft edge:** The map shall draw an area's edge by its softness, from a sharp line at 0 to a very blurred edge at 4.
+- **E01-REQ-16 — State names:** The map shall always show the names of states and neighbouring states.
+- **E01-REQ-17 — Name on hover:** WHEN a visitor hovers over any other event, the map shall show its name.
+- **E01-REQ-32 — Name when selected:** WHILE an event is selected, the map shall show its name.
+- **E01-REQ-18 — Era failure:** IF the era file does not load, THEN the app shall show a message with a retry button.
+
+Article
+
+- **E01-REQ-19 — Open an event:** WHEN a visitor picks an event on the map, the app shall open its article.
+- **E01-REQ-20 — Event in the URL:** WHEN a visitor picks an event, the app shall put the event in the URL.
+- **E01-REQ-21 — Overlapping events:** WHEN several events lie under one click, the app shall pick the nearest point, then the smallest area.
+- **E01-REQ-22 — Map-only events:** IF a visitor clicks a map-only event, THEN the app shall leave the selection unchanged.
+- **E01-REQ-23 — Article at a date:** The article shall show, in date order, every entry that overlaps the step.
+- **E01-REQ-24 — General description:** IF no entry overlaps the step, THEN the article shall show the event's general description.
+- **E01-REQ-25 — Images:** The article shall show each image with its caption, author, source and license.
+- **E01-REQ-26 — Event page:** WHEN a visitor opens an event's own address, the app shall show the map with that event's article open.
+- **E01-REQ-42 — Event link without a date:** IF a link names an event and no date, THEN the app shall select the step that contains the event's start.
+- **E01-REQ-27 — Article failure:** IF an article does not load, THEN the app shall show a message with a retry button.
+- **E01-REQ-28 — Unknown event:** IF a link names an unknown event, THEN the app shall show the map with a message that the event does not exist.
+
+Selection and closing
+
+- **E01-REQ-33 — Others hidden:** WHILE an event is selected, the map shall hide every other event except the neighbouring states that overlap the step.
+- **E01-REQ-34 — Unselect button:** WHILE an event is selected, the map shall show an "Unselect" button near the bottom of its visible part.
+- **E01-REQ-35 — Clear the selection:** WHEN a visitor presses "Unselect" or clicks the selected event on the map again, the app shall clear the selection.
+- **E01-REQ-36 — Close the article:** WHEN a visitor presses the ✕ button in the article's header or the `Esc` key, the app shall close the article.
+- **E01-REQ-37 — Closing clears:** WHEN the article closes, the app shall clear the selection.
+- **E01-REQ-38 — Clearing closes:** WHEN the selection clears, the app shall close the article.
+- **E01-REQ-39 — Event leaves the URL:** WHEN the selection clears, the app shall remove the event from the URL.
+- **E01-REQ-40 — Fixed header:** WHILE the article's text scrolls, its header shall stay visible.
+- **E01-REQ-41 — Empty map click:** IF a visitor clicks an empty part of the map, THEN the app shall leave the selection unchanged.
+- **E01-REQ-43 — Event outside the date:** WHEN a visitor picks an event that does not exist at the selected date, the app shall move the selected date to the step that contains the event's start.
+
+Phone
+
+- **E01-REQ-29 — Map on a phone:** WHILE the screen is phone width, the map shall fill the screen.
+- **E01-REQ-30 — Article on a phone:** WHILE the screen is phone width, the article shall open as a panel at the bottom, collapsed to its title, date and first lines.
+- **E01-REQ-44 — Expand and collapse:** WHEN a visitor on a phone presses the ⌃ / ⌄ button or taps the article's header, the app shall expand or collapse the article.
+- **E01-REQ-45 — No swipes:** The article panel shall not react to swipe gestures.
+- **E01-REQ-46 — Back button:** WHEN a visitor on a phone presses the browser's Back button after picking an event, the app shall close the article.
+
+## Story Coverage Matrix
+
+| Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants |
+| --- | --- | --- | --- |
+| **S1** | A visitor opens the deployed site and sees test events as points at a date | E01-REQ-01 to E01-REQ-13, E01-REQ-18, E01-REQ-29 | INV-1, INV-2, INV-4, INV-5, INV-6 |
+| **S2** | A visitor sees states and areas change with the date | E01-REQ-14 to E01-REQ-17, E01-REQ-31 | INV-6 |
+| **S3** | A visitor picks an event, reads its article and closes it | E01-REQ-19 to E01-REQ-28, E01-REQ-30, E01-REQ-32 to E01-REQ-46 | INV-4, INV-5, INV-6 |
+
+## Done when
+
+- A published test event from JSON shows on the map at `ukr.fyi` and opens its article.
+- Links with two different dates show the matching events, shapes and article text.
+- Crimea shows as part of Ukraine in Ukrainian, English and Polish.
+- At phone width an article opens collapsed, expands, collapses and closes.
+- Closing an article brings back every event of the selected date.
+- With the base map blocked, events and articles still work.
+
+## Boundaries
+
+- Non-goal: controls that change the date, and the timeline, including their place below the phone article; owner: epic-timeline-and-eras.
+- Non-goal: the event list and filters; owner: epic-event-list-and-filters.
+- Non-goal: the default language, links with invalid values and the preview image; owner: epic-direct-links-and-languages.
+- Non-goal: uploading images and making them public; owner: epic-contribution-form.
+- Non-goal: real historical content.
+- Touch point: Cloudflare R2 — serves article images; upload owner: epic-contribution-form.
+
+## References
+
+- parent — _bmad-output/initiative-chrono-map/initiative-chrono-map.md, section Capabilities
+- prd — _bmad-output/initiative-chrono-map/prd-chrono-map/prd-chrono-map.md, section E01: Map with events
+- architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md
+- architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-1 to AD-6, AD-8, AD-10, AD-12, AD-14)
+- design — design/figma/README.md
+- design — design/mobile/README.md (visual reference; the PRD wins where they differ)
+
+## Notes
+
+- Decision: 2026-12-29 — OQ-3 and closing the article are settled in PRD 1.9.0: buttons without swipes on a phone; ✕, `Esc` and "Unselect" on every screen size.
+- Decision: 2026-12-29 — requirements reconciled with PRD 1.9.0 and the updated epic design (several types per event, AD-18); the split stays at three stories, because an event's address must work as soon as picking an event writes it to the URL.
+- Decision: 2026-12-29 — steps count from the era's start (an event from 1648 falls in the 1640 step). A link date between two steps covers the time from that date to the next step. How steps cross 1 BCE and 1 CE stays with E02; test links avoid that range.
+- Decision: 2026-12-29 — when a visitor arrives by a direct link to an event, Back leaves the site as usual; it closes the article only after the visitor picked the event on the site.
+- Decision: 2026-12-29 — the article's text is 14px on a phone, as in the mobile prototype (the PRD does not say).
+- Decision: 2026-12-29 — E02 shows the date buttons and the timeline below the phone article, clears the event's span and colours the selected date, because these controls do not exist in E01 (the PRD saves the first two under E01).
+- Decision: 2026-12-29 — the first story deploys the site, so the riskiest path is proven first; the repository becomes public at that step.
+- E01-REQ-43 cannot be reached by clicking in E01, because the map shows only events of the selected date. An automated test proves it here; the list in E03 uses it.
+- Decision: 2026-12-29 — data and articles can hold month and day (PRD, Assumptions).
+- Decision: 2026-12-29 — until E04, the site's root address opens in Ukrainian.

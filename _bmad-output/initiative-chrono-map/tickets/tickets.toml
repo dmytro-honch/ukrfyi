@@ -1,0 +1,40 @@
+# Epics adopted verbatim from the PRD epic map. Table order is build order.
+
+[[epic]]
+id = 1
+slug = "epic-map-with-events"
+title = "Map with events"
+description = "A visitor sees on the map everything happening at the selected date and reads about an event."
+covers = ["CAP-1"]
+
+[[epic]]
+id = 2
+slug = "epic-timeline-and-eras"
+title = "Timeline and eras"
+description = "A visitor chooses an era and moves through time."
+covers = ["CAP-2"]
+after = [{ epic = 1, needs = "the map, the era list and the shared date functions" }]
+
+[[epic]]
+id = 3
+slug = "epic-event-list-and-filters"
+title = "Event list and filters"
+description = "A visitor finds an event and narrows what is listed."
+covers = ["CAP-3"]
+after = [{ epic = 1, needs = "the map and the era files" }, { epic = 2, needs = "the era selector and the timeline" }]
+
+[[epic]]
+id = 4
+slug = "epic-direct-links-and-languages"
+title = "Direct links and languages"
+description = "A link opens the same language, period, filters, date and event for whoever follows it."
+covers = ["CAP-4"]
+after = [{ epic = 1, needs = "event pages and the URL module" }, { epic = 2, needs = "era and date in the URL" }, { epic = 3, needs = "filters in the URL" }]
+
+[[epic]]
+id = 5
+slug = "epic-contribution-form"
+title = "Contribution form"
+description = "A verified author submits content that arrives as a pull request into the translation branch."
+covers = ["CAP-5"]
+after = [{ epic = 1, needs = "the event file format and its validation" }]
