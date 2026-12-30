@@ -137,21 +137,21 @@ for (const { language, title, notice, country, crimea } of [
     title: 'Хронологічна карта України',
     notice: 'Тестові дані: усі події вигадані',
     country: 'Україна',
-    crimea: ['Сімферополь', 'Севастополь', 'Керч'],
+    crimea: ['Сімферополь', 'Севастополь', 'Керч', 'Євпаторія'],
   },
   {
     language: 'en',
     title: 'Chronological Map of Ukraine',
     notice: 'Test data: all events are made up',
     country: 'Ukraine',
-    crimea: ['Simferopol', 'Sevastopol', 'Kerch'],
+    crimea: ['Simferopol', 'Sevastopol', 'Kerch', 'Yevpatoriia'],
   },
   {
     language: 'pl',
     title: 'Chronologiczna mapa Ukrainy',
     notice: 'Dane testowe: wszystkie wydarzenia są zmyślone',
     country: 'Ukraina',
-    crimea: ['Symferopol', 'Sewastopol', 'Kercz'],
+    crimea: ['Symferopol', 'Sewastopol', 'Kercz', 'Eupatoria'],
   },
 ]) {
   test(`everything is in the language of the address: ${language}`, async ({ page, request }) => {
