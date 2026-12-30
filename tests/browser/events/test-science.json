@@ -1,0 +1,31 @@
+{
+  "id": "test-science",
+  "types": [
+    "science"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: наука",
+    "en": "Test event: science",
+    "pl": "Wydarzenie testowe: nauka"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [26, 50]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

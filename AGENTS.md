@@ -4,7 +4,7 @@
 
 Chronological map of Ukraine for anyone interested in Ukrainian history, to make its chronology understandable.
 Part 1 is the timeline map; Part 2 is a form for contributing content to it.
-React and TypeScript, static frontend, data in JSON files, deployed to GitHub Pages. No application code yet.
+React and TypeScript, static frontend, data in JSON files, deployed to GitHub Pages.
 
 ## Policy
 
@@ -21,11 +21,16 @@ React and TypeScript, static frontend, data in JSON files, deployed to GitHub Pa
 - Adding an icon: use `design/icons/README.md`.
 - Designing or building anything: read the architecture first, `_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md`.
 - Working on the map or the event format: MapLibre GL with OpenFreeMap; read `_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md`. The Figma map and its assets are reference only.
+- Event files: `content/events/<id>.json`; the format and its rules are in `shared/event.ts`. An ID that starts with `test-` marks test content: while there is any, the site shows a notice and is not indexed.
+- Ukraine's territory on the map: `app/map/ukraine-units.json`, made by `scripts/make-territory.py`. Do not edit it by hand.
 - Planning documents and tickets: `_bmad-output/`.
 
 ## Running and verifying
 
-- TODO: no build, test or lint commands yet (stack: React, TypeScript). Add them when the app is scaffolded.
+- Node.js 26. `npm ci`, then `npm run dev`; open `/uk/?date=1650`.
+- Before a pull request: `npm run check:content`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:browser`.
+- Browser tests build the site from their own events in `tests/browser/events/`. They need Chrome and the network: they load the real base map.
+- A merge into `main` deploys the site. The same checks run first.
 
 ## Conventions that differ from defaults
 

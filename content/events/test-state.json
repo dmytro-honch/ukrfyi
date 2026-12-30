@@ -1,0 +1,31 @@
+{
+  "id": "test-state",
+  "types": [
+    "state"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: держава",
+    "en": "Test event: state",
+    "pl": "Wydarzenie testowe: państwo"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [32, 48]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

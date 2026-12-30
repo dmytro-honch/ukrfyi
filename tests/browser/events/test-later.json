@@ -1,0 +1,31 @@
+{
+  "id": "test-later",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "1700"
+  },
+  "end": {
+    "date": "1709"
+  },
+  "title": {
+    "uk": "Тестова подія: пізніша",
+    "en": "Test event: later",
+    "pl": "Wydarzenie testowe: późniejsze"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1700",
+      "point": [29, 49]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

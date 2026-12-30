@@ -1,0 +1,13 @@
+# The BMad tooling holds file hashes and an example token in its documentation. Neither is a secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Hashes in the BMad file manifest"
+condition = "AND"
+paths = ['''^_bmad/_config/files-manifest\.csv$''']
+regexes = ['''^[0-9a-f]{64}$''']
+
+[[allowlists]]
+description = "Example of an expired token in the BMad test documentation"
+paths = ['''^\.claude/skills/bmad-(tea|testarch-[a-z-]+)/resources/knowledge/api-testing-patterns\.md$''']

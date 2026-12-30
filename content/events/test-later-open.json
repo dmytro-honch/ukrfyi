@@ -1,0 +1,28 @@
+{
+  "id": "test-later-open",
+  "types": [
+    "science"
+  ],
+  "start": {
+    "date": "1700"
+  },
+  "title": {
+    "uk": "Тестова подія: без кінця",
+    "en": "Test event: without an end",
+    "pl": "Wydarzenie testowe: bez końca"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1700",
+      "point": [33, 49]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

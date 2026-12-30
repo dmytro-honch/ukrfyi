@@ -1,0 +1,8 @@
+{
+  "title": "Chronologiczna mapa Ukrainy",
+  "testData": "Dane testowe: wszystkie wydarzenia są zmyślone",
+  "eraError": "Nie udało się załadować wydarzeń.",
+  "retry": "Spróbuj ponownie",
+  "map": "Mapa",
+  "toggleAttribution": "Pokaż lub ukryj źródła"
+}

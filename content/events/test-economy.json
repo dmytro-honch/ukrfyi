@@ -1,0 +1,31 @@
+{
+  "id": "test-economy",
+  "types": [
+    "economy"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: економіка",
+    "en": "Test event: economy",
+    "pl": "Wydarzenie testowe: gospodarka"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [26, 48]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "test-two-types",
+  "types": [
+    "economy",
+    "military"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: два типи",
+    "en": "Test event: two types",
+    "pl": "Wydarzenie testowe: dwa typy"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [30.5, 49]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

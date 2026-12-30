@@ -1,0 +1,26 @@
+{
+  "id": "test-context",
+  "types": [
+    "context"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: сусідня держава",
+    "en": "Test event: neighbouring state",
+    "pl": "Wydarzenie testowe: państwo sąsiednie"
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [35, 48]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}
