@@ -1,0 +1,31 @@
+{
+  "id": "test-military",
+  "types": [
+    "military"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: військова справа",
+    "en": "Test event: military",
+    "pl": "Wydarzenie testowe: wojskowość"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [32, 50]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

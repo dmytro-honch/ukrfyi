@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest'
+import { startOf } from '../../shared/dates.ts'
+import { eraAt, selectedPeriod } from '../../shared/eras.ts'
+import { EVENT_COLORS, visibleType } from '../../shared/event-types.ts'
+import { overlaps, shapeAt } from '../../shared/events-at.ts'
+
+const periodAt = (date: string) => selectedPeriod(eraAt(date)!, date)
+
+describe('events at a date', () => {
+  it.each([
+    ['1650', '1600', '1649-12-31', false],
+    ['1650', '1600', '1650', true],
+    ['1650', '1659-12-31', '1670', true],
+    ['1650', '1660', '1670', false],
+    ['1655', '1600', '1654', false],
+    ['1655', '1659', '1670', true],
+    ['1655', '1660', '1670', false],
+    ['1650', '1600', undefined, true],
+    ['1650', '1660', undefined, false],
+  ])('at %s an event from %s to %s: %s', (date, start, end, shown) => {
+    const event = { start: { date: start }, end: end ? { date: end } : undefined }
+    expect(overlaps(event, periodAt(date))).toBe(shown)
+  })
+})
+
+describe('eras', () => {
+  it.each([
+    ['-10000', 'prehistoric'],
+    ['-0751', 'prehistoric'],
+    ['-0750', 'ancient'],
+    ['0375', 'medieval'],
+    ['1499-12-31', 'medieval'],
+    ['1500', 'early-modern'],
+    ['1800', 'modern'],
+    ['1991', 'contemporary'],
+    ['2026', 'contemporary'],
+  ])('%s is in %s', (date, era) => expect(eraAt(date)?.id).toBe(era))
+
+  it('has no era before the first one', () => expect(eraAt('-10001')).toBeUndefined())
+
+  it.each([
+    ['-10000', '-9000'],
+    ['-1000', '-0750'], // The last step ends with the era.
+    ['1400', '1425'],
+    ['1990', '1991'],
+    ['1991', '1992'],
+  ])('the period from %s ends before %s', (date, next) =>
+    expect(periodAt(date).to).toBe(startOf(next)),
+  )
+})
+
+describe('the shape at a date', () => {
+  const early = { from: '1600', point: [30, 50] as [number, number] }
+  const late = { from: '1655', point: [31, 50] as [number, number] }
+
+  it('is the latest one that starts before the step ends, in any file order', () => {
+    expect(shapeAt({ shapes: [late, early] }, periodAt('1640'))).toBe(early)
+    expect(shapeAt({ shapes: [late, early] }, periodAt('1650'))).toBe(late)
+  })
+})
+
+describe('the colour of an event', () => {
+  it('is the colour of the first type that is not hidden', () => {
+    expect(visibleType(['economy', 'military'], new Set())).toBe('economy')
+    expect(visibleType(['economy', 'military'], new Set(['economy']))).toBe('military')
+    expect(visibleType(['economy'], new Set(['economy']))).toBeUndefined()
+    expect(EVENT_COLORS.military).toBe('#ff1e00')
+  })
+})

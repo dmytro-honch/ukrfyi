@@ -1,0 +1,31 @@
+{
+  "id": "test-people",
+  "types": [
+    "people"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: люди",
+    "en": "Test event: people",
+    "pl": "Wydarzenie testowe: ludzie"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [29, 48]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

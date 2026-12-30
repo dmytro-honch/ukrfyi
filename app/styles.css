@@ -1,0 +1,82 @@
+/* Values come from design/figma/tokens/view.css. */
+:root {
+  --color-panel: rgb(4 1 10 / 0.9);
+  --color-control-bg: #000000;
+  --color-text-strong: #ffffff;
+  --color-text: #cdcdcd;
+  --shadow-control: 0 3px 0 0 rgb(255 255 255 / 0.2);
+  --radius-control: 20px;
+  --size-control: 40px;
+  --font-family: 'Inter Variable', sans-serif;
+  --font-size: 12px;
+}
+
+html,
+body,
+#root,
+main {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #4a5464;
+  color: var(--color-text);
+  font: var(--font-size) var(--font-family);
+}
+
+main {
+  position: relative;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+}
+
+.messages {
+  position: absolute;
+  inset: 10px 10px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.message {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.message p {
+  margin: 0 0 10px;
+}
+
+.message button {
+  min-height: var(--size-control);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-control-bg);
+  box-shadow: var(--shadow-control);
+  color: var(--color-text-strong);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map .maplibregl-ctrl-attrib {
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+.map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
