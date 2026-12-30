@@ -31,7 +31,7 @@ The first working version of the site goes live at `ukr.fyi`. A visitor opens a 
 
 **What the maintainer does by hand**
 
-- Finishes the GitHub settings: the source of GitHub Pages and the protection of `main`. The steps are in Notes.
+- Makes the new checks required for `main` and reads the result of the secret scan. The steps are in Notes.
 
 ## Requirements
 
@@ -117,14 +117,12 @@ Verify: On `https://ukr.fyi`, links with 1650 and 1700 show different test event
 
 ## Notes
 
-State on 2026-12-29: the repository is public, `main` accepts changes only through pull requests, and `ukr.fyi` serves GitHub Pages over HTTPS. Pages still publishes the repository's files from the `main` branch.
+State on 2026-12-29: the repository is public, `main` accepts changes only through pull requests, and `ukr.fyi` serves GitHub Pages over HTTPS. The maintainer set the source of GitHub Pages to GitHub Actions.
 
-Maintainer steps, in this order, before this story's pull request merges:
+Maintainer steps left, before this story's pull request merges:
 
-1. Remove "Restrict updates" from the ruleset of `main`: it blocks merging for everyone who is not on the bypass list.
-2. Set the source of GitHub Pages to GitHub Actions. Otherwise the site shows the repository's files instead of the app.
-3. When the checks have run once in this story's pull request, make them required in the ruleset.
-4. Read the result of the secret scan of the Git history.
+1. When the checks have run once in this story's pull request, make them required in the ruleset of `main`.
+2. Read the result of the secret scan of the Git history.
 
 - Extra check for the high risk: the maintainer looks at Crimea and Perekop on the live site at several zoom levels in all three languages, because a wrong border would be public.
 - Decision: 2026-12-29 — the default date is 1650, until E02 and E04 decide.
