@@ -25,6 +25,9 @@ const LABEL_PAINT = {
   'text-halo-width': 1,
 }
 
+/** City names as the tiles spell them, each followed by the official Ukrainian romanization to show instead. */
+const SPELLING_FIXES = ['Yevpatoriya', 'Yevpatoriia'] as const
+
 const IN_UKRAINE: ExpressionSpecification = ['within', units]
 
 /**
@@ -34,6 +37,7 @@ const IN_UKRAINE: ExpressionSpecification = ['within', units]
 export function mapStyle(language: Language): StyleSpecification {
   // Without a name in this language there is no label: the default name can be Russian in Crimea.
   const name: ExpressionSpecification = ['coalesce', ['get', `name:${language}`], '']
+  const cityName: ExpressionSpecification = ['match', name, ...SPELLING_FIXES, name]
 
   return {
     version: 8,
@@ -102,7 +106,7 @@ export function mapStyle(language: Language): StyleSpecification {
         // Only cities: the tiles name many Crimean towns in English after their Russian names.
         filter: ['all', ['==', ['get', 'class'], 'city'], IN_UKRAINE],
         layout: {
-          'text-field': name,
+          'text-field': cityName,
           'text-font': ['Noto Sans Regular'],
           'text-size': ['interpolate', ['linear'], ['zoom'], 4, 10, 10, 14],
           'text-max-width': 8,
