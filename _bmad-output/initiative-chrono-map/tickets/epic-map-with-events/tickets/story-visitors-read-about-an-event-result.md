@@ -1,7 +1,7 @@
 ---
 title: "Visitors read about an event"
 ticket: 3
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "aae8cc8545a8e53d154e70ebbc80760820dcc296"
@@ -9,7 +9,7 @@ baseline_revision: "aae8cc8545a8e53d154e70ebbc80760820dcc296"
 
 # Visitors read about an event: result
 
-The story works locally. The checks on `https://ukr.fyi` are `NOT VERIFIED`: they need the merge.
+The story is merged in pull request #18 and works on `https://ukr.fyi`, checked there in Chrome on 2026-12-31. Swipes on a real phone are `NOT VERIFIED`; the maintainer approved the story.
 
 ## Verification & AC Proof
 
@@ -33,7 +33,7 @@ On Node 26: `npm run check:content` accepts 24 files, `npm run typecheck` and `n
 | E01-REQ-27 | `app/App.tsx:102` | browser:149 | A message with a button; the article after a retry |
 | E01-REQ-26 | `build/pages.ts:29` | browser:418, unit `content.test.ts` | The article in `uk`, `en`, `pl`; the HTML has the title and the description |
 | E01-REQ-42 | `app/App.tsx:56` | browser:162, unit `events-at.test.ts` | The event from 1648 opens at 1640 |
-| E01-REQ-28 | `app/App.tsx:113`, `build/site-plugin.ts:13` | browser:170 | 404 with the map, its events and the message. On GitHub Pages: `NOT VERIFIED` |
+| E01-REQ-28 | `app/App.tsx:113`, `build/site-plugin.ts:13` | browser:170 | 404 with the map, its events and the message. The same on `ukr.fyi` |
 | E01-REQ-35 | `app/view.ts:107` | browser:266 | "Unselect" and a second click clear the selection at 1440 and 360 px |
 | E01-REQ-36 | `app/App.tsx:67` | browser:266, browser:201 | ✕ and `Esc` close the article |
 | E01-REQ-37 | `app/view.ts:107` | browser:266 | The other events return |
