@@ -189,5 +189,15 @@ export interface EventSummary extends Pick<
   title: string
 }
 
+/** The article of an event in one language, with what a link to the event needs before its era loads. */
+export interface EventArticle {
+  title: string
+  start: EventFile['start']
+  description: string
+  entries: { from: string; to: string; text: string }[]
+  images: (Omit<EventFile['images'][number], 'caption'> & { caption: string })[]
+  sources: string[]
+}
+
 /** Test content is clearly fake. While there is any, the site shows a notice and is not indexed. */
 export const isTestEvent = ({ id }: Pick<EventFile, 'id'>) => id.startsWith('test-')

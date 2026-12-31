@@ -4,5 +4,15 @@
   "eraError": "Не вдалося завантажити події.",
   "retry": "Спробувати ще раз",
   "map": "Карта",
-  "toggleAttribution": "Показати або сховати джерела"
+  "toggleAttribution": "Показати або сховати джерела",
+  "close": "Закрити статтю",
+  "expand": "Розгорнути статтю",
+  "collapse": "Згорнути статтю",
+  "unselect": "Зняти вибір",
+  "articleError": "Не вдалося завантажити статтю.",
+  "unknownEvent": "Такої події не існує.",
+  "sources": "Джерела",
+  "imageAuthor": "Автор: {{value}}",
+  "imageSource": "Джерело: {{value}}",
+  "imageLicense": "Ліцензія: {{value}}"
 }

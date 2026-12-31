@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { eraPeriod, ERAS } from '../shared/eras.ts'
-import { eventSchema, type EventFile, type EventSummary } from '../shared/event.ts'
+import { eventSchema, type EventArticle, type EventFile, type EventSummary } from '../shared/event.ts'
+import { isMapOnly } from '../shared/event-types.ts'
 import { overlaps } from '../shared/events-at.ts'
-import { LANGUAGES } from '../shared/languages.ts'
+import { LANGUAGES, type Language } from '../shared/languages.ts'
 
 /** The browser tests build the site from their own events. */
 const EVENTS_DIR = process.env.EVENTS_DIR ?? join(import.meta.dirname, '../content/events')
@@ -60,6 +61,19 @@ export function readValidEvents(dir = EVENTS_DIR): EventFile[] {
   return events
 }
 
+/** The events with an article. A map-only event has none, so its link opens like that of an unknown event. */
+export const eventsWithArticle = (events: EventFile[]) =>
+  events.filter(({ types }) => !isMapOnly(types))
+
+const articleOf = (event: EventFile, language: Language): EventArticle => ({
+  title: event.title[language],
+  start: event.start,
+  description: event.description![language],
+  entries: event.entries.map((entry) => ({ ...entry, text: entry.text[language] })),
+  images: event.images.map((image) => ({ ...image, caption: image.caption[language] })),
+  sources: event.sources,
+})
+
 /** The generated data files by their path on the site. */
 export function dataFiles(events: EventFile[]): Map<string, string> {
   const files = new Map<string, string>()
@@ -79,6 +93,9 @@ export function dataFiles(events: EventFile[]): Map<string, string> {
           }),
         )
       files.set(`data/${language}/eras/${era.id}.json`, JSON.stringify(summaries))
+    }
+    for (const event of eventsWithArticle(events)) {
+      files.set(`data/${language}/events/${event.id}.json`, JSON.stringify(articleOf(event, language)))
     }
   }
   return files

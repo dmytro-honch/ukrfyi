@@ -4,9 +4,13 @@
   --color-control-bg: #000000;
   --color-text-strong: #ffffff;
   --color-text: #cdcdcd;
+  --color-text-muted: #888888;
+  --color-divider-subtle: #232323;
   --shadow-control: 0 3px 0 0 rgb(255 255 255 / 0.2);
   --radius-control: 20px;
   --size-control: 40px;
+  /* The width of the design, or less on a narrow window. */
+  --article-width: min(500px, 45vw);
   --font-family: 'Inter Variable', sans-serif;
   --font-size: 12px;
 }
@@ -21,6 +25,8 @@ main {
 body {
   margin: 0;
   overflow: hidden;
+  /* A swipe down on the article must not reload the page. */
+  overscroll-behavior: none;
   background: #4a5464;
   color: var(--color-text);
   font: var(--font-size) var(--font-family);
@@ -59,7 +65,8 @@ main {
   margin: 0 0 10px;
 }
 
-.message button {
+.message button,
+.unselect {
   min-height: var(--size-control);
   padding: 0 16px;
   border: 0;
@@ -96,4 +103,219 @@ main {
 
 .map .event-name .maplibregl-popup-tip {
   display: none;
+}
+
+.icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.article {
+  position: absolute;
+  top: min(130px, 15vh);
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--article-width);
+  /* The credits of the map stay visible below. */
+  max-height: calc(100% - min(130px, 15vh) - 48px);
+  background: var(--color-panel);
+  line-height: 1.25;
+}
+
+.article header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+}
+
+.article-title {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px 10px 10px;
+  overflow-wrap: anywhere;
+}
+
+.article-title h2 {
+  margin: 0 0 2px;
+  color: var(--color-text-strong);
+  font-size: inherit;
+}
+
+.article header button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.article .fold {
+  display: none;
+}
+
+.article-text {
+  flex: 1;
+  min-height: 0;
+  padding: 0 10px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.article-text h3,
+.article-text h4 {
+  margin: 14px 0 4px;
+  color: var(--color-text-strong);
+  font-size: inherit;
+}
+
+.article-text section:first-child h3 {
+  margin-top: 0;
+}
+
+.article-text p,
+.article-text ul,
+.article-text ol,
+.article-text blockquote,
+.article-text pre {
+  margin: 0 0 12px;
+}
+
+.article-text ul,
+.article-text ol {
+  padding-left: 20px;
+}
+
+.article-text pre {
+  white-space: pre-wrap;
+}
+
+.article-text a {
+  color: var(--color-text-strong);
+}
+
+.article-text figure {
+  margin: 14px 0;
+}
+
+.article-text img {
+  display: block;
+  width: 100%;
+  /* The same space for every image, so that the text does not jump while they load. */
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+.article-text figcaption p {
+  margin: 6px 0 2px;
+}
+
+.article-text figcaption small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: inherit;
+}
+
+.article .message {
+  padding: 0 0 10px;
+  background: none;
+}
+
+.unselect {
+  position: absolute;
+  bottom: 40px;
+  /* The middle of the map beside the article. */
+  left: calc((100% - var(--article-width)) / 2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Phone width. */
+@media (max-width: 767px) {
+  main {
+    --article-height: 148px;
+  }
+
+  .article {
+    inset: auto 0 0;
+    width: auto;
+    height: var(--article-height);
+    max-height: none;
+    border-top: 1px solid var(--color-divider-subtle);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .article.expanded {
+    height: calc(100% - 56px);
+  }
+
+  .article header {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .article-title {
+    padding: 8px 4px 6px 14px;
+    line-height: 1.3;
+  }
+
+  .article:not(.expanded) h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .article .fold {
+    display: grid;
+  }
+
+  .article .fold .icon {
+    transform: rotate(-90deg);
+  }
+
+  .article.expanded .fold .icon {
+    transform: rotate(90deg);
+  }
+
+  .article-text {
+    padding: 0 14px 8px;
+  }
+
+  .article:not(.expanded) .article-text {
+    /* `clip`, unlike `hidden`, always shows the first lines: nothing can scroll it. */
+    overflow: clip;
+  }
+
+  .unselect {
+    bottom: calc(var(--article-height) + 48px);
+    left: 50%;
+  }
+
+  .article.expanded + .unselect {
+    display: none;
+  }
+
+  /* The credits stay visible above the article. */
+  .reading .map .maplibregl-ctrl-bottom-right {
+    bottom: var(--article-height);
+  }
+
+  /* An expanded article covers the map, and the credits would show through it. */
+  .reading:has(.article.expanded) .map .maplibregl-ctrl-bottom-right {
+    visibility: hidden;
+  }
 }

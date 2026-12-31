@@ -4,3 +4,6 @@ export const GLYPHS_URL = 'https://tiles.openfreemap.org/fonts/{fontstack}/{rang
 
 /** The date a visitor sees when the link has none. */
 export const DEFAULT_DATE = '1650'
+
+/** The storage of the images of events (AD-14). */
+export const IMAGES_URL = 'https://images.ukr.fyi/'

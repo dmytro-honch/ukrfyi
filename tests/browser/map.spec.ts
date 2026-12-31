@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { drawn, labels, placeOnScreen, points } from './map-page.ts'
 
 const EARLY_MODERN = '**/data/*/eras/early-modern.json'
 const BASE_MAP = 'https://tiles.openfreemap.org/**'
@@ -9,30 +10,6 @@ const ZOOMS = [
   [7, 8, 9, 10],
 ]
 const SMALL_SCREEN = { width: 640, height: 480 }
-
-/** Waits until the map has drawn everything it can. */
-async function drawn(page: Page, view?: { center: [number, number]; zoom: number }) {
-  await page.waitForFunction(() => window.map?.isStyleLoaded() !== undefined)
-  await page.evaluate(
-    (target) =>
-      new Promise<void>((resolve) => {
-        if (target) window.map!.jumpTo(target)
-        window.map!.once('idle', () => resolve())
-        window.map!.triggerRepaint()
-      }),
-    view,
-  )
-}
-
-/** The rendered points: event ID to colour. */
-const points = (page: Page) =>
-  page.evaluate(() =>
-    Object.fromEntries(
-      window
-        .map!.queryRenderedFeatures({ layers: ['event-points'] })
-        .map(({ properties }) => [properties.id as string, properties.color as string]),
-    ),
-  )
 
 /** The rendered areas: event ID to colour. */
 const areas = (page: Page) =>
@@ -54,23 +31,9 @@ const areasAt = (page: Page, place: [number, number]) =>
   }, place)
 
 async function hover(page: Page, place: [number, number]) {
-  const { x, y } = await page.evaluate((lngLat) => {
-    const { x, y } = window.map!.project(lngLat)
-    return { x, y }
-  }, place)
+  const { x, y } = await placeOnScreen(page, place)
   await page.mouse.move(x, y)
 }
-
-/** The texts of the labels that are on the screen. */
-const labels = (page: Page, layer: 'cities' | 'countries' | 'state-names') =>
-  page.evaluate(
-    (id) =>
-      window.map!.queryRenderedFeatures({ layers: [id] }).map(({ layer: { layout } }) => {
-        const text = (layout as Record<string, unknown>)['text-field']
-        return String(text)
-      }),
-    layer,
-  )
 
 const EVENTS_1650 = {
   'test-science': '#0084ff',
@@ -91,6 +54,9 @@ const EVENTS_1650 = {
   'test-small-area': '#ffffff',
   'test-inside-state': '#cc00ff',
   'test-two-territories': '#ffbf00',
+  'test-entries': '#0084ff',
+  'test-image': '#cc00ff',
+  'test-long-text': '#ff1e00',
 }
 
 const AREAS_1650 = {

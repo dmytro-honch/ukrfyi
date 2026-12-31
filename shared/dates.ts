@@ -1,3 +1,5 @@
+import type { Language } from './languages.ts'
+
 /**
  * Dates are text: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, with a leading minus for BCE.
  * They are compared as moments: whole numbers that grow with time. A moment has no other meaning.
@@ -71,3 +73,40 @@ export function endOf(text: string): number {
   const length = month === undefined ? YEAR_LENGTH : day === undefined ? MONTH_LENGTH : 1
   return startOf(text) + length
 }
+
+/** A year as the text of a date. */
+export const textOfYear = (year: number) =>
+  `${year < 0 ? '-' : ''}${String(Math.abs(year)).padStart(4, '0')}`
+
+function formatYear(year: number, locale: string): string {
+  if (year > 0) return String(year)
+  const day = new Date(0)
+  day.setUTCFullYear(countedYear(year), 5, 1)
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    era: 'short',
+    timeZone: 'UTC',
+  }).format(day)
+}
+
+/** A date for people, in the language of the page. */
+export function formatDate(text: string, language: Language): string {
+  const { year, month, day } = parseOrThrow(text)
+  // British English puts the day first, as Ukrainian and Polish do.
+  const locale = language === 'en' ? 'en-GB' : language
+  const shownYear = formatYear(year, locale)
+  if (month === undefined) return shownYear
+  // The day is formatted in a leap year: our calendar has leap days that `Date` does not know.
+  const monthAndDay = new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    day: day === undefined ? undefined : 'numeric',
+    timeZone: 'UTC',
+  }).format(Date.UTC(2000, month - 1, day ?? 1))
+  return `${monthAndDay} ${shownYear}`
+}
+
+/** Two dates as a range, or one date when they are the same. */
+export const formatRange = (from: string, to: string, language: Language) =>
+  from === to
+    ? formatDate(from, language)
+    : `${formatDate(from, language)} – ${formatDate(to, language)}`

@@ -1,12 +1,15 @@
 import { Map, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Period } from '../../shared/dates.ts'
 import type { EventSummary } from '../../shared/event.ts'
 import type { Language } from '../../shared/languages.ts'
+import { shapeAt } from '../../shared/events-at.ts'
+import { pickedAt } from './event-at.ts'
 import { eventFeatures } from './event-features.ts'
 import { showNameOnHover } from './hover-name.ts'
+import { panIntoView } from './pan-into-view.ts'
 import { AREAS_SOURCE, mapStyle, POINTS_SOURCE, UKRAINE_BOUNDS } from './style.ts'
 
 setWorkerUrl(workerUrl)
@@ -14,13 +17,23 @@ setWorkerUrl(workerUrl)
 interface Props {
   language: Language
   events: EventSummary[]
-  period: Period
+  /** Missing while the date of a linked event is not known yet. The map then has no events. */
+  period?: Period
+  selectedId?: string
+  articleReady: boolean
+  /** A visitor clicked an event that has an article. */
+  onPick: (id: string) => void
+  /** What covers the map while an event is selected. */
+  panel: RefObject<HTMLElement | null>
+  unselect: RefObject<HTMLElement | null>
 }
 
-export function EventMap({ language, events, period }: Props) {
+export function EventMap(props: Props) {
+  const { language, events, period, selectedId, articleReady, onPick, panel, unselect } = props
   const { t } = useTranslation()
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<Map>(null)
+  const pick = useEffectEvent(onPick)
 
   useEffect(() => {
     const created = new Map({
@@ -43,6 +56,12 @@ export function EventMap({ language, events, period }: Props) {
     created.touchZoomRotate.disableRotation()
     created.keyboard.disableRotation()
     showNameOnHover(created)
+    created.on('click', ({ point, originalEvent }) => {
+      // The second click of a double click only zooms.
+      if (originalEvent.detail > 1) return
+      const id = pickedAt(created, point)
+      if (id !== undefined) pick(id)
+    })
     map.current = created
     window.map = created
     return () => created.remove()
@@ -50,20 +69,30 @@ export function EventMap({ language, events, period }: Props) {
 
   useEffect(() => {
     const current = map.current!
+    const sources = [POINTS_SOURCE, AREAS_SOURCE]
+    // The map gets new events only after it has drawn the earlier ones. Otherwise an earlier tile that
+    // still waits for the font of a name can arrive last and replace a newer one.
     const show = () => {
-      const { points, areas } = eventFeatures(events, period)
+      if (!sources.every((id) => current.getSource(id) && current.isSourceLoaded(id))) return
+      current.off('render', show)
+      const { points, areas } = eventFeatures(events, period, selectedId)
       current.getSource<GeoJSONSource>(POINTS_SOURCE)!.setData(points)
       current.getSource<GeoJSONSource>(AREAS_SOURCE)!.setData(areas)
     }
-    if (current.getSource(POINTS_SOURCE)) {
-      show()
-      return
-    }
-    current.once('style.load', show)
+    current.on('render', show)
+    current.triggerRepaint()
     return () => {
-      current.off('style.load', show)
+      current.off('render', show)
     }
-  }, [events, period, language, t])
+  }, [events, period, selectedId, language, t])
+
+  const selected = events.find(({ id }) => id === selectedId)
+  const [longitude, latitude] = (selected && period && shapeAt(selected, period)?.point) ?? []
+  useEffect(() => {
+    if (longitude === undefined || latitude === undefined) return
+    panIntoView(map.current!, [longitude, latitude], panel.current, unselect.current)
+    // The article gets its height when it is ready, and can cover the point only then.
+  }, [selectedId, longitude, latitude, articleReady, panel, unselect])
 
   return <div className="map" ref={container} />
 }

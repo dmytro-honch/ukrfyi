@@ -12,3 +12,9 @@ export function shapeAt({ shapes }: Pick<EventSummary, 'shapes'>, period: Period
     .sort((a, b) => startOf(a.from) - startOf(b.from))
     .at(-1)
 }
+
+/** The entries that overlap a period, in date order. */
+export const entriesAt = <E extends { from: string; to: string }>(entries: E[], period: Period) =>
+  entries
+    .filter(({ from, to }) => startOf(from) < period.to && endOf(to) > period.from)
+    .sort((a, b) => startOf(a.from) - startOf(b.from) || endOf(a.to) - endOf(b.to))

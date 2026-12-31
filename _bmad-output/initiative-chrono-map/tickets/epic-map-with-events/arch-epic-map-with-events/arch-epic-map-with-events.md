@@ -2,10 +2,10 @@
 title: "E01 Map with Events"
 template: arch-epic
 label: "Epic Technical Design"
-version: 1.1.0
+version: 1.2.0
 status: final
 created: "2026-12-29"
-updated: "2026-12-30"
+updated: "2026-12-31"
 sources:
   - ../epic-map-with-events.md
   - ../../../prd-chrono-map/prd-chrono-map.md
@@ -125,12 +125,17 @@ Palette for areas:
 | File | Contents | Loaded |
 |---|---|---|
 | `data/<lang>/eras/<era>.json` | For each event of the era: ID, types, dates, title, area colour and shapes | When the era opens |
-| `data/<lang>/events/<id>.json` | Description, entries, images and sources | When the visitor opens the event |
+| `data/<lang>/events/<id>.json` | Title, start, description, entries, images and sources | When the visitor opens the event |
 | `<lang>/events/<id>/index.html` | Title and description for link previews; starts the app | When the visitor follows a link |
+| `404.html` | The app without an event | At every address without a file, such as that of an unknown event |
+
+- The article file repeats the title and the start, because a link names no era: without a date the app takes the event's step from this file.
+- A map-only event has no article file and no page. Its address therefore opens like that of an unknown event.
+- The app knows an unknown event by the 404 answer to its article file. Any other failure shows the retry button.
 
 ### Shared functions
 
-`shared` exports the event format with its validation, the era list, and functions that parse and compare dates, find the step for a date, decide whether an event overlaps a step, pick the shape and the entries for a step, and pick the type that colours an event for the current filters. It also exports the colours of the types and the palette for areas. E02, E03 and E05 use these functions and do not write their own.
+`shared` exports the event format with its validation, the era list, and functions that parse and compare dates, find the step for a date, format dates for people, decide whether an event overlaps a step, pick the shape and the entries for a step, and pick the type that colours an event for the current filters. It also exports the colours of the types and the palette for areas. E02, E03 and E05 use these functions and do not write their own.
 
 ## Data schema and migrations
 
@@ -188,6 +193,8 @@ What the visitor sees for a selected date and the step that follows it:
 | Base map does not load | Shows events and Ukraine's territory on a plain background |
 | Era or article does not load | Shows a message with a retry button |
 | The link names an unknown event | Shows the map with a message that the event does not exist |
+
+The app gives the map new events only after the map has drawn the earlier ones. MapLibre can otherwise finish an earlier tile last and leave old events on the screen.
 
 E01 has no controls for the date: it comes from the URL, with a fixed default until E02 and E04.
 
