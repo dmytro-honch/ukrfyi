@@ -13,17 +13,17 @@ The story works locally. The check on `https://ukr.fyi` is `NOT VERIFIED`: it ne
 
 ## Verification & AC Proof
 
-On Node 26: `npm run check:content` accepts 20 files, `npm run typecheck` and `npm run build` pass, `npm test`: 140 passed, `npm run test:browser`: 19 passed against the built site with the real base map. In the table, "browser" is `tests/browser/map.spec.ts` and "unit" is `tests/unit/`.
+On Node 26: `npm run check:content` accepts 20 files, `npm run typecheck` and `npm run build` pass, `npm test`: 140 passed, `npm run test:browser`: 21 passed against the built site with the real base map. In the table, "browser" is `tests/browser/map.spec.ts` and "unit" is `tests/unit/`.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| E01-REQ-14 | `shared/events-at.ts:9`, `app/map/event-features.ts:40` | browser:189, unit `events-at.test.ts` | The state and the neighbouring state show one area each, different in 1650 and 1700. The three cases of the ticket give the expected shape |
-| E01-REQ-15 | `shared/soft-edge.ts:35`, `app/map/style.ts:113`, `:124` | unit `soft-edge.test.ts`, browser:126, screenshots of the whole country and at zoom 7 | A border line only at 0; the fade is wider at each level and for a larger area. The five edges look different. At zoom 7 very faint steps can be found in the widest fades |
-| E01-REQ-16 | `app/map/style.ts:179`, `app/map/names-font.ts` | browser:209 at zoom 3 to 10 next to Dnipro, browser:339 in `uk`, `en`, `pl`, browser:364 | The names always show, also without the base map, in Inter from our site |
-| E01-REQ-17 | `app/map/hover-name.ts:7` | browser:220 | The name shows over a point and an area and hides after; the nearest point wins, then the smallest area. A tap on an emulated phone shows no name |
-| E01-REQ-31 | `shared/event.ts:62`, `:79`, `app/map/style.ts:113` | browser:126, browser:181, browser:364, unit `content.test.ts` | Areas lie under the points, separate territories all show, areas stay without the base map; a broken territory is rejected |
-| E01-REQ-67 | `shared/areas.ts:7`, `shared/event.ts:154` | browser:126, browser:142, browser:189, unit `content.test.ts` | Areas have their palette colour, drawn evenly, and keep it at both dates; a missing, unknown or needless colour is rejected |
-| INV-6 | `shared/event.ts` | unit `content.test.ts`, browser:339 | The rule for translations is unchanged; names follow the language |
+| E01-REQ-14 | `shared/events-at.ts:9`, `app/map/event-features.ts:40` | browser:195, unit `events-at.test.ts` | The state and the neighbouring state show one area each, different in 1650 and 1700. The three cases of the ticket give the expected shape |
+| E01-REQ-15 | `shared/soft-edge.ts:35`, `app/map/style.ts:113`, `:124` | unit `soft-edge.test.ts`, browser:132, screenshots of the whole country and at zoom 7 | A border line only at 0; the fade is wider at each level and for a larger area. The five edges look different. At zoom 7 very faint steps can be found in the widest fades |
+| E01-REQ-16 | `app/map/style.ts:179`, `app/map/names-font.ts` | browser:216 at zoom 3 to 10 next to Dnipro, browser:351 in `uk`, `en`, `pl`, browser:376 | The names always show, also without the base map, in Inter from our site |
+| E01-REQ-17 | `app/map/hover-name.ts:7` | browser:229 | The name shows over a point and an area and hides after; the nearest point wins, then the smallest area. A tap on an emulated phone shows no name |
+| E01-REQ-31 | `shared/event.ts:62`, `:79`, `app/map/style.ts:113` | browser:132, browser:187, browser:376, unit `content.test.ts` | Areas lie under the points, separate territories all show, areas stay without the base map; a broken territory is rejected |
+| E01-REQ-67 | `shared/areas.ts:7`, `shared/event.ts:154` | browser:132, browser:148, browser:195, unit `content.test.ts` | Areas have their palette colour, drawn evenly, and keep it at both dates; a missing, unknown or needless colour is rejected |
+| INV-6 | `shared/event.ts` | unit `content.test.ts`, browser:351 | The rule for translations is unchanged; names follow the language |
 
 ## Rulings
 

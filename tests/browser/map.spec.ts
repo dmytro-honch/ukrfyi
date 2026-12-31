@@ -3,6 +3,12 @@ import { expect, test, type Page } from '@playwright/test'
 const EARLY_MODERN = '**/data/*/eras/early-modern.json'
 const BASE_MAP = 'https://tiles.openfreemap.org/**'
 const PEREKOP: [number, number] = [33.7, 46.1]
+/** Every zoom of the map. In CI the map draws without a graphics card, so one test cannot visit them all in time. */
+const ZOOMS = [
+  [3, 4, 5, 6],
+  [7, 8, 9, 10],
+]
+const SMALL_SCREEN = { width: 640, height: 480 }
 
 /** Waits until the map has drawn everything it can. */
 async function drawn(page: Page, view?: { center: [number, number]; zoom: number }) {
@@ -206,16 +212,19 @@ test('the territories of states follow the date and keep their colour', async ({
   expect(await areas(page)).toEqual({ 'test-state': '#7b252b', 'test-context': '#c0af4d' })
 })
 
-test('the names of states show at every zoom, also next to a city', async ({ page }) => {
-  await page.goto('/uk/?date=1650')
-  // Next to Dnipro.
-  for (const zoom of [3, 4, 5, 6, 7, 8, 9, 10]) {
-    await drawn(page, { center: [35, 48.4], zoom })
-    expect(await labels(page, 'state-names'), `zoom ${zoom}`).toContain(
-      'Тестова подія: сусідня держава',
-    )
-  }
-})
+for (const zooms of ZOOMS) {
+  test(`the names of states show at zoom ${zooms.join(', ')}, also next to a city`, async ({ page }) => {
+    await page.setViewportSize(SMALL_SCREEN)
+    await page.goto('/uk/?date=1650')
+    // Next to Dnipro.
+    for (const zoom of zooms) {
+      await drawn(page, { center: [35, 48.4], zoom })
+      expect(await labels(page, 'state-names'), `zoom ${zoom}`).toContain(
+        'Тестова подія: сусідня держава',
+      )
+    }
+  })
+}
 
 test('the mouse shows the name of the event under it', async ({ page }) => {
   await page.goto('/en/?date=1650')
@@ -268,47 +277,50 @@ test('the base map shows country borders, 27 units and cities', async ({
   expect(map.units).toBe(27)
 })
 
-test('Crimea is part of Ukraine at every zoom', async ({ page }) => {
-  await page.goto('/uk/')
-  for (const zoom of [3, 4, 5, 6, 7, 8, 9, 10]) {
-    await drawn(page, { center: PEREKOP, zoom })
-    const found = await page.evaluate(
-      ({ perekop }) => {
-        const map = window.map!
-        const at = (lngLat: [number, number], layer: string) =>
-          map
-            .queryRenderedFeatures(map.project(lngLat), { layers: [layer] })
-            .map(({ properties }) => properties.iso as string)
-        // From Perekop to the Syvash: everything around the line between Crimea and Kherson oblast.
-        const [west, north] = [33.55, 46.25]
-        const [east, south] = [34.3, 45.95]
-        const { x: left, y: top } = map.project([west, north])
-        const { x: right, y: bottom } = map.project([east, south])
-        const around = (layer: string) =>
-          map.queryRenderedFeatures(
-            [
-              [left, top],
-              [right, bottom],
-            ],
-            { layers: [layer] },
-          )
-        return {
-          crimea: at([perekop[0], 46.05], 'ukraine'),
-          mainland: at([33.6, 46.25], 'ukraine'),
-          unitBorders: [...new Set(around('unit-borders').map((f) => f.properties.iso as string))],
-          countryBorders: around('country-borders').length,
-        }
-      },
-      { perekop: PEREKOP },
-    )
-    expect(found, `zoom ${zoom}`).toMatchObject({
-      crimea: ['UA-43'],
-      mainland: ['UA-65'],
-      countryBorders: 0,
-    })
-    expect(found.unitBorders, `zoom ${zoom}`).toEqual(expect.arrayContaining(['UA-43', 'UA-65']))
-  }
-})
+for (const zooms of ZOOMS) {
+  test(`Crimea is part of Ukraine at zoom ${zooms.join(', ')}`, async ({ page }) => {
+    await page.setViewportSize(SMALL_SCREEN)
+    await page.goto('/uk/')
+    for (const zoom of zooms) {
+      await drawn(page, { center: PEREKOP, zoom })
+      const found = await page.evaluate(
+        ({ perekop }) => {
+          const map = window.map!
+          const at = (lngLat: [number, number], layer: string) =>
+            map
+              .queryRenderedFeatures(map.project(lngLat), { layers: [layer] })
+              .map(({ properties }) => properties.iso as string)
+          // From Perekop to the Syvash: everything around the line between Crimea and Kherson oblast.
+          const [west, north] = [33.55, 46.25]
+          const [east, south] = [34.3, 45.95]
+          const { x: left, y: top } = map.project([west, north])
+          const { x: right, y: bottom } = map.project([east, south])
+          const around = (layer: string) =>
+            map.queryRenderedFeatures(
+              [
+                [left, top],
+                [right, bottom],
+              ],
+              { layers: [layer] },
+            )
+          return {
+            crimea: at([perekop[0], 46.05], 'ukraine'),
+            mainland: at([33.6, 46.25], 'ukraine'),
+            unitBorders: [...new Set(around('unit-borders').map((f) => f.properties.iso as string))],
+            countryBorders: around('country-borders').length,
+          }
+        },
+        { perekop: PEREKOP },
+      )
+      expect(found, `zoom ${zoom}`).toMatchObject({
+        crimea: ['UA-43'],
+        mainland: ['UA-65'],
+        countryBorders: 0,
+      })
+      expect(found.unitBorders, `zoom ${zoom}`).toEqual(expect.arrayContaining(['UA-43', 'UA-65']))
+    }
+  })
+}
 
 for (const { language, title, states, notice, country, crimea } of [
   {
