@@ -1,7 +1,7 @@
 ---
 title: "Visitors tell overlapping events apart"
 ticket: 4
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "0220c41d0caa2fc33bc551bbc8b6f3e6715568b6"
@@ -9,7 +9,7 @@ baseline_revision: "0220c41d0caa2fc33bc551bbc8b6f3e6715568b6"
 
 # Visitors tell overlapping events apart: result
 
-The story works locally. The check on `https://ukr.fyi` is `NOT VERIFIED`: it needs the merge.
+The story works locally, and the maintainer approved it on 2026-12-31, before the merge. The check on `https://ukr.fyi` is `NOT VERIFIED`: it needs the merge.
 
 ## Verification & AC Proof
 
