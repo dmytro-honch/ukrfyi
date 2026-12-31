@@ -1,7 +1,7 @@
 ---
 title: "Visitors see states and areas change over time"
 ticket: 2
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "dd7cc93a41fb965708f1c16ee22b67661c4974db"
