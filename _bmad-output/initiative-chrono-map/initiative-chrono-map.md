@@ -7,6 +7,7 @@ companions:
   - _bmad-output/initiative-chrono-map/prd-chrono-map/prd-chrono-map.md
   - _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md
 risk: medium
+status: in-progress
 ---
 
 # Chronological Map of Ukraine
@@ -62,3 +63,4 @@ Visitors understand Ukrainian history in its chronological context. The success 
 
 - Decision: 2026-12-29 — OQ-3 is settled in PRD 1.9.0: on a phone the event list and the article open and close with buttons, without swipes. The rules are in E01 and E03 of the PRD.
 - Open question: OQ-5 — what must be true after release to call it a success, and how is it measured? Owner: maintainer. Needed before release.
+- Decision: 2026-12-31 — the PRD needs an update, after the UX designer has answered the open question in E01: overlapping events merge (E01), authors set the colours of points and areas (E01, E03, E05), one event can cover several separate territories (E01, E05), and the form shows the author the map at the date of the event being added (E05). AD-18 and the event format follow the PRD.

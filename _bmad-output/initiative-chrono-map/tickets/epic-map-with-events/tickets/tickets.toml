@@ -1,4 +1,4 @@
-# Table order is build order. All three stories touch the same map code, so they form one lane.
+# Table order is build order. All four stories touch the same map code, so they form one lane.
 
 [[entry]]
 id = 1
@@ -44,3 +44,19 @@ after = [2]
 hitl = true
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Visitors tell overlapping events apart"
+description = "When points and names overlap at the current zoom, a visitor sees them merged into one, with the number of events. Zooming in or a click separates them; events in the same place show as a list instead."
+verify = "On ukr.fyi, zooming out merges close test events into one icon with the right number; clicking it zooms in until the events show separately. Two test events in the same place show as a list."
+covers = ["E01-REQ-47", "E01-REQ-48", "E01-REQ-49", "E01-REQ-50", "E01-REQ-51"]
+invariants = ["INV-5"]
+context = ["_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md", "design/figma/README.md", "design/figma/tokens/view.css", "design/icons/README.md", "design/mobile/README.md"]
+references = ["architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md, section Component and state flows (AD-17)", "design — design/figma/README.md", "design — design/mobile/README.md"]
+after = [3]
+hitl = false
+risk = "low"
+refine = true
+unknown = "How the list of events in one place works on a phone and how merged icons and names look; needs the UX designer."
