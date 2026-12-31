@@ -106,7 +106,9 @@ Merging
 
 - **E01-REQ-47 — Merged points:** WHILE the points of several events overlap at the current zoom, the map shall show one icon with their number in place of those points.
 - **E01-REQ-48 — Separate again:** WHEN a visitor zooms in until the points no longer overlap, the map shall show each point again.
-- **E01-REQ-49 — Click on a merged icon:** WHEN a visitor clicks a merged icon, the map shall zoom in to its events.
+- **E01-REQ-49 — Click on a merged icon:** WHEN a visitor clicks a merged icon whose events a closer zoom separates, the map shall zoom in to its events.
+- **E01-REQ-50 — Events in one place:** WHEN a visitor hovers over a merged icon whose events share the same place, the map shall show a list of those events.
+- **E01-REQ-51 — Keep the list open:** WHEN a visitor clicks such an icon, the map shall keep the list open after the pointer leaves.
 
 ## Story Coverage Matrix
 
@@ -115,7 +117,7 @@ Merging
 | **S1** | A visitor opens the deployed site and sees test events as points at a date | E01-REQ-01 to E01-REQ-13, E01-REQ-18, E01-REQ-29 | INV-1, INV-2, INV-4, INV-5, INV-6 |
 | **S2** | A visitor sees states and areas change with the date | E01-REQ-14 to E01-REQ-17, E01-REQ-31 | INV-6 |
 | **S3** | A visitor picks an event, reads its article and closes it | E01-REQ-19 to E01-REQ-28, E01-REQ-30, E01-REQ-32 to E01-REQ-46 | INV-4, INV-5, INV-6 |
-| **S4** | A visitor sees overlapping events merged and zooms in to tell them apart | E01-REQ-47 to E01-REQ-49 | INV-5 |
+| **S4** | A visitor sees overlapping events merged and zooms in to tell them apart | E01-REQ-47 to E01-REQ-51 | INV-5 |
 
 ## Done when
 
@@ -161,5 +163,6 @@ Merging
 - Source conflict: E01-REQ-13 — the PRD (E01) and AD-18 take an event's colour from its first visible type; the maintainer's decision of 2026-12-30 gives the colour to the author. The PRD, AD-18 and the event format need an update before the form (E05) and the filters (E03) are designed.
 - Decision: 2026-12-30 — one event can cover several separate territories at the same date; story 2 adds this to the event format.
 - Decision: 2026-12-30 — overlapping points and names merge, in a fourth story after the article, because a click on a merged icon builds on the clicks of story 3. Areas do not merge. The PRD does not have this yet.
-- Open question: do states and neighbouring states merge too? E01-REQ-16 keeps their names always visible, while the maintainer wants overlapping names to merge as well. Owner: maintainer. Settle when story 4 is refined.
-- Open question: what does a visitor see when merged events share the same place, so that no zoom separates them? Owner: maintainer. Settle when story 4 is refined.
+- Decision: 2026-12-31 — states and neighbouring states merge like other events when they overlap. From story 4 on, this is the exception to E01-REQ-16; story 2 still shows every state's name.
+- Decision: 2026-12-31 — events in the same place at the same date show as a list on hover, and a click keeps the list open.
+- Open question: how does that list open and close on a phone, how does a pinned list close, and how do a merged icon and merged names look? Owner: maintainer, with UX. Settle before story 4 is refined.
