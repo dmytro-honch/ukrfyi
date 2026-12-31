@@ -2,10 +2,10 @@
 title: "Chronological Map of Ukraine"
 template: prd
 label: "Initiative PRD"
-version: 1.9.0
+version: 1.10.0
 status: final
 created: "2026-12-28"
-updated: "2026-12-29"
+updated: "2026-12-30"
 sources:
   - ../../../AGENTS.md
   - ../../../design/figma/README.md
@@ -89,6 +89,8 @@ Never: visitor accounts and comments.
 
 A map shape is a point or an area. Every event has at least one point; an area is optional. Map shapes can change over time. An area's edge has a softness from 0 (sharp border) to 4 (very blurred).
 
+The colour of a point shows the event's type and always comes with the type's icon; a neighbouring state is a plain grey point. The colour of an area shows which event or state it is: the author chooses it from a palette of muted colours, and it stays the same when the area changes over time.
+
 A map-only event gives context, for example a neighbouring state. It shows only on the map: a visitor cannot select it, filters do not hide it, and it does not appear in the event list, on the timeline or in an article.
 
 Dates from 15 October 1582 use the Gregorian calendar. Earlier dates stay as the sources give them. A source is optional for an event; authors are expected to give sources.
@@ -154,13 +156,20 @@ Saved for this epic:
 - With an event selected, an article on the right describes it at the selected date. If there is no data for that date, it shows the general information about the event.
 - A state is an event: its borders, description and main changes follow the selected date.
 - Map-only events show on the map and cannot be selected. Their borders follow the selected date, also while an event is selected.
-- States and neighbouring states always show their name on the map. Other events show it on hover or when selected.
+- States and neighbouring states always show their name on the map, unless they are merged with other events. Other events show it on hover, when selected, or under a merged icon.
 - An article can contain images, each with a caption, an author, a source and a license.
 - Opening an event selects it, and closing its article clears the selection: its span leaves the timeline and the map again shows everything at the selected date.
 - A close button (✕) in the article's header closes it on every screen size. The header stays visible while the text scrolls. `Esc` also closes the article. Clicking an empty part of the map does not.
 - Picking an event that does not exist at the selected date moves the selected date to the timeline step that contains the event's start. With a 10-year step, an event that starts in 1648 moves the date to 1640.
 - While an event is selected, the map hides the other events, except neighbouring states, and shows an "Unselect" button ("Зняти вибір") near the bottom of its visible part, on every screen size. The button, or clicking the selected event on the map again, clears the selection and closes the article.
-- An event has the colour of its first type that the filters do not hide.
+- An event's point has the colour and the icon of its first type that the filters do not hide. Its area has the colour its author chose, whatever the filters hide.
+- Hovering over a point highlights the area of the same event.
+- When the points of several events overlap at the current zoom, the map shows one icon in their place, with the icons of their types and the number of events. Names of states and neighbouring states that overlap merge their events too. Areas do not merge.
+- Zooming in separates merged events again.
+- A merged icon shows the names of up to three of its events, states first. Names of ordinary events appear only where there is room.
+- Clicking a merged icon zooms in until its events separate. When all its events are within 10 km of each other, it shows a list of them instead: on hover, and a click keeps the list open. Picking an event in the list opens its article.
+- Map-only events in that list are grey and cannot be selected.
+- On a phone that list opens as a panel at the bottom, in the place of the article.
 - On a phone the article opens as a panel at the bottom, collapsed to its title, date and first lines. A button (⌃ / ⌄) or a tap on the header expands and collapses it; there are no swipe gestures. The browser's Back button closes the article.
 - On a phone the date buttons and the timeline stay visible below the article, collapsed or expanded.
 
@@ -176,7 +185,7 @@ Saved for this epic:
 - A period filter shows as flags and colour, darker outside the period.
 - A selected event shows its span on the timeline. Without a selected event, events do not show on the timeline.
 - A crosshair marks the current date.
-- With an event selected, the selected date and its crosshair have the event's colour (see E01).
+- With an event selected, the selected date and its crosshair have the colour of the event's point (see E01).
 - Each era has its own step (see the era table). The design shows 100-year dates in the prehistoric era by mistake: the step there is 1000 years and the visitor cannot move by 100.
 
 ### E03: Event list and filters
@@ -189,6 +198,7 @@ Saved for this epic:
 - An icon at the top hides the list.
 - The filter opens above the list. It filters events by type and by a from and to period.
 - Filters apply to the list and to the map.
+- The list and the filters use the same type colours and icons as the points on the map. The colours of areas do not appear there.
 - Map-only events are not in the list, and filters do not hide them on the map.
 - Clicking the selected event in the list again clears the selection and closes its article.
 - On a phone the era selector, the list and the filters start closed. The list and filter buttons, to the right of the era selector, open and close them.
@@ -209,7 +219,7 @@ Needs: E01 (data format).
 
 Saved for this epic:
 - The form creates new events and edits existing ones, working with their JSON.
-- The author sets the event's point. The author can also draw its area; that field is optional, because drawing can cause problems. For each area the author chooses how blurred its edge is, from 0 to 4.
+- The author sets the event's point. The author can also draw its area; that field is optional, because drawing can cause problems. For each area the author chooses how blurred its edge is, from 0 to 4. For an event with an area the author also chooses one area colour from the palette. The author does not choose the colour of the point: it follows from the event's types.
 - The author can add images. An image stays private until its event is in `main`.
 - The maintainer gives each author a personal token and can revoke it.
 
@@ -226,6 +236,8 @@ Settled on 2026-12-29:
 - **OQ-3 Mobile panels:** the list and the article open and close with buttons, without swipes; the rules are in E01 and E03.
 - **OQ-4 Author verification:** a personal token that the maintainer issues and can revoke.
 - **OQ-6 Event without a shape:** not allowed; every event has at least one point.
+
+Settled on 2026-12-30: overlapping events merge (E01), and points and areas have separate colours (E01, E02, E03, E05).
 
 **Risks**
 

@@ -5,8 +5,9 @@ label: "Epic Technical Design"
 version: 1.1.0
 status: final
 created: "2026-12-29"
-updated: "2026-12-29"
+updated: "2026-12-30"
 sources:
+  - ../epic-map-with-events.md
   - ../../../prd-chrono-map/prd-chrono-map.md
   - ../../../arch-spine-chrono-map/arch-spine-chrono-map.md
   - ../../../../../design/figma/README.md
@@ -35,7 +36,7 @@ Done when a published event from JSON shows on the deployed map and opens its ar
 
 ## Codebase grounding
 
-There is no application code. E01 creates the `app`, `shared`, `build` and `content` folders. Colours, sizes and icons come from `design/`.
+The first story built the `app`, `shared`, `build` and `content` folders: test events show as points from one map source, in the colour that `shared/event-types.ts` picks. The map zooms from 3 to 10. `shared/event.ts` accepts one area per shape and no area colour yet. Colours, sizes and icons come from `design/`.
 
 A throwaway prototype on 2026-12-29 (maplibre-gl 6.23.1, OpenFreeMap tiles) confirmed the base map in Ukrainian, English and Polish and at phone width. It showed that:
 
@@ -44,6 +45,24 @@ A throwaway prototype on 2026-12-29 (maplibre-gl 6.23.1, OpenFreeMap tiles) conf
 - Those shapes extend over territorial waters, so their lines run across the sea unless the shapes are cut at the coast.
 - MapLibre cannot blur an area. Twelve nested copies of the area, each nearly transparent, give a soft edge that looks right at all five levels; the widest edge shows faint bands, which more copies smooth out.
 - maplibre-gl 6 ships only as an ES module with a separate worker file.
+
+A second throwaway prototype on 2026-12-30 measured the merging of events by the size of their names (E01-REQ-64). It ran in desktop Chrome with made-up events, real text widths in Inter and 32px icons. Each time covers every zoom level at once; the phone figure is the same run with the processor slowed six times, not a real phone.
+
+| Events on the map, of them states | Desktop | Slowed six times |
+|---|---|---|
+| 50, 8 | 1 ms | 2 ms |
+| 200, 12 | 2 ms | 8 ms |
+| 1000, 20 | 7 ms | 42 ms |
+
+The cost in time is small. The risk is a chain reaction: when the names of ordinary events under a merged icon also force merging, each merge adds names that cause the next one. With 200 events and the whole country in view (zoom 4.5):
+
+| Names that force merging | Icons left | Largest icon holds |
+|---|---|---|
+| None, only overlapping points | 30 | 28 events |
+| States and neighbouring states | 28 | 36 events |
+| All names under merged icons too | 20 | 84 events |
+
+MapLibre's own clustering does not fit: it knows only the distance between points. Its label placement hides a name that does not fit, and does not merge events.
 
 ## Story seam contracts
 
@@ -58,6 +77,7 @@ Values below are fake test content. The example shows one language where the fil
   "start": { "date": "1600", "approximate": true },
   "end": { "date": "1700-05-01" },
   "title": { "uk": "Тестова подія" },
+  "areaColor": "sand",
   "description": { "uk": "Тестовий загальний опис." },
   "shapes": [
     { "from": "1600", "point": [31.6, 49.4] },
@@ -71,31 +91,45 @@ Values below are fake test content. The example shows one language where the fil
 }
 ```
 
-- `types` holds one or more different types. Their order matters: it decides the event's colour (AD-18).
+- `types` holds one or more different types. Their order matters: it decides the colour of the event's point (AD-18).
 - An event without `end` continues to the present.
 - The first shape starts on the event's start date.
 - `softness` is 0 to 4: 0 is a sharp border line, 4 is a very blurred edge. The author sets it for each area.
+- `areaColor` is the name of a colour in the palette below. It belongs to the event, not to a shape, so a state keeps its colour when its borders change. An event with an area in any shape must have it; an event without areas must not. Neighbouring states follow the same rule.
 - `description` and `text` are plain Markdown without HTML.
 
-| Type | Meaning | Colour |
+| Type | Meaning | Colour of the point |
 |---|---|---|
 | `science`, `culture`, `military`, `social`, `economy`, `people` | The six types in the design | `--color-event-*` in the design |
 | `state` | A state, such as the Hetmanate. Always the only type of its event | Teal, `#00d5c8` |
 | `context` | Map-only: a neighbouring state. Always the only type of its event | Grey, `#9aa4b2` |
 
-A `context` event has a title, dates and shapes, and no description, entries or images.
+A `context` event has a title, dates, shapes and an area colour if it has an area, and no description, entries or images.
+
+Palette for areas:
+
+| Name | Starting value |
+|---|---|
+| `maroon` | `#7b252b` |
+| `sand` | `#c0af4d` |
+| `mint` | `#bcebd1` |
+| `blue` | `#7fa3c2` |
+| `violet` | `#5d57a4` |
+| `brown` | `#a0600b` |
+
+`shared` holds the palette. Files store only the name, so a value can change without editing content. The values were picked by calculation to stay apart from each other and from the map of Ukraine when half transparent, also with red-green colour blindness. Nobody has judged them on the screen yet. More colours can be added, but eight softer ones were too close to tell apart. Two neighbouring areas can still get the same colour; the author avoids that.
 
 ### Generated files
 
 | File | Contents | Loaded |
 |---|---|---|
-| `data/<lang>/eras/<era>.json` | For each event of the era: ID, types, dates, title and shapes | When the era opens |
+| `data/<lang>/eras/<era>.json` | For each event of the era: ID, types, dates, title, area colour and shapes | When the era opens |
 | `data/<lang>/events/<id>.json` | Description, entries, images and sources | When the visitor opens the event |
 | `<lang>/events/<id>/index.html` | Title and description for link previews; starts the app | When the visitor follows a link |
 
 ### Shared functions
 
-`shared` exports the event format with its validation, the era list, and functions that parse and compare dates, find the step for a date, decide whether an event overlaps a step, pick the shape and the entries for a step, and pick the colour of an event for the current filters. E02, E03 and E05 use these functions and do not write their own.
+`shared` exports the event format with its validation, the era list, and functions that parse and compare dates, find the step for a date, decide whether an event overlaps a step, pick the shape and the entries for a step, and pick the type that colours an event for the current filters. It also exports the colours of the types and the palette for areas. E02, E03 and E05 use these functions and do not write their own.
 
 ## Data schema and migrations
 
@@ -109,6 +143,7 @@ Validation rejects a file when:
 - A `context` event has article content.
 - The end is before the start, or a shape or entry lies outside the event's dates.
 - A shape has no point, an area is not a valid polygon, or `softness` is not a whole number from 0 to 4.
+- `areaColor` is not in the palette, is missing from an event with an area, or stands in an event without areas.
 - A text or caption lacks one of the three languages. Submissions skip this check (AD-11).
 - An image lacks an author, a source or a license.
 
@@ -139,10 +174,12 @@ What the visitor sees for a selected date and the step that follows it:
 | Events on the map | Every event that overlaps the step. With an event selected, only that event and the neighbouring states that overlap the step |
 | Shape of an event, including a neighbouring state | The latest shape that starts before the step ends. It replaces the earlier shape completely |
 | Article of the selected event | Every entry that overlaps the step, in date order. With no such entry, the general description |
-| Colour of an event | The colour of its first type that the filters do not hide (AD-18) |
+| Colour and icon of a point | Those of the event's first type that the filters do not hide (AD-18). A neighbouring state has no icon |
+| Colour of an area | The event's `areaColor`, whatever the filters hide (AD-18) |
+| Overlapping events | One merged icon with their number (AD-19). Areas never merge |
 | Closing the article | Clears the selection and removes the event from the URL |
 | Link to an event without a date | The step that contains the event's start. A date in the link always wins |
-| Labels | States and neighbouring states always show their title. Other events show it on hover or when selected |
+| Labels | States and neighbouring states always show their title, unless they are merged. Other events show it on hover, when selected, or under a merged icon where there is room (AD-19) |
 | Several events under one click | The point nearest the click wins, then the smallest area |
 
 | Failure | What the app does |
@@ -172,15 +209,35 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 - **Binds:** E01, E02, E03, E05
 - **Prevents:** Epics recognising states or map-only events in different ways.
-- **Rule:** The type `state` marks a state. A state behaves like any other event, including its own filter option. The type `context` marks a map-only event (AD-4). An event with the type `state` or `context` has no other type. No other field changes how an event is listed or shown.
+- **Rule:** The type `state` marks a state. A state behaves like any other event, including its own filter option. The type `context` marks a map-only event (AD-4). An event with the type `state` or `context` has no other type. No other field changes how an event is listed or shown, except `areaColor`, which colours only its area (AD-18).
 - **Why:** With a second type, a state would stay on the map after the visitor hides states, in the colour of an ordinary event. A battle or a reform of a state is its own event with its own types. Validation can allow combinations later without changing existing files; forbidding them later would mean editing files.
 
-### AD-18 — The first type that the filters show gives the colour
+### AD-18 — The type colours the point, the author colours the area
 
 - **Binds:** E01, E02, E03, E05
-- **Prevents:** The map, the list and the timeline showing one event in different colours.
-- **Rule:** A filter hides an event only when it hides every type of the event. One function in `shared` takes the event's types and the hidden types, and returns the first type that is not hidden. The map, the list, the timeline and the selected date take the event's colour from this function. The function never reorders `types`; the author sets the order.
-- **Why:** Until E03 adds filters, no type is hidden, so the first type gives the colour.
+- **Prevents:** The map, the list and the timeline showing one event in different colours, and an area whose colour looks like an event type.
+- **Rule:**
+  - A filter hides an event only when it hides every type of the event. One function in `shared` takes the event's types and the hidden types, and returns the first type that is not hidden. The function never reorders `types`; the author sets the order.
+  - That type gives the colour and the icon of the event's point. The list, the timeline and the selected date use the same colour.
+  - The area takes its colour only from `areaColor`. Filters do not change it. Nothing outside the map uses it, except the form.
+  - A merged icon has no colour of its own. It shows the type that this function returns for each of its events, in the order of the events and without repeats, up to the limit of E01-REQ-61.
+- **Why:** The colour of a point answers "what kind of event", the colour of an area answers "which event or state". Several states on one map would otherwise all be teal. Until E03 adds filters, no type is hidden, so the first type gives the colour.
+- **Note:** In the sketch of merged icons the middle capsule skips a type. This rule wins over the sketch.
+
+### AD-19 — Our own function merges events, once for all zoom levels
+
+- **Binds:** E01, E03, E05
+- **Prevents:** Icons that merge again while the visitor zooms in, names that flicker, and a chain of names that swallows half the map.
+- **Rule:**
+  - One function takes the events on the map after the date and the filters, and returns the groups for every quarter of a zoom level, from the closest zoom to the farthest. Each level starts from the groups of the closer one, so zooming in only separates events. The app shows the level at or just below the current zoom.
+  - It runs again only when the events, the filters, the selection, the language or the phone layout change, not when the map moves or zooms.
+  - Two things merge events: overlapping icons, and overlapping names of states or neighbouring states, alone or under a merged icon. A name of a single event first tries below, above, right and left of its point. Under a merged icon names stand only below.
+  - The names of ordinary events under a merged icon never cause merging. The map leaves out those that would cover another name.
+  - A merged icon stands at the average position of its events' points.
+  - The selected event does not take part in merging. Its name takes its place first; a neighbouring state's name that then has no free side is hidden.
+  - Names are measured in the font that draws them, after it has loaded, and that font comes from our site. Otherwise the measured size is wrong, and names disappear with the base map.
+  - A click that zooms in goes to the zoom that fits the icon's events, or closer, to the first level where they separate.
+- **Why:** The merging costs a few milliseconds (see Codebase grounding). In 160 runs with up to 1000 made-up events, every icon left at zoom 10 held only events within 10 km of each other, so a click always separates events that are farther apart.
 
 ## Stack
 
@@ -190,7 +247,8 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 ## Spine impact and deferred
 
+- **Epic impact:** the epic follows AD-18 and AD-19 since 2026-12-30: E01-REQ-62 and E01-REQ-64 are reworded, E01-REQ-67 to E01-REQ-69 are new.
 - **Spine impact:** no decision changes its meaning. AD-5 now says "types". The spine's contract index can point to this document for the event file, the generated files and the date rules.
-- **Deferred to the build of E01:** exact edge widths, line widths and zoom limits; how the territory file is cut at the coast; which cities show at which zoom.
+- **Deferred to the build of E01:** exact edge widths, line widths and zoom limits; how the territory file is cut at the coast; which cities show at which zoom; the transparency of areas, the sizes of icons and names, and whether MapLibre layers or page elements draw the merged icons.
 - **First deployment:** the site at `ukr.fyi` shows the fake test events under a visible "test data" notice and asks search engines not to index it. Both go away when real content arrives.
 - **Kept as is:** the base map shows modern water, including the 20th-century Dnipro reservoirs, at every date.

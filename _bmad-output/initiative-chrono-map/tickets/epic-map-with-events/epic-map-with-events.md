@@ -119,20 +119,24 @@ Merging
 - **E01-REQ-59 — List rows:** The list shall show each event's type icons, name and dates.
 - **E01-REQ-60 — Map-only events in the list:** The list shall show map-only events in grey, without a way to select them.
 - **E01-REQ-61 — Look of a merged icon:** The merged icon shall be a dark capsule with the icons of up to three different types of its events, or two at phone width, followed by the number of events.
-- **E01-REQ-62 — Merged names:** The map shall show the names of up to three events under their merged icon.
+- **E01-REQ-62 — Merged names:** The map shall show the names of up to three events under their merged icon, except a name that E01-REQ-68 leaves out.
 - **E01-REQ-63 — Show more:** WHEN a visitor presses "show N more" under the names of a merged icon with more than three events, the map shall open the full list.
-- **E01-REQ-64 — Overlapping names:** IF the always visible names of two events overlap and moving a name to another side of its point does not help, THEN the map shall merge those events.
+- **E01-REQ-64 — Overlapping names:** IF the names of two states or neighbouring states overlap and moving a name to another side of its point does not help, THEN the map shall merge those events.
 - **E01-REQ-65 — Type icon:** The map shall show each point with the icon of the type that gives the point its colour, except a neighbouring state, which stays a plain point.
 - **E01-REQ-66 — Point and its area:** WHEN a visitor hovers over a point, the map shall highlight the area of the same event.
+- **E01-REQ-67 — Area colour:** The map shall draw every area of an event in the palette colour that its author chose.
+- **E01-REQ-68 — No room for a name:** IF the name of an ordinary event under a merged icon would cover another name, THEN the map shall leave that name out.
+- **E01-REQ-69 — Selected event stays single:** WHILE an event is selected, the map shall not merge its point with other points.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants |
 | --- | --- | --- | --- |
 | **S1** | A visitor opens the deployed site and sees test events as points at a date | E01-REQ-01 to E01-REQ-13, E01-REQ-18, E01-REQ-29 | INV-1, INV-2, INV-4, INV-5, INV-6 |
-| **S2** | A visitor sees states and areas change with the date | E01-REQ-14 to E01-REQ-17, E01-REQ-31 | INV-6 |
+| **S2** | A visitor sees states and areas change with the date | E01-REQ-14 to E01-REQ-17, E01-REQ-31, E01-REQ-67 | INV-6 |
 | **S3** | A visitor picks an event, reads its article and closes it | E01-REQ-19 to E01-REQ-28, E01-REQ-30, E01-REQ-32 to E01-REQ-46 | INV-4, INV-5, INV-6 |
-| **S4** | A visitor sees overlapping events merged and zooms in to tell them apart | E01-REQ-47 to E01-REQ-66 | INV-5 |
+| **S4** | A visitor sees overlapping events merged, and zooms in to tell them apart | E01-REQ-47 to E01-REQ-49, E01-REQ-61, E01-REQ-62, E01-REQ-64 to E01-REQ-66, E01-REQ-68, E01-REQ-69 | INV-5 |
+| **S5** | A visitor opens an event from the list of events in one place | E01-REQ-50 to E01-REQ-60, E01-REQ-63 | INV-5 |
 
 ## Done when
 
@@ -176,10 +180,10 @@ Merging
 - E01-REQ-43 cannot be reached by clicking in E01, because the map shows only events of the selected date. An automated test proves it here; the list in E03 uses it.
 - Decision: 2026-12-29 — data and articles can hold month and day (PRD, Assumptions).
 - Decision: 2026-12-29 — until E04, the site's root address opens in Ukrainian.
-- Decision: 2026-12-30 — the colour of a point means the event's type and always comes with the type's icon; the same colours and icons serve the list, the filters and the timeline. The colour of an area means which event or state it is, and the author chooses it from a palette of muted colours. This replaces the earlier decision of the same day that authors colour points too. Until the event format holds an area's colour, areas keep the colour of their point.
-- Source conflict: E01-REQ-13 and AD-18 stand for points. The PRD (E01) and AD-18 give the whole event one colour, so both need an exception for areas, and the event format needs an area colour, before the form (E05) is designed. Story 2 draws areas in the colour of the point as a placeholder.
+- Decision: 2026-12-30 — the colour of a point means the event's type and always comes with the type's icon; the same colours and icons serve the list, the filters and the timeline. The colour of an area means which event or state it is, and the author chooses it from a palette of muted colours. This replaces the earlier decision of the same day that authors colour points too.
+- Decision: 2026-12-30 — the conflict about colours is settled: PRD 1.10.0 and AD-18 give points the colour of the type and areas a colour of their own, and the epic design adds that colour to the event format. Story 2 adds the colour together with the areas, so no placeholder is needed.
 - Decision: 2026-12-30 — one event can cover several separate territories at the same date; story 2 adds this to the event format.
-- Decision: 2026-12-30 — overlapping points and names merge, in a fourth story after the article, because a click on a merged icon builds on the clicks of story 3. Areas do not merge. The PRD does not have this yet.
+- Decision: 2026-12-30 — overlapping points and names merge, in a fourth story after the article, because a click on a merged icon builds on the clicks of story 3. Areas do not merge. In the PRD since version 1.10.0.
 - Decision: 2026-12-31 — states and neighbouring states merge like other events when they overlap. From story 4 on, this is the exception to E01-REQ-16; story 2 still shows every state's name.
 - Decision: 2026-12-31 — events in the same place at the same date show as a list on hover, and a click keeps the list open. The UX review then set "the same place" to mean within 10 km of each other.
 - Decision: 2026-12-30 (UX) — the 10 km rule only decides what a click does. Zooming in by hand still separates such points (E01-REQ-48).
@@ -188,4 +192,6 @@ Merging
 - Decision: 2026-12-30 (UX) — Back from an article opened from the list returns to the map, not to the list. The list is not in the URL. Closing the list by a click on the empty map does not break E01-REQ-41, because the selection stays.
 - Type icons come from Lucide, like two icons in `design/icons/`. The type icons drawn in Figma exist here only as a picture. The sketch uses atom (science), drama (culture), swords (military), users (social), coins (economy), user (people) and landmark (state).
 - Decision: 2026-12-30 — a neighbouring state has no type icon: it is a plain grey point on the map. In a merged icon and in the list a grey dot stands in the place of its icon.
-- For the architect: E01-REQ-64 merges by the size of names, not only by the distance between points. Check its cost before story 4 is refined.
+- Decision: 2026-12-30 (architect) — merging by the size of names (E01-REQ-64) is cheap: a few milliseconds, once for all zoom levels (AD-19). Only names of states and neighbouring states force merging. If names of ordinary events did too, merging would set off more merging: with 200 made-up events and the whole country in view, one icon took 84 of them instead of 36. That is why E01-REQ-68 leaves such names out when there is no room.
+- Decision: 2026-12-30 (product owner) — the merging story is split in two. Story 4 merges and separates events and gives points icons; story 5 adds the list for events in one place. Each can be checked on its own, and the list has many rules of its own for mouse, touch, phone, `Esc` and Back.
+- Decision: 2026-12-30 — a selected event does not merge with neighbouring states (E01-REQ-69), so its point can always be clicked to clear the selection. A neighbouring state's name that has no room beside it disappears; this is another exception to E01-REQ-16.
