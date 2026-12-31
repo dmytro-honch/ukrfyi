@@ -106,9 +106,24 @@ Merging
 
 - **E01-REQ-47 — Merged points:** WHILE the points of several events overlap at the current zoom, the map shall show one icon with their number in place of those points.
 - **E01-REQ-48 — Separate again:** WHEN a visitor zooms in until the points no longer overlap, the map shall show each point again.
-- **E01-REQ-49 — Click on a merged icon:** WHEN a visitor clicks a merged icon whose events a closer zoom separates, the map shall zoom in to its events.
-- **E01-REQ-50 — Events in one place:** WHEN a visitor hovers over a merged icon whose events share the same place, the map shall show a list of those events.
-- **E01-REQ-51 — Keep the list open:** WHEN a visitor clicks such an icon, the map shall keep the list open after the pointer leaves.
+- **E01-REQ-49 — Click on a merged icon:** WHEN a visitor clicks a merged icon and any two of its events are more than 10 km apart, the map shall zoom in to its events.
+- **E01-REQ-50 — Events in one place:** WHILE the pointer is over a merged icon whose events are all within 10 km of each other, or over its list, the map shall show a list of those events.
+- **E01-REQ-51 — Keep the list open:** WHEN a visitor clicks such an icon, the map shall keep the list open with a ✕ button after the pointer leaves.
+- **E01-REQ-52 — List by touch:** WHEN a visitor taps such an icon on a screen without hover, the map shall open the list as if it was clicked.
+- **E01-REQ-53 — List on a phone:** WHILE the screen is phone width, the list shall open as a panel at the bottom, in the place of the article.
+- **E01-REQ-54 — Close the list:** WHEN a visitor presses ✕ or `Esc`, clicks outside the open list, or clicks its icon again, the map shall close the list.
+- **E01-REQ-55 — List before article:** IF the list and an article are both open, THEN one press of `Esc` shall close only the list.
+- **E01-REQ-56 — Back closes the list:** WHEN a visitor on a phone presses the browser's Back button while the list is open, the app shall close the list.
+- **E01-REQ-57 — Icon gone:** WHEN the zoom, the date or a filter removes the merged icon, the map shall close its list.
+- **E01-REQ-58 — Pick from the list:** WHEN a visitor picks an event in the list, the app shall close the list and open the event's article.
+- **E01-REQ-59 — List rows:** The list shall show each event's type icons, name and dates.
+- **E01-REQ-60 — Map-only events in the list:** The list shall show map-only events in grey, without a way to select them.
+- **E01-REQ-61 — Look of a merged icon:** The merged icon shall be a dark capsule with the icons of up to three different types of its events, or two at phone width, followed by the number of events.
+- **E01-REQ-62 — Merged names:** The map shall show the names of up to three events under their merged icon.
+- **E01-REQ-63 — Show more:** WHEN a visitor presses "show N more" under the names of a merged icon with more than three events, the map shall open the full list.
+- **E01-REQ-64 — Overlapping names:** IF the always visible names of two events overlap and moving a name to another side of its point does not help, THEN the map shall merge those events.
+- **E01-REQ-65 — Type icon:** The map shall show each point with the icon of the type that gives the point its colour, except a neighbouring state, which stays a plain point.
+- **E01-REQ-66 — Point and its area:** WHEN a visitor hovers over a point, the map shall highlight the area of the same event.
 
 ## Story Coverage Matrix
 
@@ -117,7 +132,7 @@ Merging
 | **S1** | A visitor opens the deployed site and sees test events as points at a date | E01-REQ-01 to E01-REQ-13, E01-REQ-18, E01-REQ-29 | INV-1, INV-2, INV-4, INV-5, INV-6 |
 | **S2** | A visitor sees states and areas change with the date | E01-REQ-14 to E01-REQ-17, E01-REQ-31 | INV-6 |
 | **S3** | A visitor picks an event, reads its article and closes it | E01-REQ-19 to E01-REQ-28, E01-REQ-30, E01-REQ-32 to E01-REQ-46 | INV-4, INV-5, INV-6 |
-| **S4** | A visitor sees overlapping events merged and zooms in to tell them apart | E01-REQ-47 to E01-REQ-51 | INV-5 |
+| **S4** | A visitor sees overlapping events merged and zooms in to tell them apart | E01-REQ-47 to E01-REQ-66 | INV-5 |
 
 ## Done when
 
@@ -128,6 +143,7 @@ Merging
 - Closing an article brings back every event of the selected date.
 - With the base map blocked, events and articles still work.
 - Test events that overlap when zoomed out merge into one icon with their number and separate when zoomed in.
+- Test events within 10 km of each other open as a list, with a mouse and at phone width.
 
 ## Boundaries
 
@@ -145,6 +161,7 @@ Merging
 - architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md
 - architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-1 to AD-6, AD-8, AD-10, AD-12, AD-14)
 - design — design/figma/README.md
+- design — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/merged-icon-options.png (sketch of merged icons with made-up events; option Б is chosen)
 - design — design/mobile/README.md (visual reference; the PRD wins where they differ)
 
 ## Notes
@@ -159,10 +176,16 @@ Merging
 - E01-REQ-43 cannot be reached by clicking in E01, because the map shows only events of the selected date. An automated test proves it here; the list in E03 uses it.
 - Decision: 2026-12-29 — data and articles can hold month and day (PRD, Assumptions).
 - Decision: 2026-12-29 — until E04, the site's root address opens in Ukrainian.
-- Decision: 2026-12-30 — authors set the colours of an event's points and areas in the form. Until then the colours by type stay as placeholders.
-- Source conflict: E01-REQ-13 — the PRD (E01) and AD-18 take an event's colour from its first visible type; the maintainer's decision of 2026-12-30 gives the colour to the author. The PRD, AD-18 and the event format need an update before the form (E05) and the filters (E03) are designed.
+- Decision: 2026-12-30 — the colour of a point means the event's type and always comes with the type's icon; the same colours and icons serve the list, the filters and the timeline. The colour of an area means which event or state it is, and the author chooses it from a palette of muted colours. This replaces the earlier decision of the same day that authors colour points too. Until the event format holds an area's colour, areas keep the colour of their point.
+- Source conflict: E01-REQ-13 and AD-18 stand for points. The PRD (E01) and AD-18 give the whole event one colour, so both need an exception for areas, and the event format needs an area colour, before the form (E05) is designed. Story 2 draws areas in the colour of the point as a placeholder.
 - Decision: 2026-12-30 — one event can cover several separate territories at the same date; story 2 adds this to the event format.
 - Decision: 2026-12-30 — overlapping points and names merge, in a fourth story after the article, because a click on a merged icon builds on the clicks of story 3. Areas do not merge. The PRD does not have this yet.
 - Decision: 2026-12-31 — states and neighbouring states merge like other events when they overlap. From story 4 on, this is the exception to E01-REQ-16; story 2 still shows every state's name.
-- Decision: 2026-12-31 — events in the same place at the same date show as a list on hover, and a click keeps the list open.
-- Open question: how does that list open and close on a phone, how does a pinned list close, and how do a merged icon and merged names look? Owner: maintainer, with UX. Settle before story 4 is refined.
+- Decision: 2026-12-31 — events in the same place at the same date show as a list on hover, and a click keeps the list open. The UX review then set "the same place" to mean within 10 km of each other.
+- Decision: 2026-12-30 (UX) — the 10 km rule only decides what a click does. Zooming in by hand still separates such points (E01-REQ-48).
+- Decision: 2026-12-30 (UX) — a merged icon is the capsule with type icons, option Б in `merged-icon-options.png`. Its events, in the names and in the list, go in this order: states, then neighbouring states, each from the largest area, then other events by start date. The type icons follow the same order.
+- Decision: 2026-12-30 (UX) — names under a merged icon include ordinary events, which show no name while they stand alone. If the map gets crowded, keep only the names of states.
+- Decision: 2026-12-30 (UX) — Back from an article opened from the list returns to the map, not to the list. The list is not in the URL. Closing the list by a click on the empty map does not break E01-REQ-41, because the selection stays.
+- Type icons come from Lucide, like two icons in `design/icons/`. The type icons drawn in Figma exist here only as a picture. The sketch uses atom (science), drama (culture), swords (military), users (social), coins (economy), user (people) and landmark (state).
+- Decision: 2026-12-30 — a neighbouring state has no type icon: it is a plain grey point on the map. In a merged icon and in the list a grey dot stands in the place of its icon.
+- For the architect: E01-REQ-64 merges by the size of names, not only by the distance between points. Check its cost before story 4 is refined.
