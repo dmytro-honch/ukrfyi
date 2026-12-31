@@ -1,4 +1,4 @@
-import { Map, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
+import { Map, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,11 +6,13 @@ import type { Period } from '../../shared/dates.ts'
 import type { EventSummary } from '../../shared/event.ts'
 import type { Language } from '../../shared/languages.ts'
 import { shapeAt } from '../../shared/events-at.ts'
-import { pickedAt } from './event-at.ts'
-import { eventFeatures } from './event-features.ts'
-import { showNameOnHover } from './hover-name.ts'
+import { usePhone } from '../usePhone.ts'
+import { targetAt } from './event-at.ts'
+import { eventsOnMap, type EventsOnMap } from './events-on-map.ts'
+import { followMouse } from './hover.ts'
+import { MAX_ZOOM, MIN_ZOOM } from './merge-events.ts'
 import { panIntoView } from './pan-into-view.ts'
-import { AREAS_SOURCE, mapStyle, POINTS_SOURCE, UKRAINE_BOUNDS } from './style.ts'
+import { mapStyle, UKRAINE_BOUNDS } from './style.ts'
 
 setWorkerUrl(workerUrl)
 
@@ -33,7 +35,13 @@ export function EventMap(props: Props) {
   const { t } = useTranslation()
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<Map>(null)
+  const drawn = useRef<EventsOnMap>(null)
+  const isPhone = usePhone()
   const pick = useEffectEvent(onPick)
+  const covered = useEffectEvent(() => ({
+    right: isPhone ? 0 : (panel.current?.offsetWidth ?? 0),
+    bottom: isPhone ? (panel.current?.offsetHeight ?? 0) : 0,
+  }))
 
   useEffect(() => {
     const created = new Map({
@@ -41,10 +49,12 @@ export function EventMap(props: Props) {
       style: mapStyle(language),
       bounds: UKRAINE_BOUNDS,
       fitBoundsOptions: { padding: { top: 56, bottom: 48, left: 16, right: 16 } },
-      minZoom: 3,
-      maxZoom: 10,
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
       renderWorldCopies: false,
       dragRotate: false,
+      // Names that fade would lag behind the icons while events merge and separate.
+      fadeDuration: 0,
       touchPitch: false,
       // The credits stay open: on a phone MapLibre would fold them.
       attributionControl: { compact: false },
@@ -55,36 +65,25 @@ export function EventMap(props: Props) {
     })
     created.touchZoomRotate.disableRotation()
     created.keyboard.disableRotation()
-    showNameOnHover(created)
+    const eventsLayer = eventsOnMap(created)
+    followMouse(created, eventsLayer)
     created.on('click', ({ point, originalEvent }) => {
       // The second click of a double click only zooms.
       if (originalEvent.detail > 1) return
-      const id = pickedAt(created, point)
-      if (id !== undefined) pick(id)
+      const target = targetAt(created, point)
+      if (target?.kind === 'merged') eventsLayer.separate(target.ids, covered())
+      else if (target && !target.isMapOnly) pick(target.id)
     })
     map.current = created
+    drawn.current = eventsLayer
     window.map = created
     return () => created.remove()
   }, [language, t])
 
   useEffect(() => {
-    const current = map.current!
-    const sources = [POINTS_SOURCE, AREAS_SOURCE]
-    // The map gets new events only after it has drawn the earlier ones. Otherwise an earlier tile that
-    // still waits for the font of a name can arrive last and replace a newer one.
-    const show = () => {
-      if (!sources.every((id) => current.getSource(id) && current.isSourceLoaded(id))) return
-      current.off('render', show)
-      const { points, areas } = eventFeatures(events, period, selectedId)
-      current.getSource<GeoJSONSource>(POINTS_SOURCE)!.setData(points)
-      current.getSource<GeoJSONSource>(AREAS_SOURCE)!.setData(areas)
-    }
-    current.on('render', show)
-    current.triggerRepaint()
-    return () => {
-      current.off('render', show)
-    }
-  }, [events, period, selectedId, language, t])
+    const maxTypes = isPhone ? 2 : 3
+    drawn.current!.show(events, period, { selectedId, maxTypes }).catch(console.error)
+  }, [events, period, selectedId, isPhone, language, t])
 
   const selected = events.find(({ id }) => id === selectedId)
   const [longitude, latitude] = (selected && period && shapeAt(selected, period)?.point) ?? []

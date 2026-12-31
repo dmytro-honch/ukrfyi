@@ -1,13 +1,17 @@
 import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson'
-import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl'
+import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl'
 import type { Language } from '../../shared/languages.ts'
 import { GLYPHS_URL, TILES_URL } from '../config.ts'
+import { NAME_SIZE } from './measure-names.ts'
+import { NAME_LINE_HEIGHT } from './merge-events.ts'
 import { NAMES_FONT, NAMES_FONT_FACES } from './names-font.ts'
 import unitsJson from './ukraine-units.json'
 
 export const POINTS_SOURCE = 'event-points'
 export const AREAS_SOURCE = 'event-areas'
+export const HIGHLIGHT_SOURCE = 'event-highlight'
 export const POINTS_LAYER = 'event-points'
+export const MERGED_LAYER = 'merged-events'
 export const AREAS_LAYER = 'event-areas'
 
 export const UKRAINE_BOUNDS: [number, number, number, number] = [22.1, 44.3, 40.3, 52.4]
@@ -23,6 +27,7 @@ const COLORS = {
   border: '#2b3340',
   label: '#cdcdcd',
   labelHalo: '#2b3340',
+  highlight: '#ffffff',
   stateName: '#ffffff',
   stateNameHalo: '#04010a',
 }
@@ -62,6 +67,7 @@ export function mapStyle(language: Language): StyleSpecification {
       },
       // Simplified, the thin rings of a soft edge would cross each other and cover the whole area.
       [AREAS_SOURCE]: { type: 'geojson', data: NO_FEATURES, tolerance: 0 },
+      [HIGHLIGHT_SOURCE]: { type: 'geojson', data: NO_FEATURES },
       [POINTS_SOURCE]: { type: 'geojson', data: NO_FEATURES },
     },
     layers: [
@@ -132,6 +138,19 @@ export function mapStyle(language: Language): StyleSpecification {
         },
       },
       {
+        id: 'event-highlight',
+        type: 'fill',
+        source: HIGHLIGHT_SOURCE,
+        paint: { 'fill-color': COLORS.highlight, 'fill-opacity': 0.2 },
+      },
+      {
+        id: 'event-highlight-border',
+        type: 'line',
+        source: HIGHLIGHT_SOURCE,
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': COLORS.highlight, 'line-width': 2 },
+      },
+      {
         id: 'cities',
         type: 'symbol',
         source: 'base',
@@ -163,31 +182,21 @@ export function mapStyle(language: Language): StyleSpecification {
         },
         paint: LABEL_PAINT,
       },
+      // The names stand under the icons, so that every icon can be clicked.
       {
-        id: POINTS_LAYER,
-        type: 'circle',
-        source: POINTS_SOURCE,
-        paint: {
-          'circle-color': ['get', 'color'],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 6, 10, 10],
-          'circle-stroke-color': '#000000',
-          'circle-stroke-width': 1.5,
-        },
-      },
-      {
-        // The map places the names of the top layer first, so other labels give way to them.
-        // States always have a name; another event has one while it is selected.
         id: 'state-names',
         type: 'symbol',
         source: POINTS_SOURCE,
-        filter: ['get', 'hasName'],
+        filter: ['has', 'name'],
         layout: {
-          'text-field': ['get', 'title'],
+          'text-field': ['get', 'name'],
           'text-font': [NAMES_FONT],
-          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 13, 10, 18],
-          'text-max-width': 9,
-          'text-anchor': 'top',
-          'text-offset': [0, 0.8],
+          'text-size': NAME_SIZE,
+          // `merge-events.ts` breaks the names into lines and places them.
+          'text-max-width': 100,
+          'text-line-height': NAME_LINE_HEIGHT / NAME_SIZE,
+          'text-anchor': ['get', 'anchor'],
+          'text-offset': ['array', 'number', 2, ['get', 'offset']],
           'text-allow-overlap': true,
         },
         paint: {
@@ -196,6 +205,19 @@ export function mapStyle(language: Language): StyleSpecification {
           'text-halo-width': 1.5,
         },
       },
+      ...[
+        { id: MERGED_LAYER, filter: ['has', 'ids'] satisfies ExpressionSpecification },
+        { id: POINTS_LAYER, filter: ['has', 'id'] satisfies ExpressionSpecification },
+      ].map(
+        ({ id, filter }): LayerSpecification => ({
+          id,
+          type: 'symbol',
+          source: POINTS_SOURCE,
+          filter,
+          // The map places the top layers first, so the labels of the base map give way to them.
+          layout: { 'icon-image': ['get', 'image'], 'icon-allow-overlap': true },
+        }),
+      ),
     ],
   }
 }

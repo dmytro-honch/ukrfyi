@@ -1,0 +1,34 @@
+{
+  "id": "test-merge-second",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "1722"
+  },
+  "end": {
+    "date": "1729"
+  },
+  "title": {
+    "uk": "Тестова подія: друга",
+    "en": "Test event: second",
+    "pl": "Wydarzenie testowe: drugie"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки, як події об’єднуються.",
+    "en": "A made-up event for testing how events merge.",
+    "pl": "Zmyślone wydarzenie do testowania łączenia wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1722",
+      "point": [
+        29.7,
+        49.1
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

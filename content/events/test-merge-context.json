@@ -1,0 +1,58 @@
+{
+  "id": "test-merge-context",
+  "types": [
+    "context"
+  ],
+  "start": {
+    "date": "1720"
+  },
+  "end": {
+    "date": "1729"
+  },
+  "title": {
+    "uk": "Тестова подія: об’єднаний сусід",
+    "en": "Test event: merged neighbour",
+    "pl": "Wydarzenie testowe: połączony sąsiad"
+  },
+  "areaColor": "sand",
+  "shapes": [
+    {
+      "from": "1720",
+      "point": [
+        30.4,
+        49.1
+      ],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30.7,
+              48.4
+            ],
+            [
+              32.6,
+              48.4
+            ],
+            [
+              32.6,
+              49.7
+            ],
+            [
+              30.7,
+              49.7
+            ],
+            [
+              30.7,
+              48.4
+            ]
+          ]
+        ]
+      },
+      "softness": 1
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "test-merge-first",
+  "types": [
+    "military"
+  ],
+  "start": {
+    "date": "1721"
+  },
+  "end": {
+    "date": "1729"
+  },
+  "title": {
+    "uk": "Тестова подія: перша",
+    "en": "Test event: first",
+    "pl": "Wydarzenie testowe: pierwsze"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки, як події об’єднуються.",
+    "en": "A made-up event for testing how events merge.",
+    "pl": "Zmyślone wydarzenie do testowania łączenia wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1721",
+      "point": [
+        30.2,
+        48.85
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

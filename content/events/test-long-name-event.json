@@ -1,0 +1,34 @@
+{
+  "id": "test-long-name-event",
+  "types": [
+    "social"
+  ],
+  "start": {
+    "date": "1720"
+  },
+  "end": {
+    "date": "1729"
+  },
+  "title": {
+    "uk": "Тестова подія: поруч із державою А",
+    "en": "Test event: next to state A",
+    "pl": "Wydarzenie testowe: obok państwa A"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки, як події об’єднуються.",
+    "en": "A made-up event for testing how events merge.",
+    "pl": "Zmyślone wydarzenie do testowania łączenia wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1720",
+      "point": [
+        25.1,
+        50.65
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

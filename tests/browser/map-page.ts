@@ -14,7 +14,7 @@ export async function drawn(page: Page, view?: { center: [number, number]; zoom:
   )
 }
 
-/** The rendered points: event ID to colour. */
+/** The rendered points: event ID to colour. Merged events are not among them. */
 export const points = (page: Page) =>
   page.evaluate(() =>
     Object.fromEntries(
@@ -23,6 +23,22 @@ export const points = (page: Page) =>
         .map(({ properties }) => [properties.id as string, properties.color as string]),
     ),
   )
+
+/** The rendered merged icons: the IDs of their events in order, and the name of the picture. */
+export const merged = (page: Page) =>
+  page.evaluate(() =>
+    window
+      .map!.queryRenderedFeatures({ layers: ['merged-events'] })
+      .map(({ properties }) => ({
+        ids: (properties.ids as string).split(' '),
+        image: properties.image as string,
+      }))
+      .sort((a, b) => (a.ids[0]! < b.ids[0]! ? -1 : 1)),
+  )
+
+/** The IDs of the events on the screen, alone or merged. */
+export const eventIds = async (page: Page) =>
+  [...Object.keys(await points(page)), ...(await merged(page)).flatMap(({ ids }) => ids)].sort()
 
 /** Where a place of the map is on the screen. */
 export const placeOnScreen = (page: Page, place: [number, number]) =>
@@ -37,7 +53,7 @@ export const labels = (page: Page, layer: 'cities' | 'countries' | 'state-names'
     (id) =>
       window.map!.queryRenderedFeatures({ layers: [id] }).map(({ layer: { layout } }) => {
         const text = (layout as Record<string, unknown>)['text-field']
-        return String(text)
+        return String(text).replaceAll('\n', ' ')
       }),
     layer,
   )
