@@ -176,10 +176,11 @@ export function mapStyle(language: Language): StyleSpecification {
       },
       {
         // The map places the names of the top layer first, so other labels give way to them.
+        // States always have a name; another event has one while it is selected.
         id: 'state-names',
         type: 'symbol',
         source: POINTS_SOURCE,
-        filter: ['get', 'isState'],
+        filter: ['get', 'hasName'],
         layout: {
           'text-field': ['get', 'title'],
           'text-font': [NAMES_FONT],

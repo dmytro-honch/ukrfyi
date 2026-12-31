@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { startOf } from '../../shared/dates.ts'
-import { eraAt, selectedPeriod } from '../../shared/eras.ts'
+import { eraAt, selectedPeriod, stepOf } from '../../shared/eras.ts'
 import { EVENT_COLORS, visibleType } from '../../shared/event-types.ts'
-import { overlaps, shapeAt } from '../../shared/events-at.ts'
+import { entriesAt, overlaps, shapeAt } from '../../shared/events-at.ts'
 
 const periodAt = (date: string) => selectedPeriod(eraAt(date)!, date)
 
@@ -76,4 +76,34 @@ describe('the colour of an event', () => {
     expect(visibleType(['economy'], new Set(['economy']))).toBeUndefined()
     expect(EVENT_COLORS.military).toBe('#ff1e00')
   })
+})
+
+describe('the entries at a date', () => {
+  const late = { from: '1664-05-05', to: '1669' }
+  const early = { from: '1650', to: '1659' }
+  const middle = { from: '1660', to: '1665-03' }
+
+  it.each([
+    ['1650', [early]],
+    ['1660', [middle, late]],
+    ['1666', [late]],
+    ['1670', []],
+    ['1640', []],
+  ])('at %s are those that overlap the step, in date order', (date, expected) =>
+    expect(entriesAt([late, early, middle], periodAt(date))).toEqual(expected),
+  )
+})
+
+describe('the step of a date', () => {
+  it.each([
+    ['1648', '1640'],
+    ['1650', '1650'],
+    ['1659-12-31', '1650'],
+    ['1430', '1425'],
+    ['0380', '0375'],
+    ['-0720', '-0750'],
+    ['-9500', '-10000'],
+    ['1993-02', '1993'],
+    ['-12000', '-10000'], // Older than the first era.
+  ])('%s is %s', (date, step) => expect(stepOf(date)).toBe(step))
 })

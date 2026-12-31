@@ -1,0 +1,48 @@
+{
+  "id": "test-image",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: зображення",
+    "en": "Test event: image",
+    "pl": "Wydarzenie testowe: ilustracja"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки зображень.",
+    "en": "A made-up event for testing images.",
+    "pl": "Zmyślone wydarzenie do testowania ilustracji."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [
+        24,
+        49
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [
+    {
+      "file": "test-2.webp",
+      "caption": {
+        "uk": "Тестове зображення",
+        "en": "Test image",
+        "pl": "Ilustracja testowa"
+      },
+      "author": "ukrfyi (тест)",
+      "source": "створено для перевірки сайту",
+      "license": "CC0 1.0"
+    }
+  ],
+  "sources": [
+    "Тестове джерело: вигадане для перевірки сайту"
+  ]
+}

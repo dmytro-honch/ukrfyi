@@ -28,6 +28,9 @@ export const visibleType = (
   hidden: ReadonlySet<EventType>,
 ): EventType | undefined => types.find((type) => !hidden.has(type))
 
+/** A neighbouring state: only the map shows it, and nobody can select it (AD-4). */
+export const isMapOnly = (types: readonly EventType[]) => types.includes('context')
+
 /** A state or a neighbouring state (AD-17). Its name is always on the map. */
 export const isState = (types: readonly EventType[]) =>
-  types.includes('state') || types.includes('context')
+  types.includes('state') || isMapOnly(types)

@@ -1,4 +1,4 @@
-import { startOf, startOfYear, yearOf, type Period } from './dates.ts'
+import { startOf, startOfYear, textOfYear, yearOf, type Period } from './dates.ts'
 
 export interface Era {
   id: string
@@ -27,15 +27,25 @@ export const eraPeriod = (era: Era): Period => ({
 export const eraAt = (date: string): Era | undefined =>
   ERAS.findLast((era) => startOf(era.from) <= startOf(date))
 
+/** How many whole steps of an era lie before a date. */
+const stepsBefore = (era: Era, date: string) =>
+  Math.floor((yearOf(date) - yearOf(era.from)) / era.step)
+
+/** The date of the step that contains a date. Before the first era it is the first step. */
+export function stepOf(date: string): string {
+  const era = eraAt(date)
+  if (!era) return ERAS[0]!.from
+  return textOfYear(yearOf(era.from) + stepsBefore(era, date) * era.step)
+}
+
 /**
  * The period a selected date covers: up to the next step of its era.
  * Steps count from the era's start, also when the date lies between two of them.
  */
 export function selectedPeriod(era: Era, date: string): Period {
-  const first = yearOf(era.from)
-  const steps = Math.floor((yearOf(date) - first) / era.step) + 1
+  const next = yearOf(era.from) + (stepsBefore(era, date) + 1) * era.step
   return {
     from: startOf(date),
-    to: Math.min(startOfYear(first + steps * era.step), eraPeriod(era).to),
+    to: Math.min(startOfYear(next), eraPeriod(era).to),
   }
 }

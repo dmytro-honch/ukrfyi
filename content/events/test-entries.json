@@ -1,0 +1,64 @@
+{
+  "id": "test-entries",
+  "types": [
+    "science"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1679"
+  },
+  "title": {
+    "uk": "Тестова подія: записи за датами",
+    "en": "Test event: dated entries",
+    "pl": "Wydarzenie testowe: wpisy z datami"
+  },
+  "description": {
+    "uk": "Загальний опис вигаданої події.",
+    "en": "The general description of a made-up event.",
+    "pl": "Ogólny opis zmyślonego wydarzenia."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [
+        36.8,
+        50
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "from": "1664-05-05",
+      "to": "1669",
+      "text": {
+        "uk": "Третій тестовий запис.",
+        "en": "The third test entry.",
+        "pl": "Trzeci wpis testowy."
+      }
+    },
+    {
+      "from": "1650",
+      "to": "1659",
+      "text": {
+        "uk": "Перший **тестовий** запис із [посиланням](https://example.com/).",
+        "en": "The first **test** entry with [a link](https://example.com/).",
+        "pl": "Pierwszy **testowy** wpis z [odnośnikiem](https://example.com/)."
+      }
+    },
+    {
+      "from": "1660",
+      "to": "1665-03",
+      "text": {
+        "uk": "Другий тестовий запис.",
+        "en": "The second test entry.",
+        "pl": "Drugi wpis testowy."
+      }
+    }
+  ],
+  "images": [],
+  "sources": [
+    "Тестове джерело: вигадане для перевірки сайту"
+  ]
+}

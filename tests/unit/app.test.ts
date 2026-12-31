@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LANGUAGES } from '../../shared/languages.ts'
-import { parseView, viewUrl } from '../../app/view.ts'
+import { eraAt } from '../../shared/eras.ts'
+import { parseView, viewUrl, withEvent } from '../../app/view.ts'
 
 describe('interface text', () => {
   const dir = join(import.meta.dirname, '../../app/locales')
@@ -27,7 +28,7 @@ describe('the view in the address', () => {
     const url = new URL(path, 'https://ukr.fyi')
     const view = parseView(url)
     const { pathname, search } = viewUrl(view, url)
-    return `${view.era.id} ${pathname}${search}`
+    return `${view.date && eraAt(view.date)!.id} ${pathname}${search}`
   }
 
   it.each([
@@ -38,5 +39,24 @@ describe('the view in the address', () => {
     ['/uk/?date=1650&utm_source=test', 'early-modern /uk/?date=1650&utm_source=test'],
     ['/uk/?date=yesterday', 'early-modern /uk/?date=1650'],
     ['/uk/?date=-20000', 'early-modern /uk/?date=1650'],
+    ['/uk/events/test-event/?date=1700', 'early-modern /uk/events/test-event/?date=1700'],
+    ['/pl/events/test-event', 'undefined /pl/events/test-event/'],
+    ['/uk/events/test-event/?date=yesterday&a=1', 'undefined /uk/events/test-event/?a=1'],
+    ['/uk/events/', 'early-modern /uk/?date=1650'],
+    ['/uk/events/%D0%BF%20/', 'undefined /uk/events/%D0%BF%20/'],
   ])('%s opens %s', (path, expected) => expect(open(path)).toBe(expected))
+
+  it.each([
+    ['1700', '1640'], // The event ended before the date.
+    ['1600', '1640'], // The event starts after the date.
+    ['1645', '1645'], // It exists in the part of the step that the date covers.
+    ['-0800', '1640'],
+  ])('at %s, picking an event of 1648 and 1649 selects %s', (date, expected) => {
+    const event = { id: 'test-event', start: { date: '1648' }, end: { date: '1649' } }
+    expect(withEvent({ language: 'uk', date }, event)).toEqual({
+      language: 'uk',
+      date: expected,
+      eventId: 'test-event',
+    })
+  })
 })

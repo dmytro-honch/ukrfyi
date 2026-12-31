@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { dataFiles, readContent, readValidEvents } from '../../build/content.ts'
+import { localizedPage } from '../../build/pages.ts'
 
 const words = { uk: 'Тест', en: 'Test', pl: 'Test' }
 const square = [
@@ -221,7 +222,7 @@ describe('data files', () => {
     write({ ...event, start: { date: '1400' }, shapes, entries: [] })
     const files = dataFiles(readValidEvents(dir))
     const erasWithEvent = [...files]
-      .filter(([path, text]) => path.startsWith('data/uk/') && text !== '[]')
+      .filter(([path, text]) => path.startsWith('data/uk/eras/') && text !== '[]')
       .map(([path]) => path)
     expect(erasWithEvent).toEqual(['data/uk/eras/medieval.json', 'data/uk/eras/early-modern.json'])
     expect(JSON.parse(files.get('data/uk/eras/medieval.json')!)).toEqual([
@@ -235,5 +236,56 @@ describe('data files', () => {
         shapes,
       },
     ])
+  })
+
+  it('gives each event an article in one language, except a map-only event', () => {
+    write(event)
+    write({ ...contextEvent, id: 'test-context' }, 'test-context.json')
+    const files = dataFiles(readValidEvents(dir))
+    expect([...files.keys()].filter((path) => path.includes('/events/'))).toEqual([
+      'data/uk/events/test-event.json',
+      'data/en/events/test-event.json',
+      'data/pl/events/test-event.json',
+    ])
+    expect(JSON.parse(files.get('data/uk/events/test-event.json')!)).toEqual({
+      title: 'Тест',
+      start: { date: '1600', approximate: true },
+      description: 'Тест',
+      entries: [{ from: '1650', to: '1654', text: 'Тест' }],
+      images: [{ ...image, caption: 'Тест' }],
+      sources: ['Test source'],
+    })
+  })
+})
+
+describe('the page of an event', () => {
+  const template = '<html lang="%LANGUAGE%"><head><title>%TITLE%</title></head></html>'
+
+  it('has the title and the description as plain text that cannot break the page', () => {
+    write({
+      ...event,
+      title: { ...words, en: 'A "$&" <b>' },
+      description: { ...words, en: '**Bold** & [link](https://example.com)\n\n"Second" </head>' },
+    })
+    const [file] = readValidEvents(dir)
+    const description = 'Bold &amp; link &quot;Second&quot; &lt;/head&gt;'
+    const html = localizedPage(template, 'en', file)
+    expect(html).toContain('<html lang="en">')
+    expect(html).toContain(
+      '<title>A &quot;$&amp;&quot; &lt;b&gt; — Chronological Map of Ukraine</title>',
+    )
+    expect(html).toContain(`<meta name="description" content="${description}" />`)
+    expect(html).toContain('<meta property="og:title" content="A &quot;$&amp;&quot; &lt;b&gt;" />')
+    expect(html).toContain(`<meta property="og:description" content="${description}" />`)
+    expect(html.match(/<\/head>/g)).toHaveLength(1)
+  })
+
+  it('keeps the words of lists, quotes and broken lines apart in the description', () => {
+    const text = 'Test:\n\n- one\n- two\n\n> three\n>\n> four\n\nfive\\\nsix **se**ven'
+    write({ ...event, description: { ...words, en: text } })
+    const [file] = readValidEvents(dir)
+    expect(localizedPage(template, 'en', file)).toContain(
+      'name="description" content="Test: one two three four five six seven"',
+    )
   })
 })

@@ -4,5 +4,15 @@
   "eraError": "The events did not load.",
   "retry": "Try again",
   "map": "Map",
-  "toggleAttribution": "Show or hide sources"
+  "toggleAttribution": "Show or hide sources",
+  "close": "Close the article",
+  "expand": "Expand the article",
+  "collapse": "Collapse the article",
+  "unselect": "Unselect",
+  "articleError": "The article did not load.",
+  "unknownEvent": "This event does not exist.",
+  "sources": "Sources",
+  "imageAuthor": "Author: {{value}}",
+  "imageSource": "Source: {{value}}",
+  "imageLicense": "License: {{value}}"
 }

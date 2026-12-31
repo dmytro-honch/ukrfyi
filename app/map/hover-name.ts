@@ -1,9 +1,7 @@
-import type { Point as Geometry } from 'geojson'
-import { Popup, type Map, type MapGeoJSONFeature, type Point } from 'maplibre-gl'
-import type { AreaProperties, EventProperties } from './event-features.ts'
-import { AREAS_LAYER, POINTS_LAYER } from './style.ts'
+import { Popup, type Map, type Point } from 'maplibre-gl'
+import { eventAt, eventsNear } from './event-at.ts'
 
-/** Shows the name of the event under the mouse. The names of states are always on the map. */
+/** Shows the name of the event under the mouse. The map already shows the names of states and of the selected event. */
 export function showNameOnHover(map: Map) {
   // A tap also sends mouse events, but a finger cannot leave the event to hide its name.
   if (!window.matchMedia('(hover: hover)').matches) return
@@ -21,6 +19,8 @@ export function showNameOnHover(map: Map) {
     const title = pointer && titleAt(map, pointer)
     if (title === undefined) name.remove()
     else name.setLngLat(map.unproject(pointer!)).setText(title).addTo(map)
+    const target = pointer && eventAt(eventsNear(map, pointer))
+    map.getCanvas().style.cursor = target && !target.isMapOnly ? 'pointer' : ''
   }
 
   map.on('mousemove', ({ point }) => {
@@ -35,19 +35,6 @@ export function showNameOnHover(map: Map) {
   map.on('idle', update)
 }
 
-/** The nearest point wins, then the smallest area. */
 function titleAt(map: Map, pointer: Point): string | undefined {
-  if (!map.getLayer(POINTS_LAYER)) return undefined
-  const features = map
-    .queryRenderedFeatures(pointer, { layers: [POINTS_LAYER, AREAS_LAYER] })
-    .filter(({ properties }) => !(properties as EventProperties).isState)
-  const distance = ({ geometry }: MapGeoJSONFeature) =>
-    map.project((geometry as Geometry).coordinates as [number, number]).dist(pointer)
-  const size = ({ properties }: MapGeoJSONFeature) => (properties as AreaProperties).size
-
-  const points = features.filter(({ layer }) => layer.id === POINTS_LAYER)
-  const nearest =
-    points.sort((a, b) => distance(a) - distance(b))[0] ??
-    features.sort((a, b) => size(a) - size(b))[0]
-  return (nearest?.properties as EventProperties | undefined)?.title
+  return eventAt(eventsNear(map, pointer).filter(({ hasName }) => !hasName))?.title
 }

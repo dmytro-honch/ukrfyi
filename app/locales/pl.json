@@ -4,5 +4,15 @@
   "eraError": "Nie udało się załadować wydarzeń.",
   "retry": "Spróbuj ponownie",
   "map": "Mapa",
-  "toggleAttribution": "Pokaż lub ukryj źródła"
+  "toggleAttribution": "Pokaż lub ukryj źródła",
+  "close": "Zamknij artykuł",
+  "expand": "Rozwiń artykuł",
+  "collapse": "Zwiń artykuł",
+  "unselect": "Usuń wybór",
+  "articleError": "Nie udało się załadować artykułu.",
+  "unknownEvent": "Takie wydarzenie nie istnieje.",
+  "sources": "Źródła",
+  "imageAuthor": "Autor: {{value}}",
+  "imageSource": "Źródło: {{value}}",
+  "imageLicense": "Licencja: {{value}}"
 }
