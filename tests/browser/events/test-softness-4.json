@@ -1,0 +1,45 @@
+{
+  "id": "test-softness-4",
+  "types": [
+    "economy"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: м’якість 4",
+    "en": "Test event: softness 4",
+    "pl": "Wydarzenie testowe: miękkość 4"
+  },
+  "areaColor": "mint",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [37.8, 51.6],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [36.8, 51.1],
+            [38.8, 51.1],
+            [38.8, 52.1],
+            [36.8, 52.1],
+            [36.8, 51.1]
+          ]
+        ]
+      },
+      "softness": 4
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

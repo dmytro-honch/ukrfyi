@@ -1,19 +1,15 @@
-import type { FeatureCollection, Point } from 'geojson'
 import { Map, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Period } from '../../shared/dates.ts'
 import type { EventSummary } from '../../shared/event.ts'
-import { EVENT_COLORS, visibleType, type EventType } from '../../shared/event-types.ts'
-import { shapeAt } from '../../shared/events-at.ts'
 import type { Language } from '../../shared/languages.ts'
-import { EVENTS_SOURCE, mapStyle, UKRAINE_BOUNDS } from './style.ts'
+import { eventFeatures } from './event-features.ts'
+import { showNameOnHover } from './hover-name.ts'
+import { AREAS_SOURCE, mapStyle, POINTS_SOURCE, UKRAINE_BOUNDS } from './style.ts'
 
 setWorkerUrl(workerUrl)
-
-// Filters do not exist yet, so no type is hidden.
-const HIDDEN_TYPES: ReadonlySet<EventType> = new Set()
 
 interface Props {
   language: Language
@@ -46,6 +42,7 @@ export function EventMap({ language, events, period }: Props) {
     })
     created.touchZoomRotate.disableRotation()
     created.keyboard.disableRotation()
+    showNameOnHover(created)
     map.current = created
     window.map = created
     return () => created.remove()
@@ -53,9 +50,12 @@ export function EventMap({ language, events, period }: Props) {
 
   useEffect(() => {
     const current = map.current!
-    const show = () =>
-      current.getSource<GeoJSONSource>(EVENTS_SOURCE)!.setData(eventPoints(events, period))
-    if (current.getSource(EVENTS_SOURCE)) {
+    const show = () => {
+      const { points, areas } = eventFeatures(events, period)
+      current.getSource<GeoJSONSource>(POINTS_SOURCE)!.setData(points)
+      current.getSource<GeoJSONSource>(AREAS_SOURCE)!.setData(areas)
+    }
+    if (current.getSource(POINTS_SOURCE)) {
       show()
       return
     }
@@ -66,20 +66,4 @@ export function EventMap({ language, events, period }: Props) {
   }, [events, period, language, t])
 
   return <div className="map" ref={container} />
-}
-
-function eventPoints(events: EventSummary[], period: Period): FeatureCollection<Point> {
-  return {
-    type: 'FeatureCollection',
-    features: events.flatMap((event) => {
-      const type = visibleType(event.types, HIDDEN_TYPES)
-      const shape = shapeAt(event, period)
-      if (!type || !shape) return []
-      return {
-        type: 'Feature',
-        properties: { id: event.id, color: EVENT_COLORS[type] },
-        geometry: { type: 'Point', coordinates: shape.point },
-      }
-    }),
-  }
 }

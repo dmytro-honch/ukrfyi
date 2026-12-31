@@ -1,0 +1,45 @@
+{
+  "id": "test-softness-2",
+  "types": [
+    "military"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: м’якість 2",
+    "en": "Test event: softness 2",
+    "pl": "Wydarzenie testowe: miękkość 2"
+  },
+  "areaColor": "mint",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [30.8, 51.6],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [29.8, 51.1],
+            [31.8, 51.1],
+            [31.8, 52.1],
+            [29.8, 52.1],
+            [29.8, 51.1]
+          ]
+        ]
+      },
+      "softness": 2
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

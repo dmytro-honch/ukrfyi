@@ -1,5 +1,6 @@
 import { kinks } from '@turf/kinks'
 import { z } from 'zod'
+import { AREA_COLOR_NAMES, isInside, territoriesOf } from './areas.ts'
 import { endOf, isDate, startOf } from './dates.ts'
 import { EVENT_TYPES } from './event-types.ts'
 import { LANGUAGES } from './languages.ts'
@@ -44,13 +45,6 @@ const hasSurface = (ring: Ring) => {
   return Math.abs(doubled) > 1e-12
 }
 
-const isInside = ([x, y]: Ring[number], ring: Ring) =>
-  ring.reduce((inside, [x1, y1], index) => {
-    const [x2, y2] = ring[(index + 1) % ring.length]!
-    const crosses = y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1
-    return crosses ? !inside : inside
-  }, false)
-
 /** Every ring after the first is a hole: inside the first ring and outside the other holes. */
 const hasOnlyHoles = ([outline, ...holes]: Ring[]) =>
   holes.every(
@@ -59,18 +53,45 @@ const hasOnlyHoles = ([outline, ...holes]: Ring[]) =>
       holes.every((other) => other === hole || !hole.some((corner) => isInside(corner, other))),
   )
 
-const area = z
-  .strictObject({
-    type: z.literal('Polygon'),
-    coordinates: z.array(z.array(position).min(4)).min(1),
-  })
-  .refine(
-    (polygon) =>
-      polygon.coordinates.every((ring) => isClosed(ring) && hasSurface(ring)) &&
-      kinks(polygon).features.length === 0 &&
-      hasOnlyHoles(polygon.coordinates),
-    'area is not a valid polygon: a ring is open, flat, crosses a line, or is not a hole in the first',
+const isTerritory = (rings: Ring[]) =>
+  rings.every((ring) => isClosed(ring) && hasSurface(ring)) &&
+  kinks({ type: 'Polygon', coordinates: rings }).features.length === 0 &&
+  hasOnlyHoles(rings)
+
+/** Whether no territory touches, crosses or covers another. One can lie in a hole of another. */
+const areSeparate = (territories: Ring[][]) =>
+  kinks({ type: 'MultiPolygon', coordinates: territories }).features.length === 0 &&
+  territories.every(([outline, ...holes]) =>
+    territories.every(
+      ([other]) =>
+        other === outline ||
+        !other!.some(
+          (corner) => isInside(corner, outline!) && !holes.some((hole) => isInside(corner, hole)),
+        ),
+    ),
   )
+
+const rings = z.array(z.array(position).min(4)).min(1)
+
+const area = z
+  .discriminatedUnion('type', [
+    z.strictObject({ type: z.literal('Polygon'), coordinates: rings }),
+    z.strictObject({ type: z.literal('MultiPolygon'), coordinates: z.array(rings).min(1) }),
+  ])
+  .superRefine((value, context) => {
+    const territories = territoriesOf(value)
+    const broken = territories.findIndex((territory) => !isTerritory(territory))
+    if (broken >= 0) {
+      context.addIssue({
+        code: 'custom',
+        path: value.type === 'MultiPolygon' ? ['coordinates', broken] : [],
+        message:
+          'area is not a valid polygon: a ring is open, flat, crosses a line, or is not a hole in the first',
+      })
+    } else if (!areSeparate(territories)) {
+      context.addIssue({ code: 'custom', message: 'the territories of an area touch or overlap' })
+    }
+  })
 
 const shape = z
   .strictObject({
@@ -104,6 +125,7 @@ export const eventSchema = z
     start: approximateDate,
     end: approximateDate.optional(),
     title: localizedText,
+    areaColor: z.enum(AREA_COLOR_NAMES).optional(),
     description: localizedText.optional(),
     shapes: z.array(shape).min(1, 'the event has no shape'),
     entries: z.array(entry),
@@ -126,6 +148,13 @@ export const eventSchema = z
       }
     } else if (!event.description) {
       report(['description'], 'the event has no description')
+    }
+
+    const hasArea = event.shapes.some((shape) => shape.area)
+    if (hasArea && !event.areaColor) {
+      report(['areaColor'], 'an event with an area needs an area colour')
+    } else if (!hasArea && event.areaColor) {
+      report(['areaColor'], 'an event without areas has an area colour')
     }
 
     const start = startOf(event.start.date)
@@ -153,7 +182,10 @@ export const eventSchema = z
 export type EventFile = z.infer<typeof eventSchema>
 
 /** An event as the map, the list and the filters need it, in one language. */
-export interface EventSummary extends Pick<EventFile, 'id' | 'types' | 'start' | 'end' | 'shapes'> {
+export interface EventSummary extends Pick<
+  EventFile,
+  'id' | 'types' | 'start' | 'end' | 'areaColor' | 'shapes'
+> {
   title: string
 }
 

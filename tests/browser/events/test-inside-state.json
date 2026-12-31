@@ -1,0 +1,45 @@
+{
+  "id": "test-inside-state",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: територія в державі",
+    "en": "Test event: area inside a state",
+    "pl": "Wydarzenie testowe: obszar w państwie"
+  },
+  "areaColor": "violet",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [33, 47.6],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [32.6, 47.4],
+            [33.4, 47.4],
+            [33.4, 47.8],
+            [32.6, 47.8],
+            [32.6, 47.4]
+          ]
+        ]
+      },
+      "softness": 1
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

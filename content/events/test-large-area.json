@@ -1,0 +1,45 @@
+{
+  "id": "test-large-area",
+  "types": [
+    "social"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: велика територія",
+    "en": "Test event: large area",
+    "pl": "Wydarzenie testowe: duży obszar"
+  },
+  "areaColor": "brown",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [27.5, 47.4],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.6, 47],
+            [28.2, 47],
+            [28.2, 49],
+            [24.6, 49],
+            [24.6, 47]
+          ]
+        ]
+      },
+      "softness": 2
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

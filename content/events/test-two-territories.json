@@ -1,0 +1,56 @@
+{
+  "id": "test-two-territories",
+  "types": [
+    "economy"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: дві території",
+    "en": "Test event: two territories",
+    "pl": "Wydarzenie testowe: dwa terytoria"
+  },
+  "areaColor": "blue",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [38, 49.6],
+      "area": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [37.3, 49.2],
+              [38.7, 49.2],
+              [38.7, 50],
+              [37.3, 50],
+              [37.3, 49.2]
+            ]
+          ],
+          [
+            [
+              [38.6, 48],
+              [39.4, 48],
+              [39.4, 48.5],
+              [38.6, 48.5],
+              [38.6, 48]
+            ]
+          ]
+        ]
+      },
+      "softness": 1
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

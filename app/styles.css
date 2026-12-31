@@ -80,3 +80,20 @@ main {
 .map .maplibregl-ctrl-attrib a {
   color: inherit;
 }
+
+.map .event-name {
+  /* The mouse stays on the map, not on the name next to it. */
+  pointer-events: none;
+}
+
+.map .event-name .maplibregl-popup-content {
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+  color: var(--color-text-strong);
+  font: 700 var(--font-size) var(--font-family);
+}
+
+.map .event-name .maplibregl-popup-tip {
+  display: none;
+}

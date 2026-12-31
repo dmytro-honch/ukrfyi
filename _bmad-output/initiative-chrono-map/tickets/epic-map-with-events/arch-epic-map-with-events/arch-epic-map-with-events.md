@@ -36,7 +36,7 @@ Done when a published event from JSON shows on the deployed map and opens its ar
 
 ## Codebase grounding
 
-The first story built the `app`, `shared`, `build` and `content` folders: test events show as points from one map source, in the colour that `shared/event-types.ts` picks. The map zooms from 3 to 10. `shared/event.ts` accepts one area per shape and no area colour yet. Colours, sizes and icons come from `design/`.
+The first story built the `app`, `shared`, `build` and `content` folders: test events show as points from one map source, in the colour that `shared/event-types.ts` picks. The map zooms from 3 to 10. Since the second story, events also show areas, and `shared/soft-edge.ts` draws their edges. Colours, sizes and icons come from `design/`.
 
 A throwaway prototype on 2026-12-29 (maplibre-gl 6.23.1, OpenFreeMap tiles) confirmed the base map in Ukrainian, English and Polish and at phone width. It showed that:
 
@@ -94,6 +94,7 @@ Values below are fake test content. The example shows one language where the fil
 - `types` holds one or more different types. Their order matters: it decides the colour of the event's point (AD-18).
 - An event without `end` continues to the present.
 - The first shape starts on the event's start date.
+- `area` is a GeoJSON `Polygon`, or a `MultiPolygon` for several separate territories at the same date. They share the point and the softness of the shape, and must not touch or overlap. One can lie in a hole of another.
 - `softness` is 0 to 4: 0 is a sharp border line, 4 is a very blurred edge. The author sets it for each area.
 - `areaColor` is the name of a colour in the palette below. It belongs to the event, not to a shape, so a state keeps its colour when its borders change. An event with an area in any shape must have it; an event without areas must not. Neighbouring states follow the same rule.
 - `description` and `text` are plain Markdown without HTML.
@@ -142,7 +143,7 @@ Validation rejects a file when:
 - `state` or `context` stands next to another type.
 - A `context` event has article content.
 - The end is before the start, or a shape or entry lies outside the event's dates.
-- A shape has no point, an area is not a valid polygon, or `softness` is not a whole number from 0 to 4.
+- A shape has no point, a territory of an area is not a valid polygon, territories touch or overlap, or `softness` is not a whole number from 0 to 4.
 - `areaColor` is not in the palette, is missing from an event with an area, or stands in an event without areas.
 - A text or caption lacks one of the three languages. Submissions skip this check (AD-11).
 - An image lacks an author, a source or a license.
@@ -202,8 +203,8 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 - **Binds:** E01, E05
 - **Prevents:** The form's preview and the site showing the same area differently.
-- **Rule:** The event file stores only the exact area and its softness level from 0 to 4. One function in `shared` turns them into nested transparent areas. The app runs it for the areas on screen and keeps the result. The width of the edge grows with the level and with the size of the area.
-- **Why:** A fixed width in kilometres would swallow a small area at level 4.
+- **Rule:** The event file stores only the exact area and its softness level from 0 to 4. One function in `shared` turns them into nested transparent rings that do not overlap. The app runs it for the areas on screen and keeps the result. The width of the edge grows with the level and with the size of the area.
+- **Why:** A fixed width in kilometres would swallow a small area at level 4. Copies that overlap change the colour: the browser rounds it at every copy.
 
 ### AD-17 — States and neighbouring states are event types
 
@@ -243,7 +244,7 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 | Name | Version |
 |---|---|
-| @turf/buffer (soft edges) | 7.5.1 |
+| @turf/buffer, @turf/simplify, @turf/area (soft edges) | 7.5.1 |
 
 ## Spine impact and deferred
 
