@@ -106,10 +106,12 @@ Verify: On `https://ukr.fyi`, links with 1650 and 1700 show the test state with 
 ## Notes
 
 - The fonts of the map's labels come from the same address as the base map. When that address is blocked, labels drawn the current way disappear, so the names of states need another source for their letters.
-- The design shows one blurred area, half transparent, with oblast borders visible through it. Its yellow is not an event colour; the event's type gives the colour. The design has no event name on the map, so the look of the names is the builder's choice.
+- The design shows one blurred area, half transparent, with oblast borders visible through it. Its yellow is not one of the current event colours. The design has no event name on the map, so the look of the names is the builder's choice.
 - Exact edge widths and line widths are the builder's choice (epic design, Deferred).
-- Assumption: a state's name stands at the event's point.
-- Assumption: hover follows the exact area from the event file, not its blurred edge.
-- Assumption: hover uses the epic's rule for overlapping clicks, but skips states and neighbouring states, because their names already show.
+- Decision: 2026-12-30 — a state's name stands at the event's point.
+- Decision: 2026-12-30 — the builder chooses whether hover follows the exact area or includes its blurred edge, whichever is simpler. Tests hover well inside an area.
+- Decision: 2026-12-30 — hover uses the epic's rule for overlapping clicks, but skips states and neighbouring states, because their names already show.
+- Decision: 2026-12-30 — this story keeps the colours the app has now, as placeholders. Authors will set the colours of points and areas in the form; see the epic's Notes.
 - Assumption: when the names of two states overlap, both stay on the map.
+- Open question: should points that overlap at the current zoom merge into one icon with their number? Owner: maintainer. Not part of this story.
 - Open question: can one event cover several separate territories at the same date, for example a state with an exclave? The event format now accepts a single area per shape. Owner: maintainer. This story can be built without the answer; allowing it later does not change existing files.

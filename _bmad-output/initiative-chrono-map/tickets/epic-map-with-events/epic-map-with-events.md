@@ -148,3 +148,5 @@ Phone
 - E01-REQ-43 cannot be reached by clicking in E01, because the map shows only events of the selected date. An automated test proves it here; the list in E03 uses it.
 - Decision: 2026-12-29 — data and articles can hold month and day (PRD, Assumptions).
 - Decision: 2026-12-29 — until E04, the site's root address opens in Ukrainian.
+- Decision: 2026-12-30 — authors set the colours of an event's points and areas in the form. Until then the colours by type stay as placeholders.
+- Source conflict: E01-REQ-13 — the PRD (E01) and AD-18 take an event's colour from its first visible type; the maintainer's decision of 2026-12-30 gives the colour to the author. The PRD, AD-18 and the event format need an update before the form (E05) and the filters (E03) are designed.
