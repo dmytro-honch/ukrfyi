@@ -87,7 +87,7 @@ Never: visitor accounts and comments.
 | Selected date | The date the visitor is looking at | Page state, URL |
 | Submission | Content an author sends. States: received, pull request into the translation branch, translated, merged into `main` | Intake service, then GitHub |
 
-A map shape is a point or an area. Every event has at least one point; an area is optional. Map shapes can change over time. An area's edge has a softness from 0 (sharp border) to 4 (very blurred).
+A map shape is a point or an area. Every event has at least one point; an area is optional. At one date an event can cover several separate areas, for example a state with an exclave; they share the event's point, area colour and softness. Map shapes can change over time. An area's edge has a softness from 0 (sharp border) to 4 (very blurred).
 
 The colour of a point shows the event's type and always comes with the type's icon; a neighbouring state is a plain grey point. The colour of an area shows which event or state it is: the author chooses it from a palette of muted colours, and it stays the same when the area changes over time.
 
@@ -152,7 +152,7 @@ Saved for this epic:
 - With no event selected, the map shows everything happening at the selected date.
 - "At the selected date" means every event that overlaps the period from the selected date to the next timeline step. With 1650 selected and a 10-year step, that is 1650-1659.
 - Dates can be more precise than a year (month and day) in the data and the article.
-- An event shows as a point, or as a point with an area. When there is no newer data for a date, the map keeps the older data. When there is an update, the map shows the update.
+- An event shows as a point, or as a point with one or more separate areas. When there is no newer data for a date, the map keeps the older data. When there is an update, the map shows the update.
 - With an event selected, an article on the right describes it at the selected date. If there is no data for that date, it shows the general information about the event.
 - A state is an event: its borders, description and main changes follow the selected date.
 - Map-only events show on the map and cannot be selected. Their borders follow the selected date, also while an event is selected.
@@ -219,7 +219,9 @@ Needs: E01 (data format).
 
 Saved for this epic:
 - The form creates new events and edits existing ones, working with their JSON.
-- The author sets the event's point. The author can also draw its area; that field is optional, because drawing can cause problems. For each area the author chooses how blurred its edge is, from 0 to 4. For an event with an area the author also chooses one area colour from the palette. The author does not choose the colour of the point: it follows from the event's types.
+- The author sets the event's point. The author can also draw its area, or several separate areas for the same date; that field is optional, because drawing can cause problems. For the areas of one date the author chooses how blurred their edge is, from 0 to 4. For an event with an area the author also chooses one area colour from the palette. The author does not choose the colour of the point: it follows from the event's types.
+- While the author adds or edits an event, the form shows the map at the event's date, with the events and areas already published for that date.
+- An event can last for a range of dates. A small timeline in the form covers that range, and the author moves along it to see the map at each date. How it looks and works is decided when E05 is designed.
 - The author can add images. An image stays private until its event is in `main`.
 - The maintainer gives each author a personal token and can revoke it.
 
@@ -237,7 +239,7 @@ Settled on 2026-12-29:
 - **OQ-4 Author verification:** a personal token that the maintainer issues and can revoke.
 - **OQ-6 Event without a shape:** not allowed; every event has at least one point.
 
-Settled on 2026-12-30: overlapping events merge (E01), and points and areas have separate colours (E01, E02, E03, E05).
+Settled on 2026-12-30: overlapping events merge (E01), points and areas have separate colours (E01, E02, E03, E05), one event can cover several separate areas at one date (E01, E05), and the form shows the map across the event's dates with a small timeline (E05).
 
 **Risks**
 
