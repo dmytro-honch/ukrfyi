@@ -1,0 +1,45 @@
+{
+  "id": "test-softness-1",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: м’якість 1",
+    "en": "Test event: softness 1",
+    "pl": "Wydarzenie testowe: miękkość 1"
+  },
+  "areaColor": "mint",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [27.3, 51.6],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.3, 51.1],
+            [28.3, 51.1],
+            [28.3, 52.1],
+            [26.3, 52.1],
+            [26.3, 51.1]
+          ]
+        ]
+      },
+      "softness": 1
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

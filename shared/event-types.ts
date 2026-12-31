@@ -27,3 +27,7 @@ export const visibleType = (
   types: readonly EventType[],
   hidden: ReadonlySet<EventType>,
 ): EventType | undefined => types.find((type) => !hidden.has(type))
+
+/** A state or a neighbouring state (AD-17). Its name is always on the map. */
+export const isState = (types: readonly EventType[]) =>
+  types.includes('state') || types.includes('context')

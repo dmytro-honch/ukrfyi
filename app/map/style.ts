@@ -2,11 +2,17 @@ import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl'
 import type { Language } from '../../shared/languages.ts'
 import { GLYPHS_URL, TILES_URL } from '../config.ts'
+import { NAMES_FONT, NAMES_FONT_FACES } from './names-font.ts'
 import unitsJson from './ukraine-units.json'
 
-export const EVENTS_SOURCE = 'events'
+export const POINTS_SOURCE = 'event-points'
+export const AREAS_SOURCE = 'event-areas'
+export const POINTS_LAYER = 'event-points'
+export const AREAS_LAYER = 'event-areas'
 
 export const UKRAINE_BOUNDS: [number, number, number, number] = [22.1, 44.3, 40.3, 52.4]
+
+const NO_FEATURES: FeatureCollection = { type: 'FeatureCollection', features: [] }
 
 const units = unitsJson as unknown as FeatureCollection<Polygon | MultiPolygon>
 
@@ -17,6 +23,8 @@ const COLORS = {
   border: '#2b3340',
   label: '#cdcdcd',
   labelHalo: '#2b3340',
+  stateName: '#ffffff',
+  stateNameHalo: '#04010a',
 }
 
 const LABEL_PAINT = {
@@ -42,6 +50,7 @@ export function mapStyle(language: Language): StyleSpecification {
   return {
     version: 8,
     glyphs: GLYPHS_URL,
+    'font-faces': { [NAMES_FONT]: NAMES_FONT_FACES },
     sources: {
       base: { type: 'vector', url: TILES_URL },
       ukraine: {
@@ -51,7 +60,9 @@ export function mapStyle(language: Language): StyleSpecification {
           '<a href="https://www.geoboundaries.org/" target="_blank">geoBoundaries</a> ' +
           '<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap</a>',
       },
-      [EVENTS_SOURCE]: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      // Simplified, the thin rings of a soft edge would cross each other and cover the whole area.
+      [AREAS_SOURCE]: { type: 'geojson', data: NO_FEATURES, tolerance: 0 },
+      [POINTS_SOURCE]: { type: 'geojson', data: NO_FEATURES },
     },
     layers: [
       { id: 'land', type: 'background', paint: { 'background-color': COLORS.land } },
@@ -99,6 +110,28 @@ export function mapStyle(language: Language): StyleSpecification {
         },
       },
       {
+        id: AREAS_LAYER,
+        type: 'fill',
+        source: AREAS_SOURCE,
+        paint: {
+          'fill-color': ['get', 'color'],
+          'fill-opacity': ['get', 'opacity'],
+          // Otherwise every part of a soft edge gets an outline.
+          'fill-antialias': false,
+        },
+      },
+      {
+        id: 'event-area-borders',
+        type: 'line',
+        source: AREAS_SOURCE,
+        filter: ['get', 'hasBorder'],
+        layout: { 'line-join': 'round' },
+        paint: {
+          'line-color': ['get', 'color'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.5, 10, 4],
+        },
+      },
+      {
         id: 'cities',
         type: 'symbol',
         source: 'base',
@@ -131,14 +164,35 @@ export function mapStyle(language: Language): StyleSpecification {
         paint: LABEL_PAINT,
       },
       {
-        id: 'event-points',
+        id: POINTS_LAYER,
         type: 'circle',
-        source: EVENTS_SOURCE,
+        source: POINTS_SOURCE,
         paint: {
           'circle-color': ['get', 'color'],
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 6, 10, 10],
           'circle-stroke-color': '#000000',
           'circle-stroke-width': 1.5,
+        },
+      },
+      {
+        // The map places the names of the top layer first, so other labels give way to them.
+        id: 'state-names',
+        type: 'symbol',
+        source: POINTS_SOURCE,
+        filter: ['get', 'isState'],
+        layout: {
+          'text-field': ['get', 'title'],
+          'text-font': [NAMES_FONT],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 13, 10, 18],
+          'text-max-width': 9,
+          'text-anchor': 'top',
+          'text-offset': [0, 0.8],
+          'text-allow-overlap': true,
+        },
+        paint: {
+          'text-color': COLORS.stateName,
+          'text-halo-color': COLORS.stateNameHalo,
+          'text-halo-width': 1.5,
         },
       },
     ],

@@ -68,12 +68,13 @@ export function dataFiles(events: EventFile[]): Map<string, string> {
       const summaries = events
         .filter((event) => overlaps(event, eraPeriod(era)))
         .map(
-          ({ id, types, start, end, title, shapes }): EventSummary => ({
+          ({ id, types, start, end, title, areaColor, shapes }): EventSummary => ({
             id,
             types,
             start,
             end,
             title: title[language],
+            areaColor,
             shapes,
           }),
         )

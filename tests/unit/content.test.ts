@@ -13,6 +13,7 @@ const square = [
   [30, 50],
 ]
 const area = (...coordinates: number[][][]) => ({ type: 'Polygon', coordinates })
+const areas = (...coordinates: number[][][][]) => ({ type: 'MultiPolygon', coordinates })
 /** A small square around latitude 50.5 that starts at a longitude. */
 const hole = (west: number, size = 0.2) => [
   [west, 50.4],
@@ -21,6 +22,7 @@ const hole = (west: number, size = 0.2) => [
   [west, 50.4 + size],
   [west, 50.4],
 ]
+const raised = (ring: number[][]) => ring.map(([x, y]) => [x!, y! + 0.1])
 const shape = { from: '1600', point: [30, 50] }
 const image = { file: 'test.webp', caption: words, author: 'A', source: 'S', license: 'L' }
 
@@ -30,6 +32,7 @@ const event = {
   start: { date: '1600', approximate: true },
   end: { date: '1700-05-01' },
   title: words,
+  areaColor: 'sand',
   description: words,
   shapes: [shape, { from: '1650', point: [30, 50], area: area(square), softness: 2 }],
   entries: [{ from: '1650', to: '1654', text: words }],
@@ -43,6 +46,8 @@ const contextEvent = {
   entries: [],
   images: [],
 }
+
+const withoutArea = { ...event, areaColor: undefined, shapes: [shape] }
 
 let dir: string
 beforeEach(() => {
@@ -66,6 +71,20 @@ describe('content check', () => {
         shapes: [{ ...shape, area: area(square, hole(30.2), hole(30.6)), softness: 0 }],
       },
     ],
+    [
+      'an area with two separate territories',
+      { ...event, shapes: [{ ...shape, area: areas([square], [hole(35)]), softness: 0 }] },
+    ],
+    [
+      'a territory in a hole of another',
+      {
+        ...event,
+        shapes: [
+          { ...shape, area: areas([square, hole(30.2, 0.4)], [raised(hole(30.3, 0.1))]), softness: 0 },
+        ],
+      },
+    ],
+    ['an event without areas and without an area colour', withoutArea],
   ])('accepts %s', (_name, content) => {
     write(content)
     expect(readContent(dir).errors).toEqual([])
@@ -73,6 +92,8 @@ describe('content check', () => {
 
   const withShape = (change: object) => ({ ...event, shapes: [{ ...shape, ...change }] })
   const withArea = (...rings: number[][][]) => withShape({ area: area(...rings), softness: 1 })
+  const withTerritories = (...territories: number[][][][]) =>
+    withShape({ area: areas(...territories), softness: 1 })
   const withEntry = (change: object) => ({
     ...event,
     entries: [{ from: '1650', to: '1654', text: words, ...change }],
@@ -135,9 +156,28 @@ describe('content check', () => {
     ['an area with a second ring outside', withArea(square, hole(35)), 'not a valid polygon'],
     [
       'an area with a hole in a hole',
-      withArea(square, hole(30.2, 0.4), hole(30.3, 0.1).map(([x, y]) => [x!, y! + 0.1])),
+      withArea(square, hole(30.2, 0.4), raised(hole(30.3, 0.1))),
       'not a valid polygon',
     ],
+    [
+      'two territories, one of them broken',
+      withTerritories([square], [hole(35).slice(0, 4)]),
+      'shapes.0.area.coordinates.1: area is not a valid polygon',
+    ],
+    ['no territories', withTerritories(), 'shapes.0.area.coordinates:'],
+    ['a territory inside another', withTerritories([square], [hole(30.2)]), 'touch or overlap'],
+    ['a territory around another', withTerritories([hole(30.2)], [square]), 'touch or overlap'],
+    ['territories that cross', withTerritories([square], [hole(30.9)]), 'touch or overlap'],
+    ['the same territory twice', withTerritories([square], [square]), 'touch or overlap'],
+    [
+      'an area of another geometry type',
+      withShape({ area: { type: 'LineString', coordinates: square }, softness: 1 }),
+      'shapes.0.area',
+    ],
+    ['an area without an area colour', { ...event, areaColor: undefined }, 'areaColor: an event with'],
+    ['an unknown area colour', { ...event, areaColor: 'teal' }, 'areaColor:'],
+    ['a colour value for an area', { ...event, areaColor: '#c0af4d' }, 'areaColor:'],
+    ['an area colour without an area', { ...withoutArea, areaColor: 'sand' }, 'areaColor: an event without'],
     ['softness 5', withShape({ area: area(square), softness: 5 }), 'shapes.0.softness:'],
     ['softness 1.5', withShape({ area: area(square), softness: 1.5 }), 'shapes.0.softness:'],
     ['an area without softness', withShape({ area: area(square) }), 'needs a softness'],
@@ -177,7 +217,8 @@ describe('content check', () => {
 
 describe('data files', () => {
   it('puts an event in every era it overlaps, in one language, without its article', () => {
-    write({ ...event, start: { date: '1400' }, shapes: [{ ...shape, from: '1400' }], entries: [] })
+    const shapes = [{ ...shape, from: '1400', area: area(square), softness: 3 }]
+    write({ ...event, start: { date: '1400' }, shapes, entries: [] })
     const files = dataFiles(readValidEvents(dir))
     const erasWithEvent = [...files]
       .filter(([path, text]) => path.startsWith('data/uk/') && text !== '[]')
@@ -190,7 +231,8 @@ describe('data files', () => {
         start: { date: '1400' },
         end: { date: '1700-05-01' },
         title: 'Тест',
-        shapes: [{ from: '1400', point: [30, 50] }],
+        areaColor: 'sand',
+        shapes,
       },
     ])
   })

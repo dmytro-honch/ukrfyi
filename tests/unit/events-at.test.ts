@@ -57,6 +57,16 @@ describe('the shape at a date', () => {
     expect(shapeAt({ shapes: [late, early] }, periodAt('1640'))).toBe(early)
     expect(shapeAt({ shapes: [late, early] }, periodAt('1650'))).toBe(late)
   })
+
+  it.each([
+    ['1650', '1659-12-31', 'second'],
+    ['1650', '1660', 'first'],
+    ['1690', '1650', 'second'],
+  ])('at %s with a second shape from %s is the %s', (date, from, expected) => {
+    const second = { ...late, from }
+    const shown = shapeAt({ shapes: [early, second] }, periodAt(date))
+    expect(shown).toBe(expected === 'second' ? second : early)
+  })
 })
 
 describe('the colour of an event', () => {

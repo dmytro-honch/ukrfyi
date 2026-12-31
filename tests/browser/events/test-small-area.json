@@ -1,0 +1,45 @@
+{
+  "id": "test-small-area",
+  "types": [
+    "people"
+  ],
+  "start": {
+    "date": "1650"
+  },
+  "end": {
+    "date": "1655"
+  },
+  "title": {
+    "uk": "Тестова подія: мала територія",
+    "en": "Test event: small area",
+    "pl": "Wydarzenie testowe: mały obszar"
+  },
+  "areaColor": "mint",
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1650",
+      "point": [27.2, 48.5],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.8, 48.3],
+            [27.6, 48.3],
+            [27.6, 48.7],
+            [26.8, 48.7],
+            [26.8, 48.3]
+          ]
+        ]
+      },
+      "softness": 2
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

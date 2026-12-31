@@ -7,6 +7,9 @@ export default defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
   retries: process.env.CI ? 1 : 0,
+  // CI draws the map without a graphics card, so the first drawing can take longer than the default 5 seconds.
+  timeout: 60_000,
+  expect: { timeout: 20_000 },
   forbidOnly: !!process.env.CI,
   use: {
     baseURL: 'http://localhost:4173',

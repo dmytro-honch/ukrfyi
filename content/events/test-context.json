@@ -7,17 +7,48 @@
     "date": "1650"
   },
   "end": {
-    "date": "1655"
+    "date": "1709"
   },
   "title": {
     "uk": "Тестова подія: сусідня держава",
     "en": "Test event: neighbouring state",
     "pl": "Wydarzenie testowe: państwo sąsiednie"
   },
+  "areaColor": "sand",
   "shapes": [
     {
       "from": "1650",
-      "point": [35, 48]
+      "point": [35, 48.4],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [34.2, 47.4],
+            [36.8, 47.4],
+            [36.8, 48.8],
+            [34.2, 48.8],
+            [34.2, 47.4]
+          ]
+        ]
+      },
+      "softness": 1
+    },
+    {
+      "from": "1700",
+      "point": [35, 48.4],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [33.9, 47.4],
+            [36, 47.4],
+            [37.3, 49.4],
+            [35.2, 49.4],
+            [33.9, 47.4]
+          ]
+        ]
+      },
+      "softness": 1
     }
   ],
   "entries": [],
