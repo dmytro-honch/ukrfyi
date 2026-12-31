@@ -115,6 +115,12 @@ test('an area has one even colour inside its edge, also zoomed out', async ({ pa
   await page.route(BASE_MAP, (route) => route.abort())
   await page.goto('/uk/?date=1650')
   await expect.poll(() => areas(page)).toEqual(AREAS_1650)
+  // Zoomed out, a merged icon would cover the places.
+  await page.evaluate(() => {
+    for (const layer of ['event-points', 'merged-events']) {
+      window.map!.setLayoutProperty(layer, 'visibility', 'none')
+    }
+  })
   // Blue over the plain colour of Ukraine: #7fa3c2 at 55% on #65728a.
   const expected = [115, 141, 169]
   for (const zoom of [3.5, 4.5, 5.5, 6.5]) {

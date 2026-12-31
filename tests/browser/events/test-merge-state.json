@@ -1,0 +1,63 @@
+{
+  "id": "test-merge-state",
+  "types": [
+    "state"
+  ],
+  "start": {
+    "date": "1720"
+  },
+  "end": {
+    "date": "1729"
+  },
+  "title": {
+    "uk": "Тестова подія: об’єднана держава",
+    "en": "Test event: merged state",
+    "pl": "Wydarzenie testowe: połączone państwo"
+  },
+  "areaColor": "violet",
+  "description": {
+    "uk": "Вигадана подія для перевірки, як події об’єднуються.",
+    "en": "A made-up event for testing how events merge.",
+    "pl": "Zmyślone wydarzenie do testowania łączenia wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1720",
+      "point": [
+        30,
+        49
+      ],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.6,
+              48.3
+            ],
+            [
+              30.6,
+              48.3
+            ],
+            [
+              30.6,
+              49.8
+            ],
+            [
+              28.6,
+              49.8
+            ],
+            [
+              28.6,
+              48.3
+            ]
+          ]
+        ]
+      },
+      "softness": 0
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

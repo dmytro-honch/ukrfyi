@@ -1,0 +1,63 @@
+{
+  "id": "test-long-name-b",
+  "types": [
+    "state"
+  ],
+  "start": {
+    "date": "1720"
+  },
+  "end": {
+    "date": "1729"
+  },
+  "title": {
+    "uk": "Тестова подія: держава Б з навмисно дуже довгою назвою для перевірки",
+    "en": "Test event: state B with a deliberately very long name for testing",
+    "pl": "Wydarzenie testowe: państwo B z celowo bardzo długą nazwą do testowania"
+  },
+  "areaColor": "brown",
+  "description": {
+    "uk": "Вигадана подія для перевірки, як події об’єднуються.",
+    "en": "A made-up event for testing how events merge.",
+    "pl": "Zmyślone wydarzenie do testowania łączenia wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1720",
+      "point": [
+        25.1,
+        50.1
+      ],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24,
+              49.2
+            ],
+            [
+              26,
+              49.2
+            ],
+            [
+              26,
+              50.1
+            ],
+            [
+              24,
+              50.1
+            ],
+            [
+              24,
+              49.2
+            ]
+          ]
+        ]
+      },
+      "softness": 2
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

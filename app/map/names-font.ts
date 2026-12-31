@@ -12,12 +12,12 @@ export const NAMES_FONT = 'Inter'
 
 const ranges = (list: string) => list.split(', ')
 
-/** The files of the font. The ranges are those of `@fontsource-variable/inter/wght.css`. */
+/** The files of the font. The ranges are those of `@fontsource-variable/inter/wght.css`, with the line break (U+A). */
 export const NAMES_FONT_FACES: FontFacesSpecification[string] = [
   {
     url: latin,
     'unicode-range': ranges(
-      'U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, ' +
+      'U+0, U+A, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, ' +
         'U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, ' +
         'U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, ' +
         'U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, ' +

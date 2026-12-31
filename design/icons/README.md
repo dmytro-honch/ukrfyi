@@ -10,6 +10,7 @@ The round button is not part of the icon: 40×40, `border-radius: 20px`, black b
 | Small, 8–10 px | checkbox, checkbox-checked, chevrons-down, copy, external-link | Figma |
 | Emblem, 48×48 | trident | Figma |
 | Topics, 24×24 | cycle, education | Lucide (ISC license) |
+| Event types, 24×24 | atom (science), drama (culture), swords (military), users (social), coins (economy), user (people), landmark (state) | Lucide 1.98.0 (ISC license) |
 
 At native size every 24 and 28 px icon sits on the design's pixel scale with 2px lines (the gear outline is 1px, as in Figma). Do not scale a 24 px icon to 28.
 

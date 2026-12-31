@@ -2,7 +2,7 @@
 title: "E01 Map with Events"
 template: arch-epic
 label: "Epic Technical Design"
-version: 1.2.0
+version: 1.3.0
 status: final
 created: "2026-12-29"
 updated: "2026-12-31"
@@ -257,6 +257,7 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 
 - **Epic impact:** the epic follows AD-18 and AD-19 since 2026-12-30: E01-REQ-62 and E01-REQ-64 are reworded, E01-REQ-67 to E01-REQ-69 are new.
 - **Spine impact:** no decision changes its meaning. AD-5 now says "types". The spine's contract index can point to this document for the event file, the generated files and the date rules.
-- **Deferred to the build of E01:** exact edge widths, line widths and zoom limits; how the territory file is cut at the coast; which cities show at which zoom; the transparency of areas, the sizes of icons and names, and whether MapLibre layers or page elements draw the merged icons.
+- **Deferred to the build of E01:** exact edge widths, line widths and zoom limits; how the territory file is cut at the coast; which cities show at which zoom; the transparency of areas.
+- **Settled in the build of story 4:** MapLibre layers draw the points, the merged icons and the names. An icon is 32px high, a neighbouring state's dot 16px, a name 14px. `app/map/merge-events.ts` holds the sizes that decide what overlaps, and the drawing uses the same values.
 - **First deployment:** the site at `ukr.fyi` shows the fake test events under a visible "test data" notice and asks search engines not to index it. Both go away when real content arrives.
 - **Kept as is:** the base map shows modern water, including the 20th-century Dnipro reservoirs, at every date.

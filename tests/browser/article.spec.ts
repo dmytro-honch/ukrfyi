@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { drawn, labels, placeOnScreen, points } from './map-page.ts'
+import { drawn, eventIds, labels, placeOnScreen } from './map-page.ts'
 
 const WIDE = { width: 1440, height: 800 }
 const PHONE = { width: 360, height: 740 }
@@ -7,6 +7,8 @@ const PHONE = { width: 360, height: 740 }
 const CULTURE: [number, number] = [29, 50]
 const ENTRIES: [number, number] = [36.8, 50]
 const NEIGHBOUR_AREA: [number, number] = [36, 48]
+/** Closer than at first: at 360 px the events of the whole country are partly merged. */
+const APART = { center: [30, 49.5] as [number, number], zoom: 5.5 }
 const EMPTY: [number, number] = [30, 46.8]
 
 const article = (page: Page) => page.getByRole('article')
@@ -21,12 +23,11 @@ async function click(page: Page, place: [number, number]) {
 
 const height = async (page: Page) => (await article(page).boundingBox())!.height
 
-/** The IDs of the points on the map. */
-const ids = async (page: Page) => Object.keys(await points(page)).sort()
-
-/** Every event of 1650 is on the map, not only the selected one. */
+/** The other events are on the map again, not only the selected one and a neighbouring state. */
 const expectAllEvents = (page: Page) =>
-  expect.poll(async () => (await ids(page)).length).toBeGreaterThan(15)
+  expect
+    .poll(() => eventIds(page))
+    .toEqual(expect.arrayContaining(['test-culture', 'test-long-text', 'test-people', 'test-state']))
 
 test.describe('on a wide screen', () => {
   test.use({ viewport: WIDE })
@@ -51,23 +52,10 @@ test.describe('on a wide screen', () => {
   for (const [what, zoom, place, id] of [
     ['a point inside an area of another event', 5.5, [26, 48], 'test-economy'],
     ['a small area inside a larger one', 5.5, [27.45, 48.4], 'test-small-area'],
-    ['two points, nearer the left one', 3, [28.4, 50], 'test-long-text'],
-    ['two points, nearer the right one', 3, [28.6, 50], 'test-culture'],
   ] as const) {
     test(`a click picks one event: ${what}`, async ({ page }) => {
       await page.goto('/uk/?date=1650')
       await drawn(page, { center: [28, 49], zoom })
-      if (zoom === 3) {
-        const { x, y } = await placeOnScreen(page, [...place])
-        const under = await page.evaluate(
-          (at) =>
-            window
-              .map!.queryRenderedFeatures(at, { layers: ['event-points'] })
-              .map(({ properties }) => properties.id as string),
-          [x, y] as [number, number],
-        )
-        expect([...new Set(under)].sort()).toEqual(['test-culture', 'test-long-text'])
-      }
       await click(page, [...place])
       await expect(page).toHaveURL(`/uk/events/${id}/?date=1650`)
     })
@@ -95,7 +83,7 @@ test.describe('on a wide screen', () => {
     await page.goto('/uk/?date=1650')
     await drawn(page)
     await click(page, CULTURE)
-    await expect.poll(() => ids(page)).toEqual(['test-context', 'test-culture'])
+    await expect.poll(() => eventIds(page)).toEqual(['test-context', 'test-culture'])
     await drawn(page)
     expect((await labels(page, 'state-names')).sort()).toEqual([
       'Тестова подія: культура',
@@ -163,7 +151,7 @@ test.describe('on a wide screen', () => {
     await page.goto('/uk/events/test-early/')
     await expect(page).toHaveURL('/uk/events/test-early/?date=1640')
     await expect(heading(page)).toHaveText('Тестова подія: початок між датами')
-    await expect.poll(() => ids(page)).toEqual(['test-early'])
+    await expect.poll(() => eventIds(page)).toEqual(['test-early'])
   })
 
   for (const id of ['no-such-event', 'test-context']) {
@@ -265,10 +253,10 @@ for (const [name, viewport] of [
     ] as const) {
       test(`${way} closes the article, and Back does not open it again`, async ({ page }) => {
         await page.goto('/uk/?date=1655')
-        await drawn(page)
+        await drawn(page, APART)
         await click(page, CULTURE)
         await expect(heading(page)).toHaveText('Тестова подія: культура')
-        await expect.poll(() => ids(page)).toEqual(['test-context', 'test-culture'])
+        await expect.poll(() => eventIds(page)).not.toContain('test-long-text')
         await drawn(page)
         await close(page)
         await expect(article(page)).toHaveCount(0)
@@ -283,7 +271,7 @@ for (const [name, viewport] of [
 
     test('Back closes an event that the visitor picked', async ({ page }) => {
       await page.goto('/uk/?date=1650')
-      await drawn(page)
+      await drawn(page, APART)
       await click(page, CULTURE)
       await expect(heading(page)).toBeVisible()
       await page.goBack()
@@ -336,7 +324,7 @@ test.describe('on a phone', () => {
     page,
   }) => {
     await page.goto('/uk/?date=1650')
-    await drawn(page)
+    await drawn(page, APART)
     const { x, y } = await placeOnScreen(page, [28, 50])
     // A finger rarely hits the middle of a point.
     await page.touchscreen.tap(x - 10, y - 8)
@@ -360,6 +348,22 @@ test.describe('on a phone', () => {
     expect(await height(page)).toBeGreaterThan(PHONE.height * 0.8)
     await heading(page).tap()
     expect(await height(page)).toBe(collapsed)
+  })
+
+  test('a tap between two points picks the nearer one', async ({ page }) => {
+    for (const [share, id] of [
+      [0.45, 'test-long-text'],
+      [0.55, 'test-culture'],
+    ] as const) {
+      await page.goto('/uk/?date=1650')
+      // Here the points are about 37 pixels apart, and a finger between them reaches both.
+      await drawn(page, { center: [28.5, 50], zoom: 4.75 })
+      const [left, right] = [await placeOnScreen(page, [28, 50]), await placeOnScreen(page, CULTURE)]
+      expect(right.x - left.x).toBeGreaterThan(32)
+      expect(right.x - left.x).toBeLessThan(42)
+      await page.touchscreen.tap(left.x + (right.x - left.x) * share, left.y)
+      await expect(page).toHaveURL(`/uk/events/${id}/?date=1650`)
+    }
   })
 
   test('swipes do not open, close or resize the article', async ({ page }) => {
