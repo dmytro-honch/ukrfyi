@@ -7,7 +7,7 @@ covers: [E01-REQ-14, E01-REQ-15, E01-REQ-16, E01-REQ-17, E01-REQ-31]
 invariants: [INV-6]
 context: [_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md, _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md, design/figma/README.md, design/figma/tokens/view.css]
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
@@ -30,7 +30,7 @@ Until now every event is only a point. After this story an event can also cover 
 - One shared function that draws soft edges. The authors' form will use it later, so a preview there looks the same as the site.
 - Fake test events with territories that change.
 
-Areas and softness are already in the event format and its validation.
+Areas and softness are already in the event format and its validation. The format still needs one change: today a shape has a single territory, and it must allow several.
 
 ## Requirements
 
@@ -38,6 +38,9 @@ Areas
 
 - **E01-REQ-31 — Area with point:** WHERE the current shape has an area, the map shall show the area together with the event's point.
 - **E01-REQ-31 — Area colour:** The map shall draw an area in the same colour as its event's point.
+- **E01-REQ-31 — Separate territories:** WHERE the current shape has several separate territories, the map shall show all of them.
+- **E01-REQ-31 — Format:** The content check shall accept a shape with several separate territories under one softness.
+- **E01-REQ-31 — Broken territory:** IF any territory of a shape is not a valid polygon, THEN the content check shall reject the event file.
 - **E01-REQ-31 — Layer order:** The map shall draw event points above every area.
 - **E01-REQ-31 — No area:** IF the current shape has no area, THEN the map shall show only the event's point.
 - **E01-REQ-31 — Without the base map:** IF the base map does not load, THEN the map shall still show the areas.
@@ -69,16 +72,19 @@ Names
 - Binding invariants: `INV-6` (Translated before publishing)
 - Must not change: which events a date shows, the colour of each point, Crimea and Perekop on the base map, the credits, the test notice.
 - Later in this epic (story 3): picking an event, the name of a selected event, and hiding the others. A touch screen has no hover, so until story 3 a phone shows only the names of states and neighbouring states.
+- Later in this epic (story 4): merging points and names that overlap. Until then the names of two states can overlap, and both stay on the map.
 - Other epics: controls that change the date (E02), filters (E03), drawing an area in the form (E05).
 - Test content is clearly fake in all three languages, and its territories do not follow any real historical border.
 
 ## Verification
 
-Dates are in the Early Modern era, where a step is 10 years. The test events need: a state and a neighbouring state that each have one area from 1650 and a different one from 1700; five areas of the same size, one for each softness; a small and a large area with the same softness; an event with only a point.
+Dates are in the Early Modern era, where a step is 10 years. The test events need: a state and a neighbouring state that each have one area from 1650 and a different one from 1700; five areas of the same size, one for each softness; a small and a large area with the same softness; an event with only a point; an event with two separate territories.
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | E01-REQ-31 | An event with an area and one without | Area and point in the same colour, the point on top; only a point | Browser test |
+| E01-REQ-31 | An event with two separate territories | Both show in the event's colour, with one point | Browser test |
+| E01-REQ-31 | Event files with two valid territories, and with one of the two broken | Accepted; rejected with a message that names the file and the rule | Automated test |
 | E01-REQ-14 | Links with 1650 and 1700 | The test state and the neighbouring state each show one area, different at the two dates | Browser test, live site |
 | E01-REQ-14 | Date 1650; a second shape from 1659-12-31, then from 1660 | The second shape; the first shape | Unit test of the shared shape function |
 | E01-REQ-14 | Date 1690; the newest shape is from 1650 | The shape from 1650 | Unit test of the shared shape function |
@@ -112,6 +118,5 @@ Verify: On `https://ukr.fyi`, links with 1650 and 1700 show the test state with 
 - Decision: 2026-12-30 — the builder chooses whether hover follows the exact area or includes its blurred edge, whichever is simpler. Tests hover well inside an area.
 - Decision: 2026-12-30 — hover uses the epic's rule for overlapping clicks, but skips states and neighbouring states, because their names already show.
 - Decision: 2026-12-30 — this story keeps the colours the app has now, as placeholders. Authors will set the colours of points and areas in the form; see the epic's Notes.
-- Assumption: when the names of two states overlap, both stay on the map.
-- Open question: should points that overlap at the current zoom merge into one icon with their number? Owner: maintainer. Not part of this story.
-- Open question: can one event cover several separate territories at the same date, for example a state with an exclave? The event format now accepts a single area per shape. Owner: maintainer. This story can be built without the answer; allowing it later does not change existing files.
+- Decision: 2026-12-30 — one event can cover several separate territories at the same date, for example a state with an exclave. They share the shape's point and softness. The builder updates the event format in the epic design together with the code.
+- Decision: 2026-12-30 — the maintainer approved this ticket.

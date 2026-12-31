@@ -14,6 +14,7 @@ companions:
   - _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md
 after: []
 refined: true
+status: in-progress
 risk: high
 ---
 
@@ -101,6 +102,12 @@ Phone
 - **E01-REQ-45 — No swipes:** The article panel shall not react to swipe gestures.
 - **E01-REQ-46 — Back button:** WHEN a visitor on a phone presses the browser's Back button after picking an event, the app shall close the article.
 
+Merging
+
+- **E01-REQ-47 — Merged points:** WHILE the points of several events overlap at the current zoom, the map shall show one icon with their number in place of those points.
+- **E01-REQ-48 — Separate again:** WHEN a visitor zooms in until the points no longer overlap, the map shall show each point again.
+- **E01-REQ-49 — Click on a merged icon:** WHEN a visitor clicks a merged icon, the map shall zoom in to its events.
+
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants |
@@ -108,6 +115,7 @@ Phone
 | **S1** | A visitor opens the deployed site and sees test events as points at a date | E01-REQ-01 to E01-REQ-13, E01-REQ-18, E01-REQ-29 | INV-1, INV-2, INV-4, INV-5, INV-6 |
 | **S2** | A visitor sees states and areas change with the date | E01-REQ-14 to E01-REQ-17, E01-REQ-31 | INV-6 |
 | **S3** | A visitor picks an event, reads its article and closes it | E01-REQ-19 to E01-REQ-28, E01-REQ-30, E01-REQ-32 to E01-REQ-46 | INV-4, INV-5, INV-6 |
+| **S4** | A visitor sees overlapping events merged and zooms in to tell them apart | E01-REQ-47 to E01-REQ-49 | INV-5 |
 
 ## Done when
 
@@ -117,6 +125,7 @@ Phone
 - At phone width an article opens collapsed, expands, collapses and closes.
 - Closing an article brings back every event of the selected date.
 - With the base map blocked, events and articles still work.
+- Test events that overlap when zoomed out merge into one icon with their number and separate when zoomed in.
 
 ## Boundaries
 
@@ -150,3 +159,7 @@ Phone
 - Decision: 2026-12-29 — until E04, the site's root address opens in Ukrainian.
 - Decision: 2026-12-30 — authors set the colours of an event's points and areas in the form. Until then the colours by type stay as placeholders.
 - Source conflict: E01-REQ-13 — the PRD (E01) and AD-18 take an event's colour from its first visible type; the maintainer's decision of 2026-12-30 gives the colour to the author. The PRD, AD-18 and the event format need an update before the form (E05) and the filters (E03) are designed.
+- Decision: 2026-12-30 — one event can cover several separate territories at the same date; story 2 adds this to the event format.
+- Decision: 2026-12-30 — overlapping points and names merge, in a fourth story after the article, because a click on a merged icon builds on the clicks of story 3. Areas do not merge. The PRD does not have this yet.
+- Open question: do states and neighbouring states merge too? E01-REQ-16 keeps their names always visible, while the maintainer wants overlapping names to merge as well. Owner: maintainer. Settle when story 4 is refined.
+- Open question: what does a visitor see when merged events share the same place, so that no zoom separates them? Owner: maintainer. Settle when story 4 is refined.

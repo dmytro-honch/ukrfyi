@@ -7,6 +7,7 @@ companions:
   - _bmad-output/initiative-chrono-map/prd-chrono-map/prd-chrono-map.md
   - _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md
 risk: medium
+status: in-progress
 ---
 
 # Chronological Map of Ukraine

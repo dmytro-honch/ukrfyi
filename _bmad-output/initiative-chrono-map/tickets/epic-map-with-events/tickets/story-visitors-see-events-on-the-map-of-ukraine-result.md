@@ -1,7 +1,7 @@
 ---
 title: "Visitors see events on the map of Ukraine"
 ticket: 1
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "e0fa5862445c7587b99f7088b2c00317c3ea6f10"
