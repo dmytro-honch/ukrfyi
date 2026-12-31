@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Visitors see states and areas change over time"
 parent: epic-map-with-events
-covers: [E01-REQ-14, E01-REQ-15, E01-REQ-16, E01-REQ-17, E01-REQ-31]
+covers: [E01-REQ-14, E01-REQ-15, E01-REQ-16, E01-REQ-17, E01-REQ-31, E01-REQ-67]
 invariants: [INV-6]
 context: [_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md, _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md, design/figma/README.md, design/figma/tokens/view.css]
 after: [1]
@@ -20,7 +20,7 @@ Until now every event is only a point. After this story an event can also cover 
 
 **What the visitor gets**
 
-- Territories in the colour of their event, drawn together with the event's point.
+- Territories in the colour their author chose, drawn together with the event's point. Two states next to each other look different.
 - Different borders of the same state at different dates.
 - Edges that show how certain a border is: from a sharp line to a wide blur, in five levels that the author chooses.
 - Names of states and neighbouring states, always on the map. Any other event shows its name when the mouse is over it.
@@ -30,14 +30,16 @@ Until now every event is only a point. After this story an event can also cover 
 - One shared function that draws soft edges. The authors' form will use it later, so a preview there looks the same as the site.
 - Fake test events with territories that change.
 
-Areas and softness are already in the event format and its validation. The format still needs one change: today a shape has a single territory, and it must allow several.
+Areas and softness are already in the event format and its validation. The format still needs two changes: a shape must allow several territories instead of one, and an event with an area must name its colour.
 
 ## Requirements
 
 Areas
 
 - **E01-REQ-31 — Area with point:** WHERE the current shape has an area, the map shall show the area together with the event's point.
-- **E01-REQ-31 — Area colour:** The map shall draw an area in the same colour as its event's point.
+- **E01-REQ-67 — Area colour:** The map shall draw every area of an event in the palette colour named in the event file.
+- **E01-REQ-67 — Colour over time:** WHEN the date changes the shape of an event, the map shall keep its area colour.
+- **E01-REQ-67 — Colour check:** IF an event with an area has no area colour, has one outside the palette, or an event without areas has one, THEN the content check shall reject the event file.
 - **E01-REQ-31 — Separate territories:** WHERE the current shape has several separate territories, the map shall show all of them.
 - **E01-REQ-31 — Format:** The content check shall accept a shape with several separate territories under one softness.
 - **E01-REQ-31 — Broken territory:** IF any territory of a shape is not a valid polygon, THEN the content check shall reject the event file.
@@ -73,17 +75,19 @@ Names
 - Must not change: which events a date shows, the colour of each point, Crimea and Perekop on the base map, the credits, the test notice.
 - Later in this epic (story 3): picking an event, the name of a selected event, and hiding the others. A touch screen has no hover, so until story 3 a phone shows only the names of states and neighbouring states.
 - Later in this epic (story 4): merging points and names that overlap. Until then the names of two states can overlap, and both stay on the map.
-- Other epics: controls that change the date (E02), filters (E03), drawing an area in the form (E05).
+- Other epics: controls that change the date (E02), filters (E03), drawing an area and choosing its colour in the form (E05).
 - Test content is clearly fake in all three languages, and its territories do not follow any real historical border.
 
 ## Verification
 
-Dates are in the Early Modern era, where a step is 10 years. The test events need: a state and a neighbouring state that each have one area from 1650 and a different one from 1700; five areas of the same size, one for each softness; a small and a large area with the same softness; an event with only a point; an event with two separate territories.
+Dates are in the Early Modern era, where a step is 10 years. The test events need: a state and a neighbouring state that each have one area from 1650 and a different one from 1700; five areas of the same size, one for each softness; a small and a large area with the same softness; an event with only a point; an event with two separate territories. The state and the neighbouring state have different area colours.
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| E01-REQ-31 | An event with an area and one without | Area and point in the same colour, the point on top; only a point | Browser test |
-| E01-REQ-31 | An event with two separate territories | Both show in the event's colour, with one point | Browser test |
+| E01-REQ-31 | An event with an area and one without | The area in its own colour, the point on top in the colour of its type; only a point | Browser test |
+| E01-REQ-31 | An event with two separate territories | Both show in the event's area colour, with one point | Browser test |
+| E01-REQ-67 | The test state and the neighbouring state at 1650 and 1700 | Areas in two different colours; each keeps its colour at both dates | Browser test |
+| E01-REQ-67 | Event files with an area and no colour, an unknown colour, a colour without an area | Rejected with a message that names the file and the rule | Automated test |
 | E01-REQ-31 | Event files with two valid territories, and with one of the two broken | Accepted; rejected with a message that names the file and the rule | Automated test |
 | E01-REQ-14 | Links with 1650 and 1700 | The test state and the neighbouring state each show one area, different at the two dates | Browser test, live site |
 | E01-REQ-14 | Date 1650; a second shape from 1659-12-31, then from 1660 | The second shape; the first shape | Unit test of the shared shape function |
@@ -98,7 +102,7 @@ Dates are in the Early Modern era, where a step is 10 years. The test events nee
 | E01-REQ-17 | Mouse over an event's area that lies inside a state | The event's name, next to the state's permanent name | Browser test |
 | E01-REQ-16, 31 | Block the address of the base map | Areas, points and the names of states show on a plain background | Browser test with blocked requests |
 
-Verify: On `https://ukr.fyi`, links with 1650 and 1700 show the test state with different borders and its name, the five test areas have visibly different edges, and the mouse over any other test event shows its name.
+Verify: On `https://ukr.fyi`, links with 1650 and 1700 show the test state with different borders, the same area colour and its name, the five test areas have visibly different edges, and the mouse over any other test event shows its name.
 
 ## References
 
@@ -117,6 +121,7 @@ Verify: On `https://ukr.fyi`, links with 1650 and 1700 show the test state with 
 - Decision: 2026-12-30 — a state's name stands at the event's point.
 - Decision: 2026-12-30 — the builder chooses whether hover follows the exact area or includes its blurred edge, whichever is simpler. Tests hover well inside an area.
 - Decision: 2026-12-30 — hover uses the epic's rule for overlapping clicks, but skips states and neighbouring states, because their names already show.
-- Decision: 2026-12-30 — this story keeps the colours the app has now, as placeholders. Authors will set the colours of points and areas in the form; see the epic's Notes.
+- Decision: 2026-12-30 — areas get their own colour in this story, not a placeholder. It replaces the earlier decision to keep the colours the app has now. Points keep the colour of their type.
+- The palette's names are the contract. Its values and the transparency of areas can change after a look at the screen.
 - Decision: 2026-12-30 — one event can cover several separate territories at the same date, for example a state with an exclave. They share the shape's point and softness. The builder updates the event format in the epic design together with the code.
 - Decision: 2026-12-30 — the maintainer approved this ticket.
