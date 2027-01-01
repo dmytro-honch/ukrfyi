@@ -1,8 +1,8 @@
 import type { Map } from 'maplibre-gl'
 import { EVENT_COLORS, type EventType } from '../../shared/event-types.ts'
 import { TYPE_ICONS } from '../type-icons.ts'
-import { isNumberFontReady, NUMBER_FONT } from './measure-names.ts'
-import { ICON, mergedWidth, type MapIcon } from './merge-events.ts'
+import { isNumberFontReady, NAME_FONT, NUMBER_FONT, widthOf } from './measure-names.ts'
+import { ICON, mergedWidth, NAME_LINE_HEIGHT, type MapIcon } from './merge-events.ts'
 
 /** Free space around an icon for its shadow. */
 const MARGIN = 4
@@ -16,6 +16,8 @@ const COLORS = {
   border: '#cdcdcd',
   number: '#ffffff',
   shadow: 'rgb(255 255 255 / 0.2)',
+  more: '#ffffff',
+  moreHalo: '#04010a',
 }
 
 type Context = CanvasRenderingContext2D
@@ -108,17 +110,53 @@ export function iconImage(map: Map, { events, types }: MapIcon): string {
     : `point ${events[0]!.type}`
   if (map.hasImage(name)) return name
 
+  const width = isMerged ? mergedWidth(types.length, events.length) : ICON.size
+  addImage(map, name, width, ICON.size, (context) => {
+    if (isMerged) drawMerged(context, types, events.length)
+    else drawPoint(context, events[0]!.type)
+  })
+  return name
+}
+
+/** Gives the map the picture of "show N more", once for each text. An underline shows that it can be pressed. */
+export function moreImage(map: Map, text: string) {
+  const width = widthOf(text)
+  // The width differs until the font arrives, and so does the picture.
+  const image = `more ${text} ${width}`
+  if (!map.hasImage(image)) {
+    addImage(map, image, width, NAME_LINE_HEIGHT, (context) => {
+      context.font = NAME_FONT
+      context.textAlign = 'center'
+      context.textBaseline = 'middle'
+      context.lineJoin = 'round'
+      context.lineWidth = 3
+      context.strokeStyle = COLORS.moreHalo
+      context.strokeText(text, 0, 0)
+      context.strokeRect(-width / 2, 7, width, 1)
+      context.fillStyle = COLORS.more
+      context.fillText(text, 0, 0)
+      context.fillRect(-width / 2, 7, width, 1)
+    })
+  }
+  return { text, width, image }
+}
+
+/** Draws a picture around its middle and gives it to the map. */
+function addImage(
+  map: Map,
+  name: string,
+  width: number,
+  height: number,
+  draw: (context: Context) => void,
+) {
   const ratio = Math.max(2, Math.ceil(window.devicePixelRatio))
   const canvas = document.createElement('canvas')
-  const width = isMerged ? mergedWidth(types.length, events.length) : ICON.size
   canvas.width = (width + 2 * MARGIN) * ratio
-  canvas.height = (ICON.size + 2 * MARGIN) * ratio
+  canvas.height = (height + 2 * MARGIN) * ratio
   const context = canvas.getContext('2d')!
   context.scale(ratio, ratio)
-  context.translate(width / 2 + MARGIN, ICON.size / 2 + MARGIN)
-  if (isMerged) drawMerged(context, types, events.length)
-  else drawPoint(context, events[0]!.type)
+  context.translate(width / 2 + MARGIN, height / 2 + MARGIN)
+  draw(context)
   const image = context.getImageData(0, 0, canvas.width, canvas.height)
   map.addImage(name, image, { pixelRatio: ratio })
-  return name
 }

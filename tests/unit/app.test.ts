@@ -16,10 +16,21 @@ describe('interface text', () => {
     expect(readdirSync(dir).sort()).toEqual(LANGUAGES.map((code) => `${code}.json`).sort()))
 
   it('has every key in every language', () => {
+    const withoutForm = (key: string) => key.replace(/_(one|few|many|other)$/, '')
+    const keysOf = (text: Record<string, string>) => [...new Set(Object.keys(text).map(withoutForm))]
     for (const text of texts) {
-      expect(Object.keys(text)).toEqual(Object.keys(texts[0]!))
+      expect(keysOf(text)).toEqual(keysOf(texts[0]!))
       expect(Object.values(text).every((value) => value.trim() !== '')).toBe(true)
     }
+  })
+
+  it('has every plural form of each language', () => {
+    LANGUAGES.forEach((language, index) => {
+      const forms = new Intl.PluralRules(language).resolvedOptions().pluralCategories
+      for (const key of ['events', 'eventsInOnePlace']) {
+        for (const form of forms) expect(texts[index]).toHaveProperty(`${key}_${form}`)
+      }
+    })
   })
 })
 

@@ -2,7 +2,7 @@
 title: "E01 Map with Events"
 template: arch-epic
 label: "Epic Technical Design"
-version: 1.3.0
+version: 1.4.0
 status: final
 created: "2026-12-29"
 updated: "2026-12-31"
@@ -186,6 +186,7 @@ What the visitor sees for a selected date and the step that follows it:
 | Closing the article | Clears the selection and removes the event from the URL |
 | Link to an event without a date | The step that contains the event's start. A date in the link always wins |
 | Labels | States and neighbouring states always show their title, unless they are merged. Other events show it on hover, when selected, or under a merged icon where there is room (AD-19) |
+| List of a merged icon | Opens for events within 10 km of each other, or with "show N more". Beside the icon on a wide screen, at the bottom in the place of the article on a phone |
 | Several events under one click | The point nearest the click wins, then the smallest area |
 
 | Failure | What the app does |
@@ -195,6 +196,8 @@ What the visitor sees for a selected date and the step that follows it:
 | The link names an unknown event | Shows the map with a message that the event does not exist |
 
 The app gives the map new events only after the map has drawn the earlier ones. MapLibre can otherwise finish an earlier tile last and leave old events on the screen.
+
+`app/view.ts` holds the list that a visitor keeps open, but the address does not name it. At phone width the open list has its own entry in the browser's history, so that Back closes it. An article picked from the list replaces that entry. The list that only the mouse holds open is not part of the view.
 
 E01 has no controls for the date: it comes from the URL, with a fixed default until E02 and E04.
 
@@ -241,6 +244,7 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
   - It runs again only when the events, the filters, the selection, the language or the phone layout change, not when the map moves or zooms.
   - Two things merge events: overlapping icons, and overlapping names of states or neighbouring states, alone or under a merged icon. A name of a single event first tries below, above, right and left of its point. Under a merged icon names stand only below.
   - The names of ordinary events under a merged icon never cause merging. The map leaves out those that would cover another name.
+  - "Show N more" never causes merging either. It always shows, and the names of ordinary events give way to it.
   - A merged icon stands at the average position of its events' points.
   - The selected event does not take part in merging. Its name takes its place first; a neighbouring state's name that then has no free side is hidden.
   - Names are measured in the font that draws them, after it has loaded, and that font comes from our site. Otherwise the measured size is wrong, and names disappear with the base map.
@@ -259,5 +263,6 @@ E01 has no controls for the date: it comes from the URL, with a fixed default un
 - **Spine impact:** no decision changes its meaning. AD-5 now says "types". The spine's contract index can point to this document for the event file, the generated files and the date rules.
 - **Deferred to the build of E01:** exact edge widths, line widths and zoom limits; how the territory file is cut at the coast; which cities show at which zoom; the transparency of areas.
 - **Settled in the build of story 4:** MapLibre layers draw the points, the merged icons and the names. An icon is 32px high, a neighbouring state's dot 16px, a name 14px. `app/map/merge-events.ts` holds the sizes that decide what overlaps, and the drawing uses the same values.
+- **Settled in the build of story 5:** the list waits 0.3 seconds for the mouse to come from the icon. An approximate date shows as "c. 1733", an event without an end as "1732 – present".
 - **First deployment:** the site at `ukr.fyi` shows the fake test events under a visible "test data" notice and asks search engines not to index it. Both go away when real content arrives.
 - **Kept as is:** the base map shows modern water, including the 20th-century Dnipro reservoirs, at every date.

@@ -5,7 +5,7 @@ const MAX_WIDTH = 9 * NAME_SIZE
 const FAMILY = '"Inter Variable"'
 /** The font of the number in a merged icon. */
 export const NUMBER_FONT = `700 ${NAME_SIZE}px ${FAMILY}`
-const NAME_FONT = `400 ${NAME_SIZE}px ${FAMILY}`
+export const NAME_FONT = `400 ${NAME_SIZE}px ${FAMILY}`
 /** After this time in milliseconds the events show anyway, measured in another font. */
 const LONGEST_WAIT = 3000
 
@@ -29,7 +29,7 @@ export const isNumberFontReady = () => document.fonts.check(NUMBER_FONT, '012345
 
 const context = document.createElement('canvas').getContext('2d')!
 
-const widthOf = (text: string) => {
+export const widthOf = (text: string) => {
   context.font = NAME_FONT
   return context.measureText(text).width
 }

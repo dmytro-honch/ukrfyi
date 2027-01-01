@@ -13,7 +13,13 @@ import {
 import { shapeAt } from '../../shared/events-at.ts'
 import { softEdge, type AreaPart } from '../../shared/soft-edge.ts'
 import { measureName, NAME_SIZE } from './measure-names.ts'
-import { shapeOf, type IconShape, type MapEvent, type MapIcon } from './merge-events.ts'
+import {
+  NAME_LINE_HEIGHT,
+  shapeOf,
+  type IconShape,
+  type MapEvent,
+  type MapIcon,
+} from './merge-events.ts'
 
 // Filters do not exist yet, so no type is hidden.
 const HIDDEN_TYPES: ReadonlySet<EventType> = new Set()
@@ -31,6 +37,17 @@ export interface PointProperties extends IconShape {
 export interface MergedProperties extends IconShape {
   ids: string
   image: string
+}
+
+/** "Show N more" under a merged icon. For a click it is a capsule, like the icon. */
+export interface MoreProperties extends IconShape {
+  /** The IDs of all events of the icon. */
+  moreOf: string
+  text: string
+  image: string
+  /** From the point of the icon down to the middle of the text, in pixels. */
+  down: number
+  offset: [number, number]
 }
 
 interface NameProperties {
@@ -118,16 +135,20 @@ export function iconFeatures(
   icons: MapIcon[],
   titles: ReadonlyMap<string, string>,
   imageOf: (icon: MapIcon) => string,
+  /** "Show N more" for a number of events. */
+  moreOf: (count: number) => { text: string; width: number; image: string },
 ) {
-  const features: Feature<Point, PointProperties | MergedProperties | NameProperties>[] = []
+  type Properties = PointProperties | MergedProperties | MoreProperties | NameProperties
+  const features: Feature<Point, Properties>[] = []
   for (const icon of icons) {
     const geometry: Point = { type: 'Point', coordinates: icon.point }
     const [first, ...others] = icon.events
     const look = { image: imageOf(icon), ...shapeOf(icon.events, icon.types) }
     const { id, type } = first!
+    const ids = icon.events.map((event) => event.id).join(' ')
     const properties =
       others.length > 0
-        ? { ids: icon.events.map((event) => event.id).join(' '), ...look }
+        ? { ids, ...look }
         : {
             id,
             title: titles.get(id)!,
@@ -136,6 +157,18 @@ export function iconFeatures(
             ...look,
           }
     features.push({ type: 'Feature', properties, geometry })
+
+    if (icon.moreDistance !== undefined) {
+      const { width, ...more } = moreOf(icon.events.length - icon.names.length)
+      const radius = NAME_LINE_HEIGHT / 2
+      const down = icon.moreDistance + radius
+      const shape = { radius, straight: Math.max(0, width - 2 * radius) }
+      features.push({
+        type: 'Feature',
+        properties: { moreOf: ids, ...more, ...shape, down, offset: [0, down] },
+        geometry,
+      })
+    }
 
     for (const { lines, side, distance } of icon.names) {
       const [x, y] = NAME_DIRECTIONS[side]

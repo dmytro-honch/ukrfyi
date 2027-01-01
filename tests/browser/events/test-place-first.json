@@ -1,0 +1,35 @@
+{
+  "id": "test-place-first",
+  "types": [
+    "economy",
+    "military"
+  ],
+  "start": {
+    "date": "1730"
+  },
+  "end": {
+    "date": "1735"
+  },
+  "title": {
+    "uk": "Тестова подія: два типи в місті",
+    "en": "Test event: two types in a town",
+    "pl": "Wydarzenie testowe: dwa typy w mieście"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки списку подій.",
+    "en": "A made-up event for testing the list of events.",
+    "pl": "Zmyślone wydarzenie do testowania listy wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1730",
+      "point": [
+        30.04,
+        49.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

@@ -17,7 +17,7 @@ const NO_EVENTS: EventSummary[] = []
 
 export function App() {
   const { t } = useTranslation()
-  const { language, date, eventId } = useView()
+  const { language, date, eventId, list } = useView()
   const [unknownEvent, setUnknownEvent] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const unselect = useRef<HTMLButtonElement>(null)
@@ -64,8 +64,9 @@ export function App() {
 
   useEffect(() => {
     if (!eventId) return
-    const closeOnEscape = ({ key }: KeyboardEvent) => {
-      if (key === 'Escape') clearEvent()
+    const closeOnEscape = ({ key, repeat }: KeyboardEvent) => {
+      // A key held down to close the list of events does not close the article too.
+      if (key === 'Escape' && !repeat) clearEvent()
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
@@ -84,6 +85,7 @@ export function App() {
         period={period}
         selectedId={eventId}
         articleReady={article.status === 'ready'}
+        list={list}
         onPick={pick}
         panel={panel}
         unselect={unselect}

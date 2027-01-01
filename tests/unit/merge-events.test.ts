@@ -33,7 +33,7 @@ const state = (id: string, x: number, y: number, lines: number, change: Partial<
 const neighbour = (id: string, x: number, y: number, lines: number, change = {}) =>
   state(id, x, y, lines, { type: 'context', isMapOnly: true, ...change })
 
-const options = { maxTypes: 3 }
+const options = { maxTypes: 3, moreWidth: 80 }
 const farthest = (events: MapEvent[], change = {}) =>
   mergeEvents(events, { ...options, ...change })[0]!
 const groups = ({ icons }: Level) => icons.map(({ events }) => events.map(({ id }) => id)).sort()
@@ -158,6 +158,40 @@ describe('a merged icon', () => {
     const level = farthest([...pair, state('state', 80, 10, 1)])
     expect(groups(level)).toEqual([['a', 'b'], ['state']])
     expect(names(level)).toEqual({ state: 'below' })
+  })
+})
+
+describe('"show N more"', () => {
+  const crowd = ['a', 'b', 'c', 'd'].map((id, index) => event(id, index, 0, { start: index }))
+  const LINE = 17
+
+  it('stands under the names, only when there are more than three events', () => {
+    const [icon] = farthest(crowd).icons
+    expect(icon!.names).toHaveLength(3)
+    expect(icon!.moreDistance).toBe(icon!.names.at(-1)!.distance + LINE)
+    expect(farthest(crowd.slice(1)).icons[0]!.moreDistance).toBeUndefined()
+  })
+
+  it('takes the place of the names of ordinary events that leave no room for it', () => {
+    // The name of the state leaves room for two lines under the icon.
+    const below = state('state', 0, 75, 1)
+    const above = event('above', 0, 110)
+    const level = farthest([...crowd, below, above])
+    const icon = level.icons.find(({ events }) => events.length === 4)!
+    expect(groups(level)).toHaveLength(3)
+    const bottom = icon.moreDistance! + LINE
+    expect(bottom).toBeLessThanOrEqual(75 - 16)
+    expect(icon.names.length).toBeLessThan(3)
+  })
+
+  it('never changes which events merge', () => {
+    const others = [state('s', 0, 50, 2), neighbour('n', 60, 20, 1), event('e', 40, 40)]
+    const narrow = mergeEvents([...crowd, ...others], { ...options, moreWidth: 1 })
+    const wide = mergeEvents([...crowd, ...others], { ...options, moreWidth: 500 })
+    expect(wide.map(groups)).toEqual(narrow.map(groups))
+    const icons = wide.flatMap((level) => level.icons).filter(({ events }) => events.length > 3)
+    expect(icons.length).toBeGreaterThan(0)
+    expect(icons.every(({ moreDistance }) => moreDistance !== undefined)).toBe(true)
   })
 })
 

@@ -1,0 +1,31 @@
+{
+  "id": "test-place-third",
+  "types": [
+    "social"
+  ],
+  "start": {
+    "date": "1732"
+  },
+  "title": {
+    "uk": "Тестова подія: досі триває",
+    "en": "Test event: still going on",
+    "pl": "Wydarzenie testowe: wciąż trwa"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки списку подій.",
+    "en": "A made-up event for testing the list of events.",
+    "pl": "Zmyślone wydarzenie do testowania listy wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1732",
+      "point": [
+        30.05,
+        49.52
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

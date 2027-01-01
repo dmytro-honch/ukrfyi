@@ -5,8 +5,8 @@ import type { Period } from '../../shared/dates.ts'
 import type { EventSummary } from '../../shared/event.ts'
 import { shapeAt } from '../../shared/events-at.ts'
 import { areaFeatures, iconFeatures, mapEvents } from './event-features.ts'
-import { iconImage } from './icon-images.ts'
-import { loadNamesFont } from './measure-names.ts'
+import { iconImage, moreImage } from './icon-images.ts'
+import { loadNamesFont, widthOf } from './measure-names.ts'
 import {
   areInOnePlace,
   levelIndex,
@@ -23,6 +23,11 @@ import { AREAS_SOURCE, HIGHLIGHT_SOURCE, POINTS_SOURCE } from './style.ts'
 /** Free space around the events of a merged icon after a click on it, in pixels. */
 const SPACE = 70
 
+export interface ShowOptions extends Omit<MergeOptions, 'moreWidth'> {
+  /** "Show N more" in the language of the page. */
+  moreText: (count: number) => string
+}
+
 export type EventsOnMap = ReturnType<typeof eventsOnMap>
 
 /** Draws the events on the map, and shows for each zoom which of them share an icon. */
@@ -36,6 +41,8 @@ export function eventsOnMap(map: Map) {
   let named = new Set<string>()
   let highlighted: string | undefined
   let lastRequest = 0
+  let moreText: ShowOptions['moreText'] = String
+  const listeners = new Set<() => void>()
 
   const isState = (id: string) => events.get(id)?.isState === true
 
@@ -50,7 +57,15 @@ export function eventsOnMap(map: Map) {
         names.map(({ id }) => id).filter((id) => events.length === 1 || isState(id)),
       ),
     )
-    setData(POINTS_SOURCE, () => iconFeatures(level.icons, titles, (icon) => iconImage(map, icon)))
+    setData(POINTS_SOURCE, () =>
+      iconFeatures(
+        level.icons,
+        titles,
+        (icon) => iconImage(map, icon),
+        (count) => moreImage(map, moreText(count)),
+      ),
+    )
+    for (const listener of listeners) listener()
   }
   map.on('zoom', showLevel)
   map.on('remove', () => lastRequest++)
@@ -74,7 +89,7 @@ export function eventsOnMap(map: Map) {
   const draw = (
     summaries: EventSummary[],
     period: Period | undefined,
-    options: MergeOptions,
+    options: ShowOptions,
   ) => {
     const shown = mapEvents(summaries, period)
     events = new globalThis.Map(shown.map((event) => [event.id, event]))
@@ -85,7 +100,8 @@ export function eventsOnMap(map: Map) {
         return area ? [[event.id, area]] : []
       }),
     )
-    levels = mergeEvents(shown, options)
+    moreText = options.moreText
+    levels = mergeEvents(shown, { ...options, moreWidth: widthOf(moreText(shown.length)) })
     shownLevel = -1
     highlight(undefined)
     setData(AREAS_SOURCE, () => areaFeatures(summaries, period))
@@ -93,9 +109,12 @@ export function eventsOnMap(map: Map) {
   }
 
   return {
-    async show(summaries: EventSummary[], period: Period | undefined, options: MergeOptions) {
+    async show(summaries: EventSummary[], period: Period | undefined, options: ShowOptions) {
       const request = ++lastRequest
-      const { isLate, loaded } = await loadNamesFont(summaries.map(({ title }) => title))
+      const { isLate, loaded } = await loadNamesFont([
+        ...summaries.map(({ title }) => title),
+        options.moreText(0),
+      ])
       if (request === lastRequest) draw(summaries, period, options)
       if (!isLate) return
       await loaded
@@ -106,6 +125,19 @@ export function eventsOnMap(map: Map) {
     hasName: (id: string) => named.has(id),
 
     highlight,
+
+    /** Where the merged icon of exactly these events stands, while the map has it. */
+    placeOf: (ids: string[]) =>
+      levels[shownLevel]?.icons.find(
+        ({ events }) =>
+          events.length === ids.length && events.every(({ id }, index) => id === ids[index]),
+      )?.point,
+
+    /** Calls a listener when the map gets other icons. Returns a function that ends it. */
+    onChange(listener: () => void) {
+      listeners.add(listener)
+      return () => void listeners.delete(listener)
+    },
 
     /** Whether zooming in on a merged icon is of use. */
     canSeparate: (ids: string[]) => !areInOnePlace(pointsOf(ids)),

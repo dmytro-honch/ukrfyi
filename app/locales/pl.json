@@ -14,5 +14,17 @@
   "sources": "Źródła",
   "imageAuthor": "Autor: {{value}}",
   "imageSource": "Źródło: {{value}}",
-  "imageLicense": "Licencja: {{value}}"
+  "imageLicense": "Licencja: {{value}}",
+  "eventsInOnePlace_one": "{{count}} wydarzenie w jednym miejscu",
+  "eventsInOnePlace_few": "{{count}} wydarzenia w jednym miejscu",
+  "eventsInOnePlace_many": "{{count}} wydarzeń w jednym miejscu",
+  "eventsInOnePlace_other": "{{count}} wydarzenia w jednym miejscu",
+  "events_one": "{{count}} wydarzenie",
+  "events_few": "{{count}} wydarzenia",
+  "events_many": "{{count}} wydarzeń",
+  "events_other": "{{count}} wydarzenia",
+  "showMore": "pokaż jeszcze {{number}}",
+  "closeList": "Zamknij listę",
+  "ongoing": "{{from}} – obecnie",
+  "approximate": "ok. {{date}}"
 }

@@ -13,11 +13,16 @@ export interface View {
   date?: string
   /** The selected event, as the address spells it. It can be an unknown one. */
   eventId?: string
+  /** The events in the list that the visitor keeps open. The address does not have them. */
+  list?: string[]
 }
 
-/** Kept with an address in the browser's history when the visitor picked the event on the site. */
+/** Kept with an address in the browser's history. */
 interface HistoryState {
-  picked: true
+  /** The visitor picked the event on the site. */
+  picked?: true
+  /** The entry is only there for the Back button to close the list of events. */
+  list?: true
 }
 
 const EVENTS_PATH = 'events'
@@ -60,7 +65,9 @@ function show(next: View) {
 }
 
 const currentUrl = () => new URL(window.location.href)
-const wasPicked = () => (window.history.state as HistoryState | null)?.picked === true
+const historyState = () => window.history.state as HistoryState | null
+const wasPicked = () => historyState()?.picked === true
+const isListEntry = () => historyState()?.list === true
 
 /** Writes the view to the current entry of the history, which keeps its state. */
 function writeUrl() {
@@ -77,10 +84,14 @@ export function openView(): View {
   writeUrl()
   window.addEventListener('popstate', () => {
     const next = parseView(currentUrl())
+    // The Forward button cannot open the list again.
+    if (isListEntry()) window.history.back()
     // Closing an article keeps the date, also with the Back button.
     show(next.eventId ? next : { ...next, date: view.date ?? next.date })
     writeUrl()
   })
+  // The page was loaded again while the list was open.
+  if (isListEntry()) window.history.back()
   return view
 }
 
@@ -95,10 +106,11 @@ export const useView = () =>
 
 /** Selects an event. The Back button then closes its article. */
 export function pickEvent(event: Pick<EventSummary, 'id' | 'start' | 'end'>) {
-  const next = withEvent(view, event)
+  const next = { ...withEvent(view, event), list: undefined }
   const url = viewUrl(next, currentUrl())
   const state: HistoryState = { picked: true }
-  if (view.eventId && wasPicked()) window.history.replaceState(state, '', url)
+  // Back from the article returns to the map, not to the list.
+  if (isListEntry() || (view.eventId && wasPicked())) window.history.replaceState(state, '', url)
   else window.history.pushState(state, '', url)
   show(next)
 }
@@ -106,10 +118,31 @@ export function pickEvent(event: Pick<EventSummary, 'id' | 'start' | 'end'>) {
 /** Clears the selection and keeps the date. The Back button does not bring the event back. */
 export function clearEvent() {
   if (!view.eventId) return
+  if (isListEntry()) {
+    // The entry of the event is the one before.
+    window.addEventListener('popstate', clearEvent, { once: true })
+    closeList()
+    return
+  }
   show({ ...view, eventId: undefined, date: view.date ?? DEFAULT_DATE })
   // The address before the event is the previous one in the history; `popstate` gives it the date.
   if (wasPicked()) window.history.back()
   else writeUrl()
+}
+
+/** Keeps the list of some events open. With `backCloses` the browser's Back button closes it. */
+export function openList(ids: string[], backCloses: boolean) {
+  if (backCloses && !isListEntry()) {
+    const state: HistoryState = { ...historyState(), list: true }
+    window.history.pushState(state, '')
+  }
+  show({ ...view, list: ids })
+}
+
+export function closeList() {
+  if (!view.list) return
+  show({ ...view, list: undefined })
+  if (isListEntry()) window.history.back()
 }
 
 export function setDate(date: string) {
