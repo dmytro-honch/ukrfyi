@@ -1,7 +1,7 @@
 ---
 title: "Visitors open events that share one place"
 ticket: 5
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "8c29f0b79295138396151e52cfafc207e44571db"
@@ -9,7 +9,7 @@ baseline_revision: "8c29f0b79295138396151e52cfafc207e44571db"
 
 # Visitors open events that share one place: result
 
-The story works locally. The check on `https://ukr.fyi` is `NOT VERIFIED`: it needs the merge. No real phone was used.
+The story works locally, and the maintainer approved it on 2026-12-31, before the merge. The check on `https://ukr.fyi` is `NOT VERIFIED`: it needs the merge. No real phone was used.
 
 ## Verification & AC Proof
 
