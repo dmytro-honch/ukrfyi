@@ -1,0 +1,34 @@
+{
+  "id": "test-place-second",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "1731"
+  },
+  "end": {
+    "date": "1731"
+  },
+  "title": {
+    "uk": "Тестова подія: та сама точка",
+    "en": "Test event: the same point",
+    "pl": "Wydarzenie testowe: ten sam punkt"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки списку подій.",
+    "en": "A made-up event for testing the list of events.",
+    "pl": "Zmyślone wydarzenie do testowania listy wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1731",
+      "point": [
+        30.04,
+        49.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

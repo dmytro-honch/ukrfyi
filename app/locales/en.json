@@ -14,5 +14,13 @@
   "sources": "Sources",
   "imageAuthor": "Author: {{value}}",
   "imageSource": "Source: {{value}}",
-  "imageLicense": "License: {{value}}"
+  "imageLicense": "License: {{value}}",
+  "eventsInOnePlace_one": "{{count}} event in one place",
+  "eventsInOnePlace_other": "{{count}} events in one place",
+  "events_one": "{{count}} event",
+  "events_other": "{{count}} events",
+  "showMore": "show {{number}} more",
+  "closeList": "Close the list",
+  "ongoing": "{{from}} – present",
+  "approximate": "c. {{date}}"
 }

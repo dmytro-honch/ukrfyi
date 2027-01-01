@@ -67,6 +67,8 @@ export interface MapIcon {
   /** The types that a merged icon shows. */
   types: EventType[]
   names: ShownName[]
+  /** How far under the point "show N more" stands. Only an icon with more events than names can have it. */
+  moreDistance?: number
 }
 
 export interface Level {
@@ -79,6 +81,8 @@ export interface MergeOptions {
   selectedId?: string
   /** How many types a merged icon shows. */
   maxTypes: number
+  /** The width of "show N more". */
+  moreWidth: number
 }
 
 interface Group {
@@ -95,9 +99,17 @@ interface Box {
   bottom: number
 }
 
-interface PlacedName extends Box {
+interface GroupBox extends Box {
   group: Group
+}
+
+interface PlacedName extends GroupBox {
   name: ShownName
+}
+
+/** The place of "show N more" under a merged icon. */
+interface PlacedMore extends GroupBox {
+  distance: number
 }
 
 const rank = ({ isState, isMapOnly }: MapEvent) => (isMapOnly ? 1 : isState ? 0 : 2)
@@ -189,14 +201,18 @@ function joinOverlappingIcons(groups: Group[], scale: number, maxTypes: number):
 /** Places the names of one zoom level. */
 class Names {
   readonly placed: PlacedName[] = []
+  readonly more = new Map<Group, PlacedMore>()
   private readonly scale: number
   private readonly maxTypes: number
+  private readonly moreWidth: number
   private readonly selected: Group | undefined
-  private readonly icons: (Box & { group: Group })[]
+  private readonly icons: GroupBox[]
 
-  constructor(groups: Group[], selected: Group | undefined, scale: number, maxTypes: number) {
+  constructor(groups: Group[], selected: Group | undefined, scale: number, options: MergeOptions) {
+    const { maxTypes, moreWidth } = options
     this.scale = scale
     this.maxTypes = maxTypes
+    this.moreWidth = moreWidth
     this.selected = selected
     this.icons = (selected ? [...groups, selected] : groups).map((group) => {
       const { radius, straight } = sizeOf(group, maxTypes)
@@ -224,7 +240,7 @@ class Names {
     }
   }
 
-  private inTheWay = (box: PlacedName) =>
+  private inTheWay = (box: GroupBox) =>
     this.placed.filter((other) => other.group !== box.group && overlap(box, other, NAME_SPACE))
 
   /**
@@ -237,8 +253,7 @@ class Names {
     const boxes = SIDES.map((side) => this.box(group, event!, side, distance))
     const free = boxes.filter((box) => this.inTheWay(box).length === 0)
     const best =
-      free.find((box) => !this.icons.some((icon) => icon.group !== group && overlap(box, icon))) ??
-      free[0]
+      free.find((box) => !this.coversIcon(box) && !this.coversMore(box)) ?? free[0]
     if (best) {
       this.placed.push(best)
       return undefined
@@ -246,22 +261,64 @@ class Names {
     return this.blocking(boxes)
   }
 
-  /** Places the names of some of the first events of a merged icon under it, one below another. */
-  placeUnder(group: Group, which: (event: MapEvent) => boolean): Group | undefined {
-    for (const event of group.events.slice(0, MAX_NAMES).filter(which)) {
-      const above = this.placed.filter((name) => name.group === group)
-      const distance = above.reduce(
+  private coversIcon = (box: GroupBox) =>
+    this.icons.some((icon) => icon.group !== box.group && overlap(box, icon))
+
+  private coversMore = (box: GroupBox) =>
+    [...this.more.values()].some((more) => more.group !== box.group && overlap(box, more))
+
+  /** The distance from a merged icon to the free place under its names. */
+  private under = (group: Group) =>
+    this.placed
+      .filter((name) => name.group === group)
+      .reduce(
         (sum, { name }) => sum + name.lines.length * NAME_LINE_HEIGHT,
         ICON.size / 2 + NAME_GAP,
       )
-      const box = this.box(group, event, 'below', distance)
-      if (this.inTheWay(box).length === 0) this.placed.push(box)
-      else if (event.isState) {
-        const blocking = this.blocking([box])
-        if (blocking) return blocking
-      }
+
+  private moreUnder(group: Group): PlacedMore {
+    const distance = this.under(group)
+    const [x, top] = [group.x * this.scale, group.y * this.scale + distance]
+    return {
+      group,
+      distance,
+      left: x - this.moreWidth / 2,
+      right: x + this.moreWidth / 2,
+      top,
+      bottom: top + NAME_LINE_HEIGHT,
     }
+  }
+
+  /**
+   * Places the names of the states among the first events of a merged icon under it, one below another,
+   * and "show N more" below them.
+   */
+  placeStates(group: Group): Group | undefined {
+    for (const event of group.events.slice(0, MAX_NAMES).filter(isState)) {
+      const box = this.box(group, event, 'below', this.under(group))
+      if (this.inTheWay(box).length === 0) {
+        this.placed.push(box)
+        continue
+      }
+      const blocking = this.blocking([box])
+      if (blocking) return blocking
+    }
+    if (group.events.length > MAX_NAMES) this.more.set(group, this.moreUnder(group))
     return undefined
+  }
+
+  /** Adds the names of ordinary events that have room, also for "show N more" below them. */
+  placeOthers(group: Group) {
+    for (const event of group.events.slice(0, MAX_NAMES).filter((event) => !event.isState)) {
+      const box = this.box(group, event, 'below', this.under(group))
+      if (this.inTheWay(box).length > 0 || this.coversMore(box)) continue
+      this.placed.push(box)
+      if (!this.more.has(group)) continue
+      const more = this.moreUnder(group)
+      if (this.inTheWay(more).length > 0 || this.coversMore(more) || this.coversIcon(more)) {
+        this.placed.pop()
+      } else this.more.set(group, more)
+    }
   }
 
   /** The selected event never merges, so a name that only it leaves no place for stays hidden. */
@@ -275,10 +332,10 @@ class Names {
 }
 
 /** Joins groups until neither icons nor names of states overlap, and places the names. */
-function settle(start: Group[], selected: Group | undefined, scale: number, maxTypes: number) {
+function settle(start: Group[], selected: Group | undefined, scale: number, options: MergeOptions) {
   let groups = start
   for (;;) {
-    const joined = joinOverlappingIcons(groups, scale, maxTypes)
+    const joined = joinOverlappingIcons(groups, scale, options.maxTypes)
     if (joined !== groups) {
       groups = joined
       continue
@@ -287,15 +344,15 @@ function settle(start: Group[], selected: Group | undefined, scale: number, maxT
     groups = groups.toSorted((a, b) => inOrder(a.events[0]!, b.events[0]!))
     const merged = groups.filter(({ events }) => events.length > 1)
     const singleStates = groups.filter(({ events }) => events.length === 1 && events[0]!.isState)
-    const names = new Names(groups, selected, scale, maxTypes)
+    const names = new Names(groups, selected, scale, options)
     // Names under merged icons cannot move, so they take their places before the others.
     const pair = firstPair([
-      ...merged.map((group) => () => [group, names.placeUnder(group, isState)] as const),
+      ...merged.map((group) => () => [group, names.placeStates(group)] as const),
       ...singleStates.map((group) => () => [group, names.placeBeside(group)] as const),
     ])
     if (!pair) {
-      for (const group of merged) names.placeUnder(group, (event) => !event.isState)
-      return { groups, names: names.placed }
+      for (const group of merged) names.placeOthers(group)
+      return { groups, names: names.placed, more: names.more }
     }
     groups = [
       ...groups.filter((group) => !pair.includes(group)),
@@ -316,7 +373,8 @@ function firstPair(steps: (() => readonly [Group, Group | undefined])[]): Group[
 }
 
 /** The icons for every quarter of a zoom level, from the farthest zoom to the closest. */
-export function mergeEvents(events: MapEvent[], { selectedId, maxTypes }: MergeOptions): Level[] {
+export function mergeEvents(events: MapEvent[], options: MergeOptions): Level[] {
+  const { selectedId, maxTypes } = options
   const selectedEvent = events.find(({ id }) => id === selectedId)
   const selected = selectedEvent && groupOf([selectedEvent])
   let groups = events.filter((event) => event !== selectedEvent).map((event) => groupOf([event]))
@@ -325,7 +383,7 @@ export function mergeEvents(events: MapEvent[], { selectedId, maxTypes }: MergeO
   for (let index = (MAX_ZOOM - MIN_ZOOM) * LEVELS_IN_ZOOM; index >= 0; index--) {
     const zoom = MIN_ZOOM + index / LEVELS_IN_ZOOM
     // Each level starts from the closer one, so zooming in only separates events.
-    const settled = settle(groups, selected, WORLD * 2 ** zoom, maxTypes)
+    const settled = settle(groups, selected, WORLD * 2 ** zoom, options)
     groups = settled.groups
     const icons = (selected ? [...groups, selected] : groups).map(
       (group): MapIcon => ({
@@ -333,6 +391,7 @@ export function mergeEvents(events: MapEvent[], { selectedId, maxTypes }: MergeO
         point: group.events.length === 1 ? group.events[0]!.point : fromWorld(group),
         types: typesOf(group, maxTypes),
         names: settled.names.filter((name) => name.group === group).map(({ name }) => name),
+        moreDistance: settled.more.get(group)?.distance,
       }),
     )
     levels.unshift({ zoom, icons })

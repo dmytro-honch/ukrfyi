@@ -14,5 +14,17 @@
   "sources": "Джерела",
   "imageAuthor": "Автор: {{value}}",
   "imageSource": "Джерело: {{value}}",
-  "imageLicense": "Ліцензія: {{value}}"
+  "imageLicense": "Ліцензія: {{value}}",
+  "eventsInOnePlace_one": "{{count}} подія в одному місці",
+  "eventsInOnePlace_few": "{{count}} події в одному місці",
+  "eventsInOnePlace_many": "{{count}} подій в одному місці",
+  "eventsInOnePlace_other": "{{count}} події в одному місці",
+  "events_one": "{{count}} подія",
+  "events_few": "{{count}} події",
+  "events_many": "{{count}} подій",
+  "events_other": "{{count}} події",
+  "showMore": "показати ще {{number}}",
+  "closeList": "Закрити список",
+  "ongoing": "{{from}} – дотепер",
+  "approximate": "бл. {{date}}"
 }

@@ -1,0 +1,35 @@
+{
+  "id": "test-place-fourth",
+  "types": [
+    "people"
+  ],
+  "start": {
+    "date": "1733",
+    "approximate": true
+  },
+  "end": {
+    "date": "1738"
+  },
+  "title": {
+    "uk": "Тестова подія: приблизний початок",
+    "en": "Test event: approximate start",
+    "pl": "Wydarzenie testowe: przybliżony początek"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки списку подій.",
+    "en": "A made-up event for testing the list of events.",
+    "pl": "Zmyślone wydarzenie do testowania listy wydarzeń."
+  },
+  "shapes": [
+    {
+      "from": "1733",
+      "point": [
+        30.01,
+        49.53
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

@@ -36,6 +36,18 @@ export const merged = (page: Page) =>
       .sort((a, b) => (a.ids[0]! < b.ids[0]! ? -1 : 1)),
   )
 
+/** The rendered "show N more" texts, with the events of their icons and the distance under them. */
+export const showMore = (page: Page) =>
+  page.evaluate(() =>
+    window
+      .map!.queryRenderedFeatures({ layers: ['show-more'] })
+      .map(({ properties: { moreOf, text, down } }) => ({
+        ids: (moreOf as string).split(' '),
+        text: text as string,
+        down: down as number,
+      })),
+  )
+
 /** The IDs of the events on the screen, alone or merged. */
 export const eventIds = async (page: Page) =>
   [...Object.keys(await points(page)), ...(await merged(page)).flatMap(({ ids }) => ids)].sort()

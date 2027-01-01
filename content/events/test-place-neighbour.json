@@ -1,0 +1,58 @@
+{
+  "id": "test-place-neighbour",
+  "types": [
+    "context"
+  ],
+  "start": {
+    "date": "1730"
+  },
+  "end": {
+    "date": "1739"
+  },
+  "title": {
+    "uk": "Тестова подія: другий сусід",
+    "en": "Test event: second neighbour",
+    "pl": "Wydarzenie testowe: drugi sąsiad"
+  },
+  "areaColor": "violet",
+  "shapes": [
+    {
+      "from": "1730",
+      "point": [
+        30.02,
+        49.51
+      ],
+      "area": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.4,
+              49
+            ],
+            [
+              32.8,
+              49
+            ],
+            [
+              32.8,
+              50
+            ],
+            [
+              31.4,
+              50
+            ],
+            [
+              31.4,
+              49
+            ]
+          ]
+        ]
+      },
+      "softness": 1
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

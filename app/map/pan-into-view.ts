@@ -6,21 +6,21 @@ const MARGIN = 16
 const clamp = (value: number, max: number) => Math.min(Math.max(value, MARGIN), max - MARGIN)
 
 /**
- * Moves the map just enough to show a point that is outside the screen, or under the article or the
- * "Unselect" button. A point that is already visible stays where it is.
+ * Moves the map just enough to show a point that is outside the screen, or under a panel (the article
+ * or the list of events) or an element beside it (the "Unselect" button or the credits). A point that is already visible stays where it is.
  */
 export function panIntoView(
   map: Map,
   place: [number, number],
   panel: HTMLElement | null,
-  unselect: HTMLElement | null,
+  beside: HTMLElement | null,
 ) {
   const frame = map.getContainer().getBoundingClientRect()
   const start = map.project(place)
   let x = clamp(start.x, frame.width)
   let y = clamp(start.y, frame.height)
 
-  for (const element of [panel, unselect]) {
+  for (const element of [panel, beside]) {
     if (!element) continue
     const box = element.getBoundingClientRect()
     const [left, right, top, bottom] = [

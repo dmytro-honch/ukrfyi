@@ -12,6 +12,7 @@ export const AREAS_SOURCE = 'event-areas'
 export const HIGHLIGHT_SOURCE = 'event-highlight'
 export const POINTS_LAYER = 'event-points'
 export const MERGED_LAYER = 'merged-events'
+export const MORE_LAYER = 'show-more'
 export const AREAS_LAYER = 'event-areas'
 
 export const UKRAINE_BOUNDS: [number, number, number, number] = [22.1, 44.3, 40.3, 52.4]
@@ -203,6 +204,17 @@ export function mapStyle(language: Language): StyleSpecification {
           'text-color': COLORS.stateName,
           'text-halo-color': COLORS.stateNameHalo,
           'text-halo-width': 1.5,
+        },
+      },
+      {
+        id: MORE_LAYER,
+        type: 'symbol',
+        source: POINTS_SOURCE,
+        filter: ['has', 'moreOf'],
+        layout: {
+          'icon-image': ['get', 'image'],
+          'icon-offset': ['array', 'number', 2, ['get', 'offset']],
+          'icon-allow-overlap': true,
         },
       },
       ...[

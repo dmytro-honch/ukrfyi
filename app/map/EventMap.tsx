@@ -1,16 +1,21 @@
 import { Map, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react'
+import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import type { Period } from '../../shared/dates.ts'
 import type { EventSummary } from '../../shared/event.ts'
 import type { Language } from '../../shared/languages.ts'
 import { shapeAt } from '../../shared/events-at.ts'
+import { EventList } from '../list/EventList.tsx'
+import { hoverList } from '../list/hover-list.ts'
+import { ListPopup } from '../list/ListPopup.tsx'
 import { usePhone } from '../usePhone.ts'
-import { targetAt } from './event-at.ts'
+import { closeList, openList } from '../view.ts'
+import { targetAt, type Target } from './event-at.ts'
 import { eventsOnMap, type EventsOnMap } from './events-on-map.ts'
 import { followMouse } from './hover.ts'
-import { MAX_ZOOM, MIN_ZOOM } from './merge-events.ts'
+import { areInOnePlace, MAX_ZOOM, MIN_ZOOM } from './merge-events.ts'
 import { panIntoView } from './pan-into-view.ts'
 import { mapStyle, UKRAINE_BOUNDS } from './style.ts'
 
@@ -23,6 +28,8 @@ interface Props {
   period?: Period
   selectedId?: string
   articleReady: boolean
+  /** The events in the list that the visitor keeps open. */
+  list?: string[]
   /** A visitor clicked an event that has an article. */
   onPick: (id: string) => void
   /** What covers the map while an event is selected. */
@@ -31,17 +38,46 @@ interface Props {
 }
 
 export function EventMap(props: Props) {
-  const { language, events, period, selectedId, articleReady, onPick, panel, unselect } = props
+  const { language, events, period, selectedId, articleReady, list, onPick, panel, unselect } =
+    props
   const { t } = useTranslation()
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<Map>(null)
   const drawn = useRef<EventsOnMap>(null)
   const isPhone = usePhone()
-  const pick = useEffectEvent(onPick)
+
+  // The list that the mouse holds open gives way to the one that the visitor keeps open.
+  const [hovered, setHovered] = useState<string[]>()
+  const [mouse] = useState(() => hoverList(setHovered))
+  const listed = list ?? hovered
+  const listPanel = useRef<HTMLElement>(null)
+  const dismissList = () => {
+    mouse.dismiss()
+    closeList()
+  }
+
   const covered = useEffectEvent(() => ({
     right: isPhone ? 0 : (panel.current?.offsetWidth ?? 0),
     bottom: isPhone ? (panel.current?.offsetHeight ?? 0) : 0,
   }))
+
+  const press = useEffectEvent((target: Target | undefined) => {
+    if (!target || !('ids' in target)) {
+      if (target && !target.isMapOnly) onPick(target.id)
+      dismissList()
+      return
+    }
+    const { kind, ids } = target
+    const { canSeparate, separate } = drawn.current!
+    const isOpen = list?.join() === ids.join()
+    if (kind === 'more' || (!isOpen && !canSeparate(ids))) {
+      openList(ids, isPhone)
+      return
+    }
+    // The article that the list hid on a phone has to be there again to be measured.
+    flushSync(dismissList)
+    separate(ids, covered())
+  })
 
   useEffect(() => {
     const created = new Map({
@@ -66,23 +102,22 @@ export function EventMap(props: Props) {
     created.touchZoomRotate.disableRotation()
     created.keyboard.disableRotation()
     const eventsLayer = eventsOnMap(created)
-    followMouse(created, eventsLayer)
+    followMouse(created, eventsLayer, mouse.overIcon)
     created.on('click', ({ point, originalEvent }) => {
       // The second click of a double click only zooms.
       if (originalEvent.detail > 1) return
-      const target = targetAt(created, point)
-      if (target?.kind === 'merged') eventsLayer.separate(target.ids, covered())
-      else if (target && !target.isMapOnly) pick(target.id)
+      press(targetAt(created, point))
     })
     map.current = created
     drawn.current = eventsLayer
     window.map = created
     return () => created.remove()
-  }, [language, t])
+  }, [language, t, mouse])
 
   useEffect(() => {
     const maxTypes = isPhone ? 2 : 3
-    drawn.current!.show(events, period, { selectedId, maxTypes }).catch(console.error)
+    const moreText = (number: number) => t('showMore', { number })
+    drawn.current!.show(events, period, { selectedId, maxTypes, moreText }).catch(console.error)
   }, [events, period, selectedId, isPhone, language, t])
 
   const selected = events.find(({ id }) => id === selectedId)
@@ -93,5 +128,116 @@ export function EventMap(props: Props) {
     // The article gets its height when it is ready, and can cover the point only then.
   }, [selectedId, longitude, latitude, articleReady, panel, unselect])
 
-  return <div className="map" ref={container} />
+  useEffect(() => {
+    if (!listed) return
+    const layer = drawn.current!
+    const closeWithoutIcon = () => {
+      if (layer.placeOf(listed)) return
+      mouse.hide()
+      closeList()
+    }
+    closeWithoutIcon()
+    return layer.onChange(closeWithoutIcon)
+  }, [listed, mouse])
+
+  const isListed = listed !== undefined
+  useEffect(() => {
+    // The browser does not tell that the mouse left a list that is gone.
+    if (!isListed) mouse.overList(false)
+  }, [isListed, mouse])
+
+  const closeOnEscape = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key !== 'Escape') return
+    // One press closes the list and leaves the article open.
+    event.stopPropagation()
+    dismissList()
+  })
+  useEffect(() => {
+    if (!isListed) return
+    window.addEventListener('keydown', closeOnEscape, { capture: true })
+    return () => window.removeEventListener('keydown', closeOnEscape, { capture: true })
+  }, [isListed])
+
+  const isKept = list !== undefined
+  const closeOutside = useEffectEvent(({ target }: MouseEvent) => {
+    // The map tells a click from a drag, so it closes the list itself.
+    const isInside = [listPanel.current, map.current!.getCanvasContainer()].some((element) =>
+      element?.contains(target as Node),
+    )
+    if (!isInside) dismissList()
+  })
+  useEffect(() => {
+    if (!isKept) return
+    window.addEventListener('click', closeOutside)
+    return () => window.removeEventListener('click', closeOutside)
+  }, [isKept])
+
+  // The list has another place at phone width, and only there an entry in the browser's history.
+  useEffect(
+    () => () => {
+      mouse.hide()
+      closeList()
+    },
+    [isPhone, mouse],
+  )
+
+  useEffect(() => {
+    if (!isPhone || !listed) return
+    const { style } = container.current!
+    const bottomPanel = listPanel.current!
+    const makeRoom = () => {
+      // The credits stay visible above the list.
+      style.setProperty('--list-height', `${bottomPanel.offsetHeight}px`)
+      const place = drawn.current!.placeOf(listed)
+      const credits = container.current!.querySelector<HTMLElement>('.maplibregl-ctrl-attrib')
+      if (list && place) panIntoView(map.current!, place, bottomPanel, credits)
+    }
+    // The height of the list also changes when the phone turns.
+    const observer = new ResizeObserver(makeRoom)
+    observer.observe(bottomPanel)
+    return () => {
+      observer.disconnect()
+      style.removeProperty('--list-height')
+    }
+  }, [isPhone, listed, list])
+
+  const rows = listed?.flatMap((id) => events.find((event) => event.id === id) ?? []) ?? []
+  const points = rows.flatMap((event) => {
+    const shape = period && shapeAt(event, period)
+    return shape ? [shape.point] : []
+  })
+  const eventList = listed && (
+    <EventList
+      events={rows}
+      language={language}
+      isOnePlace={areInOnePlace(points)}
+      isPhone={isPhone}
+      onPick={(id) => {
+        mouse.dismiss()
+        onPick(id)
+      }}
+      onClose={list && dismissList}
+      onMouse={mouse.overList}
+      listRef={listPanel}
+    />
+  )
+
+  return (
+    <>
+      <div className="map" ref={container} />
+      {isPhone || !listed ? (
+        eventList
+      ) : (
+        <ListPopup
+          key={listed.join()}
+          map={map.current!}
+          layer={drawn.current!}
+          ids={listed}
+          covered={() => covered().right}
+        >
+          {eventList}
+        </ListPopup>
+      )}
+    </>
+  )
 }
