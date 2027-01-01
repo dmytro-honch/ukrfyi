@@ -35,7 +35,7 @@ Visitors understand Ukrainian history in its chronological context. The success 
 - **INV-1 — Reviewed content:** The product shall publish content only from the `main` branch, through pull requests that the maintainer approves.
 - **INV-2 — No exposed secrets:** The frontend and the repository shall not contain tokens or secrets.
 - **INV-3 — Verified authors:** IF a submission does not come from a verified author, THEN the intake service shall reject it.
-- **INV-4 — Addressable view:** The app shall keep the language, the period, the filters, the selected date and the selected event in the URL.
+- **INV-4 — Addressable view:** The app shall keep the language, the selected date, which sets the era, the filters and the selected event in the URL.
 - **INV-5 — Translatable interface:** The app shall take every interface string from translation resources.
 - **INV-6 — Translated before publishing:** IF a content item lacks a translation in a supported language, THEN the maintainer shall keep the item out of `main`.
 

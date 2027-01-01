@@ -2,10 +2,10 @@
 title: "Chronological Map of Ukraine"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.0.0
+version: 1.1.0
 status: final
 created: "2026-12-29"
-updated: "2026-12-29"
+updated: "2026-12-31"
 sources:
   - ../../../AGENTS.md
   - ../initiative-chrono-map.md
@@ -42,7 +42,7 @@ There is no application code. The repository holds the design snapshot, the icon
 |---|---|
 | One rule decides which events overlap the selected date and step | E01, E02, E03 |
 | Filters apply equally to the list and the map | E01, E03 |
-| Era, date, filters and event live in the URL | E01, E02, E03, E04 |
+| Date (which sets the era), filters and event live in the URL | E01, E02, E03, E04 |
 | The form reads and writes the same event JSON the map shows | E01, E05 |
 | Content needs three languages before `main` | E04, E05 |
 
@@ -151,7 +151,7 @@ Arrows point from a part to what it uses, except the one marked "writes". `share
 
 - **Binds:** E01, E02, E03, E04
 - **Prevents:** Each epic keeping its own copy of the view, and event links that show no title in messengers and search engines.
-- **Rule:** Language and event are in the path, for example `/uk/events/<event-id>/`. Era, date and filters are query parameters. The site build writes a small HTML page for each event in each language, with the event's title and description for link previews; every such page starts the same app. Components read the view from one shared module and change it only through that module.
+- **Rule:** Language and event are in the path, for example `/uk/events/<event-id>/`. Date and filters are query parameters. The era has no parameter: the selected date sets it, and a date on the border of two eras belongs to the later one. The site build writes a small HTML page for each event in each language, with the event's title and description for link previews; every such page starts the same app. Components read the view from one shared module and change it only through that module.
 - **Why:** GitHub Pages serves only files that exist, and link previews read the HTML without running the app.
 
 ### AD-13 — The form is a page of this site
@@ -174,7 +174,7 @@ Arrows point from a part to what it uses, except the one marked "writes". `share
 | Dates | Text: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, with a leading minus for BCE. The year has at least four digits: `-0750` is 750 BCE, `-10000` is 10000 BCE. There is no year 0. A date without a day or month means the whole month or year. Only `shared` parses, compares, steps and formats dates. |
 | Calendar | New style (Gregorian). Dates before 15 October 1582, when the Gregorian calendar did not exist, stay as the sources give them. |
 | Overlap | An event is on the map when its span overlaps the period from the selected date up to, but not including, the next step. One function in `shared` decides this. |
-| Eras | One list in `shared` holds each era's from date, to date and step. |
+| Eras | One list in `shared` holds each era's from date, to date and step. Steps count from the era's start by the number of the year, so 50 BCE is followed by 50 CE. A selected date is always a step: any other date becomes the step that contains it. |
 | Event ID | A permanent lowercase Latin slug. It is the file name and the URL value, and it does not change when the title does. |
 | Coordinates | GeoJSON order: longitude, latitude. |
 | Languages | Codes `uk`, `en`, `pl`. Interface text lives in translation resources, content text in the event file. |
@@ -250,7 +250,6 @@ erDiagram
 |---|---|---|
 | Exact fields of the event file, including approximate and open-ended dates | E01 | E01 is designed |
 | Which language and date open when the link names none, the preview image, and what a link with invalid values shows | E04 | E04 is designed |
-| How steps land on round years, including across 1 BCE and 1 CE | E02 | E02 is designed |
 | Drawing tool for areas in the form | E05 | E05 is designed |
 | Editing an event that already has an open pull request | E05 | E05 is designed |
 | How an approved image becomes public, and image size limits | E05 | E05 is designed |

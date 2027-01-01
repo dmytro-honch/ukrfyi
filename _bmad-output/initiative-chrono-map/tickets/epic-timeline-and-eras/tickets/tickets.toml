@@ -1,0 +1,31 @@
+# Table order is build order. Both stories touch the same bottom bar, so they form one lane.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Visitors choose an era and move through time"
+description = "A visitor chooses an era at the top and moves the date with two buttons at the bottom, and the map follows, also at phone width. Clearly fake test events fill every era."
+verify = "On ukr.fyi, each of the six eras opens from the selector, the buttons move the date by its step and different test events show; with an event selected they stop at its ends and say why."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08", "E02-REQ-09", "E02-REQ-10", "E02-REQ-11", "E02-REQ-12", "E02-REQ-13", "E02-REQ-14", "E02-REQ-15", "E02-REQ-16", "E02-REQ-17", "E02-REQ-18"]
+invariants = ["INV-4", "INV-5"]
+context = ["_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md", "_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md", "design/figma/README.md", "design/figma/tokens/view.css", "design/icons/README.md", "design/mobile/README.md", "design/mobile/index.html"]
+references = ["architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-8, AD-9, AD-12)", "architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md (AD-18), section Component and state flows", "design — design/figma/README.md", "design — design/mobile/README.md"]
+after = ["epic-map-with-events"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Visitors see where they are in time"
+description = "A timeline at the bottom shows the whole era, the selected date and the span of the selected event in its colour, also at phone width."
+verify = "On ukr.fyi, the timeline of each era shows its from and to dates and the selected date, and opening an event adds its span in the colour of its point, also at phone width."
+covers = ["E02-REQ-19", "E02-REQ-20", "E02-REQ-21", "E02-REQ-22", "E02-REQ-23", "E02-REQ-24", "E02-REQ-25", "E02-REQ-26", "E02-REQ-27", "E02-REQ-28", "E02-REQ-29", "E02-REQ-30"]
+invariants = ["INV-5"]
+context = ["_bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md", "_bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md", "design/figma/README.md", "design/figma/tokens/view.css", "design/icons/README.md", "design/mobile/README.md", "design/mobile/index.html"]
+references = ["architecture — _bmad-output/initiative-chrono-map/arch-spine-chrono-map/arch-spine-chrono-map.md (AD-8, AD-9, AD-12)", "architecture — _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md (AD-18), section Component and state flows", "design — design/figma/README.md", "design — design/mobile/README.md"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

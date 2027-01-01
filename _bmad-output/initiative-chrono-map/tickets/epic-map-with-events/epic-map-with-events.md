@@ -14,7 +14,7 @@ companions:
   - _bmad-output/initiative-chrono-map/tickets/epic-map-with-events/arch-epic-map-with-events/arch-epic-map-with-events.md
 after: []
 refined: true
-status: in-progress
+status: done
 risk: high
 ---
 
@@ -32,7 +32,7 @@ A visitor sees on the map everything happening at the selected date and reads ab
 
 - **INV-1 — Reviewed content:** The product shall publish content only from the `main` branch, through pull requests that the maintainer approves.
 - **INV-2 — No exposed secrets:** The frontend and the repository shall not contain tokens or secrets.
-- **INV-4 — Addressable view:** The app shall keep the language, the period, the filters, the selected date and the selected event in the URL.
+- **INV-4 — Addressable view:** The app shall keep the language, the selected date, which sets the era, the filters and the selected event in the URL.
 - **INV-5 — Translatable interface:** The app shall take every interface string from translation resources.
 - **INV-6 — Translated before publishing:** IF a content item lacks a translation in a supported language, THEN the maintainer shall keep the item out of `main`.
 
@@ -195,3 +195,5 @@ Merging
 - Decision: 2026-12-30 (architect) — merging by the size of names (E01-REQ-64) is cheap: a few milliseconds, once for all zoom levels (AD-19). Only names of states and neighbouring states force merging. If names of ordinary events did too, merging would set off more merging: with 200 made-up events and the whole country in view, one icon took 84 of them instead of 36. That is why E01-REQ-68 leaves such names out when there is no room.
 - Decision: 2026-12-30 (product owner) — the merging story is split in two. Story 4 merges and separates events and gives points icons; story 5 adds the list for events in one place. Each can be checked on its own, and the list has many rules of its own for mouse, touch, phone, `Esc` and Back.
 - Decision: 2026-12-30 — a selected event does not merge with neighbouring states (E01-REQ-69), so its point can always be clicked to clear the selection. A neighbouring state's name that has no room beside it disappears; this is another exception to E01-REQ-16.
+- Decision: 2026-12-31 — E02 changes two rules of this epic. A link date between two steps opens the earlier step (E02-REQ-17). A link to an event with a date at which it does not exist shows a message instead of the article (E02-REQ-18).
+- Decision: 2026-12-31 — the maintainer closed this epic after its retrospective had accepted it.
