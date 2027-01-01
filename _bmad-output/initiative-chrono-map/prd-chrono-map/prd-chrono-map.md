@@ -2,10 +2,10 @@
 title: "Chronological Map of Ukraine"
 template: prd
 label: "Initiative PRD"
-version: 1.10.0
+version: 1.11.0
 status: final
 created: "2026-12-28"
-updated: "2026-12-30"
+updated: "2026-12-31"
 sources:
   - ../../../AGENTS.md
   - ../../../design/figma/README.md
@@ -71,7 +71,7 @@ Never: visitor accounts and comments.
 - **INV-1 — Reviewed content:** The product shall publish content only from the `main` branch, through pull requests that the maintainer approves.
 - **INV-2 — No exposed secrets:** The frontend and the repository shall not contain tokens or secrets.
 - **INV-3 — Verified authors:** IF a submission does not come from a verified author, THEN the intake service shall reject it.
-- **INV-4 — Addressable view:** The app shall keep the language, the period, the filters, the selected date and the selected event in the URL.
+- **INV-4 — Addressable view:** The app shall keep the language, the selected date, which sets the era, the filters and the selected event in the URL.
 - **INV-5 — Translatable interface:** The app shall take every interface string from translation resources.
 - **INV-6 — Translated before publishing:** IF a content item lacks a translation in a supported language, THEN the maintainer shall keep the item out of `main`.
 
@@ -182,7 +182,15 @@ Saved for this epic:
 - The timeline is at the bottom. A selector at the top chooses the era, which changes the timeline's from and to dates and the event list.
 - The timeline only informs, on every device. Only the left and right buttons above it change the date; holding a button keeps moving it.
 - The timeline shows the whole era. It always shows the from and to dates and the selected date, and only as many other dates as fit the screen width.
-- A period filter shows as flags and colour, darker outside the period.
+- Two flags on the timeline mark a period. Without a period filter they stand at the from and to dates of the era. A period filter (E03) moves them to its own dates, and the timeline is darker outside the period.
+- Choosing another era opens its first date, clears the selection and closes the article.
+- At the end of an era the buttons go on to the neighbouring era. A selected event that lasts into that era stays selected.
+- With an event selected, the buttons move only through the dates of that event.
+- A button that cannot move is inactive. Hovering over it or pressing it shows why.
+- Steps count from the start of the era. In the Ancient era they are 750, 650 … 50 BCE, then 50, 150, 250 and 350 CE.
+- A link with a date between two steps opens the earlier step: with a 10-year step, 1655 opens 1650.
+- A link to an event with a date at which the event does not exist opens the map at that date, with a message instead of the article.
+- The URL has no separate era: the selected date sets it.
 - A selected event shows its span on the timeline. Without a selected event, events do not show on the timeline.
 - A crosshair marks the current date.
 - With an event selected, the selected date and its crosshair have the colour of the event's point (see E01).
@@ -205,10 +213,10 @@ Saved for this epic:
 - On a phone the list opens at full width between the top row and the date buttons. The filter button opens the same panel with the filters above the list.
 - On a phone, picking an event closes the list and shows the collapsed article. A list opened while an article is open covers it; closing the list shows the article again.
 - The filter button shows a mark while any filter is active.
-- Changing the era clears the selection and closes the article. So does a filter that hides the selected event.
+- A filter that hides the selected event clears the selection and closes the article, as changing the era does (E02).
 
 ### E04: Direct links and languages
-Owns CAP-4. A link opens the same language, period, filters, date and event for whoever follows it.
+Owns CAP-4. A link opens the same language, era, filters, date and event for whoever follows it.
 Done when: a copied link shows the same view in another browser, in each of the three languages, and a link to an event shows the event's title in its preview.
 Needs: E01, E02, E03.
 
@@ -240,6 +248,8 @@ Settled on 2026-12-29:
 - **OQ-6 Event without a shape:** not allowed; every event has at least one point.
 
 Settled on 2026-12-30: overlapping events merge (E01), points and areas have separate colours (E01, E02, E03, E05), one event can cover several separate areas at one date (E01, E05), and the form shows the map across the event's dates with a small timeline (E05).
+
+Settled on 2026-12-31: the selected date sets the era, so the URL has no separate era (INV-4, E02). The flags of the timeline stand at the ends of the era while no period filter is set (E02, E03). The years of the eras stay as they are. The rules for the date buttons and for dates in links are in E02.
 
 **Risks**
 

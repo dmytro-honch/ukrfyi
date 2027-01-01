@@ -27,9 +27,9 @@ after = [{ epic = 1, needs = "the map and the era files" }, { epic = 2, needs = 
 id = 4
 slug = "epic-direct-links-and-languages"
 title = "Direct links and languages"
-description = "A link opens the same language, period, filters, date and event for whoever follows it."
+description = "A link opens the same language, era, filters, date and event for whoever follows it."
 covers = ["CAP-4"]
-after = [{ epic = 1, needs = "event pages and the URL module" }, { epic = 2, needs = "era and date in the URL" }, { epic = 3, needs = "filters in the URL" }]
+after = [{ epic = 1, needs = "event pages and the URL module" }, { epic = 2, needs = "the selected date in the URL, which sets the era" }, { epic = 3, needs = "filters in the URL" }]
 
 [[epic]]
 id = 5

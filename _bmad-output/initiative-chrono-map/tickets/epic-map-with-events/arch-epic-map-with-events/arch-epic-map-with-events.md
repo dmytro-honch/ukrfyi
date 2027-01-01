@@ -184,7 +184,9 @@ What the visitor sees for a selected date and the step that follows it:
 | Colour of an area | The event's `areaColor`, whatever the filters hide (AD-18) |
 | Overlapping events | One merged icon with their number (AD-19). Areas never merge |
 | Closing the article | Clears the selection and removes the event from the URL |
-| Link to an event without a date | The step that contains the event's start. A date in the link always wins |
+| Link to an event without a date | The step that contains the event's start |
+| Link to an event with a date | The date wins. If the event does not exist at it, the map shows that date with a message and no article (E02) |
+| Link with a date between two steps | The earlier step (E02) |
 | Labels | States and neighbouring states always show their title, unless they are merged. Other events show it on hover, when selected, or under a merged icon where there is room (AD-19) |
 | List of a merged icon | Opens for events within 10 km of each other, or with "show N more". Beside the icon on a wide screen, at the bottom in the place of the article on a phone |
 | Several events under one click | The point nearest the click wins, then the smallest area |
