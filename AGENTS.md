@@ -27,7 +27,8 @@ React and TypeScript, static frontend, data in JSON files, deployed to GitHub Pa
 
 ## Running and verifying
 
-- Node.js 26. `npm ci`, then `npm run dev`; open `/uk/?date=1650`.
+- Node.js 26; an older one breaks the checks and the lock file. If `node -v` is older: `. ~/.nvm/nvm.sh && nvm use`.
+- `npm ci`, then `npm run dev`; open `/uk/?date=1650`.
 - Before a pull request: `npm run check:content`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:browser`.
 - Browser tests build the site from their own events in `tests/browser/events/`. They need Chrome and the network: they load the real base map.
 - A merge into `main` deploys the site. The same checks run first.
