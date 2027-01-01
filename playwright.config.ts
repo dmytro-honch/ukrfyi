@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test'
 
 // The tests build the site from their own events in `tests/browser/events`, so that content can change freely.
 // They load the real base map, so they need the network.
+// Their own port and mode let them run beside `npm run preview` and `npm run build`: Vite refuses a second process in
+// the same mode.
 export default defineConfig({
   testDir: 'tests/browser',
   fullyParallel: true,
@@ -12,15 +14,15 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   forbidOnly: !!process.env.CI,
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: 'http://localhost:4174',
     channel: 'chrome',
     launchOptions: { args: ['--enable-unsafe-swiftshader'] },
     trace: 'retain-on-failure',
   },
   webServer: {
     command:
-      'npm run build -- --outDir dist-test && npm run preview -- --outDir dist-test --port 4173 --strictPort',
+      'npm run build -- --mode browser-tests --outDir dist-test && npm run preview -- --mode browser-tests --outDir dist-test --port 4174 --strictPort',
     env: { EVENTS_DIR: 'tests/browser/events' },
-    url: 'http://localhost:4173/uk/',
+    url: 'http://localhost:4174/uk/',
   },
 })
