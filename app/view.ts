@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { isDate } from '../shared/dates.ts'
-import { eraAt, selectedPeriod, stepOf } from '../shared/eras.ts'
+import { eraAt, selectedPeriod, stepOf, type Era } from '../shared/eras.ts'
 import type { EventSummary } from '../shared/event.ts'
 import { overlaps } from '../shared/events-at.ts'
 import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from '../shared/languages.ts'
@@ -9,7 +9,10 @@ import { DEFAULT_DATE } from './config.ts'
 /** What the visitor is looking at. The URL holds it, and only this module reads or writes it there. */
 export interface View {
   language: Language
-  /** Missing only while a link names an event without a date: the event's start is not known yet. */
+  /**
+   * Always a step of its era.
+   * Missing only while a link names an event without a date: the event's start is not known yet.
+   */
   date?: string
   /** The selected event, as the address spells it. It can be an unknown one. */
   eventId?: string
@@ -34,7 +37,7 @@ export function parseView(url: URL): View {
 
   const linked = url.searchParams.get('date')
   // A date that is broken or older than the first era counts as no date.
-  const date = linked !== null && isDate(linked) && eraAt(linked) ? linked : undefined
+  const date = linked !== null && isDate(linked) && eraAt(linked) ? stepOf(linked) : undefined
   return { language, date: date ?? (eventId ? undefined : DEFAULT_DATE), eventId }
 }
 
@@ -86,8 +89,10 @@ export function openView(): View {
     const next = parseView(currentUrl())
     // The Forward button cannot open the list again.
     if (isListEntry()) window.history.back()
-    // Closing an article keeps the date, also with the Back button.
-    show(next.eventId ? next : { ...next, date: view.date ?? next.date })
+    // Closing an article or a list keeps the date, also with the Back button. The address of the entry can have
+    // an older one.
+    const isOther = next.eventId !== undefined && next.eventId !== view.eventId
+    show(isOther ? next : { ...next, date: view.date ?? next.date })
     writeUrl()
   })
   // The page was loaded again while the list was open.
@@ -117,14 +122,24 @@ export function pickEvent(event: Pick<EventSummary, 'id' | 'start' | 'end'>) {
 
 /** Clears the selection and keeps the date. The Back button does not bring the event back. */
 export function clearEvent() {
+  leaveEvent(view.date ?? DEFAULT_DATE)
+}
+
+/** Opens an era at its first date, without an event. */
+export function openEra({ from }: Era) {
+  if (view.eventId) leaveEvent(from)
+  else setDate(from)
+}
+
+function leaveEvent(date: string) {
   if (!view.eventId) return
   if (isListEntry()) {
     // The entry of the event is the one before.
-    window.addEventListener('popstate', clearEvent, { once: true })
+    window.addEventListener('popstate', () => leaveEvent(date), { once: true })
     closeList()
     return
   }
-  show({ ...view, eventId: undefined, date: view.date ?? DEFAULT_DATE })
+  show({ ...view, eventId: undefined, date })
   // The address before the event is the previous one in the history; `popstate` gives it the date.
   if (wasPicked()) window.history.back()
   else writeUrl()

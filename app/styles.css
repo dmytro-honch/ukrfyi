@@ -11,6 +11,9 @@
   --size-control: 40px;
   /* The width of the design, or less on a narrow window. */
   --article-width: min(500px, 45vw);
+  --size-era-selector: 232px;
+  /* From the bottom of the screen to the top of the date buttons. */
+  --date-bar-top: 80px;
   --font-family: 'Inter Variable', sans-serif;
   --font-size: 12px;
 }
@@ -44,7 +47,8 @@ main {
 
 .messages {
   position: absolute;
-  inset: 10px 10px auto;
+  /* Beside the era selector, and still in the middle of the screen. */
+  inset: 10px calc(var(--size-era-selector) + 20px) auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,6 +83,176 @@ main {
   cursor: pointer;
 }
 
+.era-selector {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  width: var(--size-era-selector);
+}
+
+.era-selector button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.era-selector .era {
+  height: var(--size-control);
+  padding: 0 10px 0 18px;
+  border-radius: var(--radius-control);
+  background: var(--color-control-bg);
+  box-shadow: var(--shadow-control);
+}
+
+.era b {
+  display: block;
+  /* The name is missing while the date is not known yet. */
+  min-height: 15px;
+  color: var(--color-text-strong);
+}
+
+.era .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+
+.era[aria-expanded='true'] .icon {
+  transform: rotate(-90deg);
+}
+
+.era svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.era-selector ul {
+  position: absolute;
+  box-sizing: border-box;
+  width: 330px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 70px);
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  overflow-y: auto;
+  border-radius: var(--radius-control);
+  background: var(--color-control-bg);
+  box-shadow: var(--shadow-control);
+  list-style: none;
+}
+
+.era-selector li + li {
+  border-top: 1px solid var(--color-divider-subtle);
+}
+
+.era-selector li button {
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+.era-selector li button:hover span {
+  text-decoration: underline;
+}
+
+.era-selector li small {
+  color: var(--color-text-muted);
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.era-selector [aria-current='true'] span {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.date-bar {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.date-buttons {
+  position: relative;
+  display: flex;
+  border-radius: var(--radius-control);
+  background: var(--color-control-bg);
+  box-shadow: var(--shadow-control);
+}
+
+.date-buttons button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  /* A held finger must not stop when it moves a little, select text or open a menu. */
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.date-buttons button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.date-buttons button[aria-disabled='true'] .icon {
+  opacity: 0.3;
+}
+
+.selected-date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* The buttons stay in place under the finger while the date changes. */
+  width: 104px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.selected-date output {
+  min-height: 15px;
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.reason {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 220px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--color-divider-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-control-bg);
+  color: var(--color-text-strong);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 .map .maplibregl-ctrl-attrib {
   background: var(--color-panel);
   color: var(--color-text);
@@ -107,6 +281,7 @@ main {
 
 .event-list-popup {
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 0;
 }
@@ -245,8 +420,8 @@ main {
   display: flex;
   flex-direction: column;
   width: var(--article-width);
-  /* The credits of the map stay visible below. */
-  max-height: calc(100% - min(130px, 15vh) - 48px);
+  /* The date buttons and the credits of the map stay visible below. */
+  max-height: calc(100% - min(130px, 15vh) - var(--date-bar-top) - 8px);
   background: var(--color-panel);
   line-height: 1.25;
 }
@@ -357,7 +532,7 @@ main {
 
 .unselect {
   position: absolute;
-  bottom: 40px;
+  bottom: calc(var(--date-bar-top) + 12px);
   /* The middle of the map beside the article. */
   left: calc((100% - var(--article-width)) / 2);
   display: flex;
@@ -372,10 +547,40 @@ main {
 @media (max-width: 767px) {
   main {
     --article-height: 148px;
+    --date-bar-top: 60px;
+  }
+
+  .messages {
+    inset: 62px 10px auto;
+  }
+
+  /* The bar stays below the article and the list of events. */
+  .date-bar {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--date-bar-top);
+    padding-top: 8px;
+    border-top: 1px solid var(--color-divider-subtle);
+    background: var(--color-panel);
+    transform: none;
+  }
+
+  .date-buttons {
+    height: var(--size-control);
+  }
+
+  .map .maplibregl-ctrl-bottom-right {
+    bottom: var(--date-bar-top);
   }
 
   .article {
-    inset: auto 0 0;
+    /* An expanded article covers the messages, which would hide its title. */
+    z-index: 1;
+    inset: auto 0 var(--date-bar-top);
     width: auto;
     height: var(--article-height);
     max-height: none;
@@ -385,7 +590,8 @@ main {
   }
 
   .article.expanded {
-    height: calc(100% - 56px);
+    /* The era selector stays visible above. */
+    height: calc(100% - 56px - var(--date-bar-top));
   }
 
   .article header {
@@ -427,7 +633,7 @@ main {
   }
 
   .unselect {
-    bottom: calc(var(--article-height) + 48px);
+    bottom: calc(var(--article-height) + var(--date-bar-top) + 48px);
     left: 50%;
   }
 
@@ -437,7 +643,7 @@ main {
 
   /* The credits stay visible above the article. */
   .reading .map .maplibregl-ctrl-bottom-right {
-    bottom: var(--article-height);
+    bottom: calc(var(--article-height) + var(--date-bar-top));
   }
 
   /* An expanded article covers the map, and the credits would show through it. */
@@ -447,7 +653,7 @@ main {
 
   .event-list.at-bottom {
     position: absolute;
-    inset: auto 0 0;
+    inset: auto 0 var(--date-bar-top);
     width: auto;
     max-width: none;
     max-height: 50%;
@@ -461,6 +667,17 @@ main {
   }
 
   main:has(.event-list) .map .maplibregl-ctrl-bottom-right {
-    bottom: var(--list-height);
+    bottom: calc(var(--list-height) + var(--date-bar-top));
+  }
+}
+
+/* A turned phone: there is no room for the messages under the era selector. */
+@media (max-width: 767px) and (max-height: 500px) {
+  main {
+    --article-height: 110px;
+  }
+
+  .messages {
+    inset: 10px 10px auto calc(var(--size-era-selector) + 20px);
   }
 }

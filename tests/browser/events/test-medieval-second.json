@@ -1,0 +1,34 @@
+{
+  "id": "test-medieval-second",
+  "types": [
+    "people"
+  ],
+  "start": {
+    "date": "0400"
+  },
+  "end": {
+    "date": "0424"
+  },
+  "title": {
+    "uk": "Тестова подія: Середньовіччя, друга дата",
+    "en": "Test event: Medieval era, second date",
+    "pl": "Wydarzenie testowe: Średniowiecze, druga data"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "0400",
+      "point": [
+        34,
+        48.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

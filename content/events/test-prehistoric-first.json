@@ -1,0 +1,34 @@
+{
+  "id": "test-prehistoric-first",
+  "types": [
+    "science"
+  ],
+  "start": {
+    "date": "-10000"
+  },
+  "end": {
+    "date": "-9001"
+  },
+  "title": {
+    "uk": "Тестова подія: доісторична епоха, перша дата",
+    "en": "Test event: Prehistoric era, first date",
+    "pl": "Wydarzenie testowe: Prehistoria, pierwsza data"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "-10000",
+      "point": [
+        26,
+        49.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

@@ -334,7 +334,8 @@ test.describe('on a phone', () => {
     await openByTap(page)
     await drawn(page)
     const box = (await list(page).boundingBox())!
-    expect([box.x, box.width, box.y + box.height]).toEqual([0, PHONE.width, PHONE.height])
+    const dateBar = (await page.locator('.date-bar').boundingBox())!
+    expect([box.x, box.width, box.y + box.height]).toEqual([0, PHONE.width, dateBar.y])
     const credits = (await page.locator('.maplibregl-ctrl-attrib').boundingBox())!
     expect(credits.y + credits.height).toBeLessThanOrEqual(box.y)
     // The whole icon stays visible.

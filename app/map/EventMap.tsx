@@ -35,11 +35,13 @@ interface Props {
   /** What covers the map while an event is selected. */
   panel: RefObject<HTMLElement | null>
   unselect: RefObject<HTMLElement | null>
+  /** The date buttons at the bottom of the screen. */
+  dateBar: RefObject<HTMLElement | null>
 }
 
 export function EventMap(props: Props) {
-  const { language, events, period, selectedId, articleReady, list, onPick, panel, unselect } =
-    props
+  const { language, events, period, selectedId, articleReady, list, onPick } = props
+  const { panel, unselect, dateBar } = props
   const { t } = useTranslation()
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<Map>(null)
@@ -56,10 +58,14 @@ export function EventMap(props: Props) {
     closeList()
   }
 
-  const covered = useEffectEvent(() => ({
-    right: isPhone ? 0 : (panel.current?.offsetWidth ?? 0),
-    bottom: isPhone ? (panel.current?.offsetHeight ?? 0) : 0,
-  }))
+  const covered = useEffectEvent(() => {
+    const lowest = (isPhone && panel.current) || dateBar.current!
+    const { bottom } = container.current!.getBoundingClientRect()
+    return {
+      right: isPhone ? 0 : (panel.current?.offsetWidth ?? 0),
+      bottom: bottom - lowest.getBoundingClientRect().top,
+    }
+  })
 
   const press = useEffectEvent((target: Target | undefined) => {
     if (!target || !('ids' in target)) {
@@ -122,11 +128,20 @@ export function EventMap(props: Props) {
 
   const selected = events.find(({ id }) => id === selectedId)
   const [longitude, latitude] = (selected && period && shapeAt(selected, period)?.point) ?? []
+  const lastShown = useRef<string>(undefined)
   useEffect(() => {
+    if (!selectedId) lastShown.current = undefined
     if (longitude === undefined || latitude === undefined) return
-    panIntoView(map.current!, [longitude, latitude], panel.current, unselect.current)
+    // The place is unknown while another era loads. When it comes back unchanged, the map stays where it is.
+    const shown = [selectedId, longitude, latitude, articleReady].join()
+    if (shown === lastShown.current) return
+    lastShown.current = shown
+    panIntoView(map.current!, [longitude, latitude], panel.current, [
+      dateBar.current,
+      unselect.current,
+    ])
     // The article gets its height when it is ready, and can cover the point only then.
-  }, [selectedId, longitude, latitude, articleReady, panel, unselect])
+  }, [selectedId, longitude, latitude, articleReady, panel, unselect, dateBar])
 
   useEffect(() => {
     if (!listed) return
@@ -160,10 +175,13 @@ export function EventMap(props: Props) {
 
   const isKept = list !== undefined
   const closeOutside = useEffectEvent(({ target }: MouseEvent) => {
-    // The map tells a click from a drag, so it closes the list itself.
-    const isInside = [listPanel.current, map.current!.getCanvasContainer()].some((element) =>
-      element?.contains(target as Node),
-    )
+    // The map tells a click from a drag, so it closes the list itself. Another date keeps the list while the map
+    // has its icon.
+    const isInside = [
+      listPanel.current,
+      dateBar.current,
+      map.current!.getCanvasContainer(),
+    ].some((element) => element?.contains(target as Node))
     if (!isInside) dismissList()
   })
   useEffect(() => {
@@ -190,7 +208,7 @@ export function EventMap(props: Props) {
       style.setProperty('--list-height', `${bottomPanel.offsetHeight}px`)
       const place = drawn.current!.placeOf(listed)
       const credits = container.current!.querySelector<HTMLElement>('.maplibregl-ctrl-attrib')
-      if (list && place) panIntoView(map.current!, place, bottomPanel, credits)
+      if (list && place) panIntoView(map.current!, place, bottomPanel, [credits])
     }
     // The height of the list also changes when the phone turns.
     const observer = new ResizeObserver(makeRoom)

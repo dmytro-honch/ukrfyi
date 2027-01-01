@@ -1,0 +1,34 @@
+{
+  "id": "test-modern-first",
+  "types": [
+    "economy"
+  ],
+  "start": {
+    "date": "1800"
+  },
+  "end": {
+    "date": "1804"
+  },
+  "title": {
+    "uk": "Тестова подія: новий час, перша дата",
+    "en": "Test event: Modern era, first date",
+    "pl": "Wydarzenie testowe: Nowożytność, pierwsza data"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1800",
+      "point": [
+        30,
+        49.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

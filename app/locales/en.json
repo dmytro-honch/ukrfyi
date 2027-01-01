@@ -22,5 +22,21 @@
   "showMore": "show {{number}} more",
   "closeList": "Close the list",
   "ongoing": "{{from}} – present",
-  "approximate": "c. {{date}}"
+  "approximate": "c. {{date}}",
+  "eventNotAtDate": "This event does not exist at the selected date.",
+  "era": "Era",
+  "era-prehistoric": "Prehistoric",
+  "era-ancient": "Ancient",
+  "era-medieval": "Medieval",
+  "era-early-modern": "Early Modern",
+  "era-modern": "Modern",
+  "era-contemporary": "Contemporary",
+  "date": "Date",
+  "earlierDate": "Earlier date",
+  "laterDate": "Later date",
+  "firstDate": "This is the earliest date on the map.",
+  "lastDate": "This is the latest date on the map.",
+  "beforeEvent": "The selected event does not exist earlier. Unselect it to go on.",
+  "afterEvent": "The selected event does not exist later. Unselect it to go on.",
+  "eventNotLoaded": "The selected event has not loaded yet."
 }

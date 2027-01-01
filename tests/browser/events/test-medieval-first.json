@@ -1,0 +1,34 @@
+{
+  "id": "test-medieval-first",
+  "types": [
+    "military"
+  ],
+  "start": {
+    "date": "0375"
+  },
+  "end": {
+    "date": "0399"
+  },
+  "title": {
+    "uk": "Тестова подія: Середньовіччя, перша дата",
+    "en": "Test event: Medieval era, first date",
+    "pl": "Wydarzenie testowe: Średniowiecze, pierwsza data"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "0375",
+      "point": [
+        28,
+        49.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

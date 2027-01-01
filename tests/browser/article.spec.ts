@@ -252,7 +252,7 @@ for (const [name, viewport] of [
       ['a click on the event', (page: Page) => click(page, CULTURE)],
     ] as const) {
       test(`${way} closes the article, and Back does not open it again`, async ({ page }) => {
-        await page.goto('/uk/?date=1655')
+        await page.goto('/uk/?date=1650')
         await drawn(page, APART)
         await click(page, CULTURE)
         await expect(heading(page)).toHaveText('Тестова подія: культура')
@@ -261,7 +261,7 @@ for (const [name, viewport] of [
         await close(page)
         await expect(article(page)).toHaveCount(0)
         await expect(unselect(page)).toHaveCount(0)
-        await expect(page).toHaveURL('/uk/?date=1655')
+        await expect(page).toHaveURL('/uk/?date=1650')
         await expectAllEvents(page)
         await expect(page).toHaveTitle('Хронологічна карта України')
         await page.goBack()

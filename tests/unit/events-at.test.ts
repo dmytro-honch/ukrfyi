@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { startOf } from '../../shared/dates.ts'
-import { eraAt, selectedPeriod, stepOf } from '../../shared/eras.ts'
+import { eraAt, ERAS, selectedPeriod, stepBeside, stepOf } from '../../shared/eras.ts'
 import { EVENT_COLORS, visibleType } from '../../shared/event-types.ts'
 import { entriesAt, overlaps, shapeAt } from '../../shared/events-at.ts'
 
@@ -106,4 +106,49 @@ describe('the step of a date', () => {
     ['1993-02', '1993'],
     ['-12000', '-10000'], // Older than the first era.
   ])('%s is %s', (date, step) => expect(stepOf(date)).toBe(step))
+})
+
+describe('the step beside a date', () => {
+  const YEAR = 2026
+
+  it.each([
+    ['-10000', '-9000'],
+    ['-0750', '-0650'],
+    ['0375', '0400'],
+    ['1500', '1510'],
+    ['1800', '1805'],
+    ['1991', '1992'],
+    ['-0050', '0050'], // There is no year 0, and steps count by the number of the year.
+    // Across the border of an era.
+    ['-1000', '-0750'],
+    ['0350', '0375'],
+    ['1475', '1500'],
+    ['1790', '1800'],
+    ['1990', '1991'],
+  ])('%s and %s are neighbours', (earlier, later) => {
+    expect(stepBeside(earlier, 1, YEAR)).toBe(later)
+    expect(stepBeside(later, -1, YEAR)).toBe(earlier)
+  })
+
+  it('does not exist before the first era and after the current year', () => {
+    expect(stepBeside('-10000', -1, YEAR)).toBeUndefined()
+    expect(stepBeside('2025', 1, YEAR)).toBe('2026')
+    expect(stepBeside('2026', 1, YEAR)).toBeUndefined()
+  })
+
+  it('leads through every era and back', () => {
+    const walk = (from: string, direction: 1 | -1) => {
+      const dates = [from]
+      for (let next = stepBeside(from, direction, YEAR); next; ) {
+        dates.push(next)
+        next = stepBeside(next, direction, YEAR)
+      }
+      return dates
+    }
+    const forward = walk('-10000', 1)
+    // 10 + 12 + 45 + 30 + 39 steps, and the years from 1991 to 2026.
+    expect(forward).toHaveLength(172)
+    expect(forward).toEqual(expect.arrayContaining(ERAS.map(({ from }) => from)))
+    expect(walk('2026', -1)).toEqual(forward.toReversed())
+  })
 })

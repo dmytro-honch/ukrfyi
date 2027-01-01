@@ -26,5 +26,21 @@
   "showMore": "pokaż jeszcze {{number}}",
   "closeList": "Zamknij listę",
   "ongoing": "{{from}} – obecnie",
-  "approximate": "ok. {{date}}"
+  "approximate": "ok. {{date}}",
+  "eventNotAtDate": "To wydarzenie nie istnieje w wybranej dacie.",
+  "era": "Epoka",
+  "era-prehistoric": "Prehistoria",
+  "era-ancient": "Starożytność",
+  "era-medieval": "Średniowiecze",
+  "era-early-modern": "Wczesna nowożytność",
+  "era-modern": "Nowożytność",
+  "era-contemporary": "Współczesność",
+  "date": "Data",
+  "earlierDate": "Wcześniejsza data",
+  "laterDate": "Późniejsza data",
+  "firstDate": "To najwcześniejsza data na mapie.",
+  "lastDate": "To najpóźniejsza data na mapie.",
+  "beforeEvent": "Wcześniej wybranego wydarzenia jeszcze nie było. Usuń wybór, aby przejść dalej.",
+  "afterEvent": "Później wybranego wydarzenia już nie było. Usuń wybór, aby przejść dalej.",
+  "eventNotLoaded": "Wybrane wydarzenie jeszcze się nie załadowało."
 }

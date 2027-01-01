@@ -1,0 +1,34 @@
+{
+  "id": "test-ancient-second",
+  "types": [
+    "economy"
+  ],
+  "start": {
+    "date": "-0650"
+  },
+  "end": {
+    "date": "-0551"
+  },
+  "title": {
+    "uk": "Тестова подія: антична епоха, друга дата",
+    "en": "Test event: Ancient era, second date",
+    "pl": "Wydarzenie testowe: Starożytność, druga data"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "-0650",
+      "point": [
+        35,
+        48.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}
