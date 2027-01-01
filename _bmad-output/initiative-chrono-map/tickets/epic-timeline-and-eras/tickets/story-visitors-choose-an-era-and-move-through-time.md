@@ -108,7 +108,7 @@ Verify: On `https://ukr.fyi`, each of the six eras opens from the selector, the 
 ## Notes
 
 - The lists of test events in the site's content and in the browser tests are separate; both need the new events.
-- Assumption: choosing the era that is already open only closes the dropdown of the era selector; the date and the selection stay.
+- Decision: 2026-12-31 — choosing the era that is already open only closes the dropdown of the era selector; the date and the selection stay.
 - Decision: 2026-12-31 — holding a button goes on across the border of an era.
 - Decision: 2026-12-31 — at the first step of the first era and at the current year a button is inactive too, with its own explanation.
 - Decision: 2026-12-31 — after the message that an event does not exist at the date, the address no longer names the event, as with an unknown event.

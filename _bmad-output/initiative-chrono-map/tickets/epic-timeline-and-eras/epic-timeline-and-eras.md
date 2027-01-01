@@ -122,6 +122,6 @@ Timeline
 - Decision: 2026-12-31 — holding a button works as in the prototype: a pause of 0.4 seconds, then about 8 steps a second.
 - Decision: 2026-12-31 — names of the eras, in translation resources: Доісторична, Антична, Середньовіччя, Ранній новий час, Новий час, Новітній час; Prehistoric, Ancient, Medieval, Early Modern, Modern, Contemporary; Prehistoria, Starożytność, Średniowiecze, Wczesna nowożytność, Nowożytność, Współczesność.
 - Decision: 2026-12-31 (product owner) — two stories in one lane. The controls come first, because the main risk is whether the map keeps up with a held button.
-- Assumption: choosing the era that is already open only closes the dropdown of the era selector; the date and the selection stay.
+- Decision: 2026-12-31 — choosing the era that is already open only closes the dropdown of the era selector; the date and the selection stay.
 - Decision: 2026-12-31 — holding a button goes on across the border of an era.
 - Decision: 2026-12-31 — at the first step of the first era and at the current year a button is inactive too, with its own explanation.
