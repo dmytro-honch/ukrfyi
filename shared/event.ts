@@ -192,6 +192,7 @@ export interface EventSummary extends Pick<
 /** The article of an event in one language, with what a link to the event needs before its era loads. */
 export interface EventArticle {
   title: string
+  types: EventFile['types']
   start: EventFile['start']
   end?: EventFile['end']
   description: string

@@ -224,12 +224,12 @@ test.describe('on a wide screen', () => {
 
   test('an event in two eras stays open, and the buttons stop at its ends', async ({ page }) => {
     await page.goto('/uk/events/test-two-eras/?date=1475')
-    await expect(article(page)).toContainText('1475')
+    await expect(article(page)).toContainText('1480 – 1520')
     await expect(earlier(page)).toHaveAttribute('aria-disabled', 'true')
     await later(page).click()
     await expect(page).toHaveURL('/uk/events/test-two-eras/?date=1500')
     await expect(selector(page)).toHaveText('Епоха: Ранній новий час')
-    await expect(article(page)).toContainText('1500')
+    await expect(article(page)).toContainText('1480 – 1520')
     await expect.poll(() => eventIds(page)).toEqual(['test-two-eras'])
     await later(page).hover()
     await page.mouse.down()

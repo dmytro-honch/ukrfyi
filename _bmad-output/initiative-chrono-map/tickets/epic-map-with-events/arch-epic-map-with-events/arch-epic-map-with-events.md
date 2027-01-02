@@ -125,11 +125,11 @@ Palette for areas:
 | File | Contents | Loaded |
 |---|---|---|
 | `data/<lang>/eras/<era>.json` | For each event of the era: ID, types, dates, title, area colour and shapes | When the era opens |
-| `data/<lang>/events/<id>.json` | Title, start, end, description, entries, images and sources | When the visitor opens the event |
+| `data/<lang>/events/<id>.json` | Title, types, start, end, description, entries, images and sources | When the visitor opens the event |
 | `<lang>/events/<id>/index.html` | Title and description for link previews; starts the app | When the visitor follows a link |
 | `404.html` | The app without an event | At every address without a file, such as that of an unknown event |
 
-- The article file repeats the title, the start and the end, because a link names no era: without a date the app takes the event's step from this file, and with a date it checks here whether the event exists at it. The date buttons stay within the same dates.
+- The article file repeats the title, the types, the start and the end, because a link names no era: without a date the app takes the event's step from this file, and with a date it checks here whether the event exists at it. The date buttons stay within the same dates. The types give the colour of the selected date and of the span on the timeline.
 - A map-only event has no article file and no page. Its address therefore opens like that of an unknown event.
 - The app knows an unknown event by the 404 answer to its article file. Any other failure shows the retry button.
 

@@ -125,3 +125,5 @@ Timeline
 - Decision: 2026-12-31 — choosing the era that is already open only closes the dropdown of the era selector; the date and the selection stay.
 - Decision: 2026-12-31 — holding a button goes on across the border of an era.
 - Decision: 2026-12-31 — at the first step of the first era and at the current year a button is inactive too, with its own explanation.
+- Decision: 2027-01-02 — the header of an article shows how long the event lasts, and not the selected date. The dates of an entry stay above its text. This replaces the E01 rule that the header shows the selected date.
+- Decision: 2027-01-02 — on the timeline the selected date stands in the row of the other dates. An event of a single year has no length there.

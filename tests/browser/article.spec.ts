@@ -61,6 +61,26 @@ test.describe('on a wide screen', () => {
     })
   }
 
+  test('the header shows how long the event lasts, and the text the dates of its entry', async ({
+    page,
+  }) => {
+    const dates = article(page).locator('header span').first()
+    for (const [date, entry] of [
+      ['1650', '1650 – 1659'],
+      ['1670', undefined],
+    ] as const) {
+      await page.goto(`/uk/events/test-entries/?date=${date}`)
+      await expect(dates).toHaveText('1650 – 1679')
+      const entries = article(page).locator('.article-text h3').filter({ hasText: /^1/ })
+      if (entry) await expect(entries).toHaveText([entry])
+      else await expect(entries).toHaveCount(0)
+    }
+    await page.goto('/uk/events/test-place-second/')
+    await expect(dates).toHaveText('1731')
+    await page.goto('/uk/events/test-later-open/')
+    await expect(dates).toHaveText(/^1700 – дотепер$/)
+  })
+
   test('a neighbouring state and the empty map leave the selection unchanged', async ({ page }) => {
     await page.goto('/uk/?date=1650')
     await drawn(page)
@@ -336,7 +356,7 @@ test.describe('on a phone', () => {
     const expand = page.getByRole('button', { name: 'Розгорнути статтю' })
     const collapse = page.getByRole('button', { name: 'Згорнути статтю' })
     await expand.tap()
-    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.8)
+    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.75)
     await expect(unselect(page)).toBeHidden()
     await article(page).locator('.article-text').evaluate((text) => text.scrollTo(0, 500))
     await collapse.tap()
@@ -345,7 +365,7 @@ test.describe('on a phone', () => {
     await expect(unselect(page)).toBeVisible()
 
     await heading(page).tap()
-    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.8)
+    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.75)
     await heading(page).tap()
     expect(await height(page)).toBe(collapsed)
   })

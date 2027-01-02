@@ -7,7 +7,7 @@ const clamp = (value: number, max: number) => Math.min(Math.max(value, MARGIN), 
 
 /**
  * Moves the map just enough to show a point that is outside the screen, or under a panel (the article
- * or the list of events) or another element at the bottom (the date buttons, the "Unselect" button or the
+ * or the list of events) or another element at the bottom (the timeline, the date buttons, the "Unselect" button or the
  * credits), given from the lowest. A point that is already visible stays where it is.
  */
 export function panIntoView(

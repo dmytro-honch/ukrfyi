@@ -1,17 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { formatDate } from '../shared/dates.ts'
 import { eraAt, selectedPeriod, stepOf, type Era } from '../shared/eras.ts'
-import { isMapOnly } from '../shared/event-types.ts'
+import { EVENT_COLORS, isMapOnly, visibleType } from '../shared/event-types.ts'
 import type { EventArticle, EventSummary } from '../shared/event.ts'
 import { overlaps } from '../shared/events-at.ts'
 import { pageTitle } from '../shared/page-title.ts'
 import { ArticleBody } from './article/ArticleBody.tsx'
 import { ArticlePanel } from './article/ArticlePanel.tsx'
+import { EventDates } from './EventDates.tsx'
 import { LoadError } from './LoadError.tsx'
+import { HIDDEN_TYPES } from './map/event-features.ts'
 import { EventMap } from './map/EventMap.tsx'
 import { DateButtons } from './time/DateButtons.tsx'
 import { EraSelector } from './time/EraSelector.tsx'
+import { Timeline } from './time/Timeline.tsx'
 import { useData } from './useData.ts'
 import { clearEvent, openEra, pickEvent, setDate, useView } from './view.ts'
 
@@ -25,6 +27,7 @@ export function App() {
   const panel = useRef<HTMLElement>(null)
   const unselect = useRef<HTMLButtonElement>(null)
   const dateBar = useRef<HTMLDivElement>(null)
+  const timeline = useRef<HTMLDivElement>(null)
 
   // Without a date there is no era yet: it comes with the article of the linked event.
   const era = date === undefined ? undefined : eraAt(date)
@@ -48,8 +51,11 @@ export function App() {
     [events, period, eventId],
   )
   // The index of the next era can still load, and the article can be missing after a failure.
-  const selected = article.data ?? events.find(({ id }) => id === eventId)
+  // A link can name a neighbouring state, which nobody can select.
+  const selected =
+    article.data ?? events.find(({ id, types }) => id === eventId && !isMapOnly(types))
   const title = selected?.title
+  const type = selected && visibleType(selected.types, HIDDEN_TYPES)
 
   useEffect(() => {
     if (article.status === 'missing') {
@@ -101,7 +107,10 @@ export function App() {
   }
 
   return (
-    <main className={eventId ? 'reading' : undefined}>
+    <main
+      className={eventId ? 'reading' : undefined}
+      style={type && ({ '--color-event': EVENT_COLORS[type] } as CSSProperties)}
+    >
       <EventMap
         language={language}
         events={shown}
@@ -113,12 +122,13 @@ export function App() {
         panel={panel}
         unselect={unselect}
         dateBar={dateBar}
+        timeline={timeline}
       />
       {eventId && (
         <ArticlePanel
           key={eventId}
           title={title}
-          date={date && formatDate(date, language)}
+          dates={selected && <EventDates event={selected} language={language} />}
           loading={article.status === 'loading'}
           onClose={clearEvent}
           panelRef={panel}
@@ -151,6 +161,13 @@ export function App() {
         event={selected}
         onMove={moveTo}
         barRef={dateBar}
+      />
+      <Timeline
+        era={era}
+        date={date}
+        language={language}
+        event={selected}
+        timelineRef={timeline}
       />
     </main>
   )

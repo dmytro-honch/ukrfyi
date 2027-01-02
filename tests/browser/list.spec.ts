@@ -250,7 +250,7 @@ test.describe('on a wide screen', () => {
       [720, 400],
       [60, 400],
       [1380, 400],
-      [1380, 760],
+      [1380, 700],
     ] as const) {
       await putTown(page, x, y)
       await page.mouse.click(x, y)
@@ -269,12 +269,29 @@ test.describe('on a wide screen', () => {
     }
   })
 
+  test('a long list below its icon leaves the timeline free', async ({ page }) => {
+    await openTown(page)
+    await page.setViewportSize({ width: 1000, height: 400 })
+    // The map takes its new size a moment later.
+    await expect
+      .poll(() => page.evaluate(() => window.map!.getCanvas().clientHeight))
+      .toBe(400)
+    // Just too high for the list to stand above.
+    await putTown(page, 300, 165)
+    await page.mouse.click(300, 165)
+    await expect(closeButton(page)).toBeVisible()
+    const box = (await list(page).boundingBox())!
+    expect(box.y).toBeGreaterThan(165)
+    const timeline = (await page.locator('.timeline').boundingBox())!
+    expect(box.y + box.height).toBeLessThanOrEqual(timeline.y)
+  })
+
   test('the list stays on a narrow screen beside an article', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1000 })
     await openTown(page, '/uk/events/test-later-open/?date=1730', TOWN.slice(0, 2))
     const { x: articleLeft } = (await article(page).boundingBox())!
     for (const x of [60, 272, 322]) {
-      for (const y of [120, 500, 900]) {
+      for (const y of [120, 500, 810]) {
         await putTown(page, x, y)
         await page.mouse.click(x, y)
         await expect(closeButton(page)).toBeVisible()
@@ -371,7 +388,8 @@ test.describe('on a phone', () => {
     await openTown(page)
     for (const close of [
       () => closeButton(page).tap(),
-      () => tap(page, EMPTY),
+      // Below the era selector, also after the list moved the map.
+      () => tap(page, [31.5, 50.6]),
       () => tap(page, TOWN_AT),
     ]) {
       await openByTap(page)
@@ -459,7 +477,7 @@ test.describe('on a phone', () => {
     await page.goto('/uk/events/test-later-open/?date=1720')
     await expect(heading(page)).toBeVisible()
     // High on the screen, where nothing covers the text under the icon.
-    await drawn(page, { center: [30.06, 47.4], zoom: 5 })
+    await drawn(page, { center: [30.06, 46.6], zoom: 5 })
     await expect.poll(() => showMore(page)).toHaveLength(1)
     const [more] = await showMore(page)
     const at = await placeOnScreen(page, APART_AT)
