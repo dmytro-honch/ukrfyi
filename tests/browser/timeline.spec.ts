@@ -4,13 +4,14 @@ import { drawn, placeOnScreen, points } from './map-page.ts'
 const WIDE = { width: 1440, height: 800 }
 const PHONE = { width: 360, height: 740 }
 /** From the edges of the screen to the ends of the line. */
-const MARGIN = 14
+const MARGIN = 9
 const WHITE = 'rgb(255, 255, 255)'
 
 const timeline = (page: Page) => page.locator('.timeline')
 const scale = (page: Page) => timeline(page).getByRole('img')
-const date = (page: Page) => timeline(page).locator('b')
-const otherDates = (page: Page) => timeline(page).locator('.other-date')
+const date = (page: Page) => timeline(page).locator('.selected')
+/** All dates under the line, with the selected one. */
+const dates = (page: Page) => timeline(page).locator('.date')
 const crosshair = (page: Page) => timeline(page).locator('.crosshair')
 const span = (page: Page) => timeline(page).locator('.span')
 const article = (page: Page) => page.getByRole('article')
@@ -55,13 +56,13 @@ for (const { language, bce, name } of LANGUAGES) {
           await page.goto(`/${language}/?date=${selected}`)
           await expect(date(page)).toBeVisible()
           await page.evaluate(() => document.fonts.ready)
-          const shown = withoutSpecialSpaces(await otherDates(page).allTextContents())
+          const shown = withoutSpecialSpaces(await dates(page).allTextContents())
           expect([shown[0], shown.at(-1)]).toEqual([text(from), text(to)])
           expect(withoutSpecialSpaces([(await date(page).textContent())!])).toEqual([text(selected)])
           await expect(scale(page)).toHaveAccessibleName(new RegExp(`^${name}: `))
 
           const boxes = await timeline(page)
-            .locator('b, .other-date, .flag')
+            .locator('.date')
             .evaluateAll((elements) =>
               elements.map((element) => {
                 const { left, right, top, bottom } = element.getBoundingClientRect()
@@ -108,13 +109,14 @@ test.describe('on a wide screen', () => {
     await later(page).click()
     await expect(date(page)).toHaveText('1660')
     expect(await middleOf(crosshair(page))).toBeCloseTo(onLine(160 / 300, WIDE.width), 0)
-    expect(await middleOf(date(page))).toBeCloseTo(onLine(160 / 300, WIDE.width), 0)
+    // The date starts at the left edge of its point.
+    expect((await boxOf(date(page))).x).toBeCloseTo(onLine(160 / 300, WIDE.width) - 4, 0)
   })
 
   test('the last era ends at the current year', async ({ page }) => {
     await page.clock.setFixedTime('2030-06-15T12:00:00')
     await page.goto('/uk/events/test-contemporary-second/?date=2030')
-    await expect(otherDates(page).last()).toHaveText('2030')
+    await expect(dates(page).last()).toHaveText('2030')
     expect(await middleOf(crosshair(page))).toBeCloseTo(onLine(1, WIDE.width), 0)
     // The event has no end.
     const { x, width } = await boxOf(span(page))
@@ -128,7 +130,7 @@ test.describe('on a wide screen', () => {
     const colors = async () => [
       await colorOf(output),
       await colorOf(date(page)),
-      await crosshair(page).evaluate((node) => getComputedStyle(node, '::after').borderTopColor),
+      await crosshair(page).evaluate((node) => getComputedStyle(node).fill),
     ]
     await expect(span(page)).toHaveCount(0)
     await expect(timeline(page).locator('.flag')).toHaveCount(2)
@@ -139,9 +141,9 @@ test.describe('on a wide screen', () => {
     await expect(page).toHaveURL('/uk/events/test-entries/?date=1650')
     await expect(span(page)).toHaveCount(1)
     const box = await boxOf(span(page))
-    // 1650 to the end of 1679.
+    // 1650 to 1679.
     expect(box.x).toBeCloseTo(onLine(150 / 300, WIDE.width), 0)
-    expect(box.x + box.width).toBeCloseTo(onLine(180 / 300, WIDE.width), 0)
+    expect(box.x + box.width).toBeCloseTo(onLine(179 / 300, WIDE.width), 0)
     const blue = 'rgb(0, 132, 255)'
     expect((await points(page))['test-entries']).toBe('#0084ff')
     expect(await colors()).toEqual([blue, blue, blue])
@@ -173,10 +175,18 @@ test.describe('on a wide screen', () => {
     expect(box.x).toBeCloseTo(onLine((1480 - 375) / 1125, WIDE.width), 0)
     expect(box.x + box.width).toBeCloseTo(onLine(1, WIDE.width), 0)
     await later(page).click()
-    await expect(otherDates(page).first()).toHaveText('1500')
+    await expect(dates(page).first()).toHaveText('1500')
     box = await boxOf(span(page))
     expect(box.x).toBeCloseTo(onLine(0, WIDE.width), 0)
-    expect(box.x + box.width).toBeCloseTo(onLine(21 / 300, WIDE.width), 0)
+    expect(box.x + box.width).toBeCloseTo(onLine(20 / 300, WIDE.width), 0)
+  })
+
+  test('an event of a single year is a dot, not a line', async ({ page }) => {
+    await page.goto('/uk/events/test-place-second/?date=1730')
+    await expect(span(page)).toHaveCount(1)
+    const { width, height } = await boxOf(span(page))
+    expect([width, height]).toEqual([4, 4])
+    expect(await middleOf(span(page))).toBeCloseTo(onLine(231 / 300, WIDE.width), 0)
   })
 
   test('a neighbouring state never shows on the timeline', async ({ page }) => {
@@ -235,7 +245,7 @@ test.describe('on a phone', () => {
     expect([box.x, box.width, box.y + box.height]).toEqual([0, width, height])
     const above = await boxOf(other)
     expect(above.y + above.height).toBeLessThanOrEqual(box.y)
-    for (const element of [date(page), crosshair(page), otherDates(page).first()]) {
+    for (const element of [date(page), crosshair(page), dates(page).first()]) {
       expect(
         await element.evaluate((node) => {
           const { x, y, width, height } = node.getBoundingClientRect()
@@ -308,9 +318,9 @@ test.describe('on a phone', () => {
   test('the timeline follows a phone that turns', async ({ page }) => {
     await page.goto('/uk/events/test-culture/?date=1650')
     await expect(article(page)).toContainText('Вигадана подія')
-    const count = await otherDates(page).count()
+    const count = await dates(page).count()
     await page.setViewportSize({ width: 740, height: 360 })
-    await expect.poll(() => otherDates(page).count()).toBeGreaterThan(count)
+    await expect.poll(() => dates(page).count()).toBeGreaterThan(count)
     await expectBelow(page, article(page))
   })
 

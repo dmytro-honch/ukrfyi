@@ -256,18 +256,15 @@ main {
   container-type: inline-size;
 }
 
-/* `--at` is a place on the line from 0 to 1. The margins are also in `timeline-scale.ts`. */
+/* `--at` is a place on the line from 0 to 1. The sizes are also in `timeline-scale.ts`. */
 .scale > * {
-  --x: calc(14px + var(--at) * (100cqw - 28px));
+  --x: calc(9px + var(--at) * (100cqw - 18px));
   position: absolute;
   left: 0;
-}
-
-.scale > i {
   translate: var(--x);
 }
 
-.step {
+.scale .dot {
   top: 26px;
   width: 2px;
   height: 2px;
@@ -275,7 +272,7 @@ main {
   background: var(--color-text);
 }
 
-.point {
+.scale .point {
   top: 23px;
   width: 8px;
   height: 8px;
@@ -284,24 +281,21 @@ main {
   background: var(--color-text);
 }
 
-/* A date stands in the middle of its point, but never leaves the screen. */
-.other-date,
-.scale b {
-  --edge: 6px;
-  line-height: 14px;
+/* A date starts at its point. Near the end of the line it moves aside. */
+.scale .date {
+  top: 36px;
+  line-height: 15px;
   white-space: nowrap;
-  translate: clamp(var(--edge), var(--x) - 50%, 100cqw - 100% - var(--edge));
+  translate: clamp(
+    var(--left),
+    var(--x) - 4px,
+    100cqw - 100% - max(var(--right), 5px)
+  );
 }
 
-.other-date {
-  top: 35px;
-}
-
-.scale b {
-  /* Beside the flags. */
-  --edge: 30px;
-  top: 2px;
+.scale .selected {
   color: var(--color-event, var(--color-text-strong));
+  font-weight: 700;
 }
 
 .flag {
@@ -310,7 +304,10 @@ main {
   height: 17px;
   margin-left: -1px;
   background: var(--color-text);
-  clip-path: polygon(0 0, 2px 0, 2px 1px, 12px 6px, 2px 11px, 2px 100%, 0 100%);
+  /* A pole and a triangle beside it. */
+  clip-path: polygon(
+    0 0, 2px 0, 2px 6px, 4px 6px, 4px 1px, 12px 6px, 4px 11px, 4px 6px, 2px 6px, 2px 100%, 0 100%
+  );
 }
 
 .flag.until {
@@ -319,34 +316,40 @@ main {
 }
 
 .span {
-  top: 17px;
-  width: calc(var(--length) * (100cqw - 28px));
+  top: 16px;
+  width: calc(var(--length) * (100cqw - 18px));
   /* A short event in a long era stays visible. */
-  min-width: 3px;
+  min-width: 2px;
   height: 2px;
   border-radius: 1px;
   background: var(--color-event);
 }
 
+/* An event of a single date. */
+.span.moment {
+  top: 15px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+}
+
 .crosshair {
-  --color: var(--color-event, var(--color-text-strong));
   top: 19px;
   width: 16px;
   height: 16px;
   margin-left: -8px;
-  /* Four short lines around a ring. */
-  background:
-    linear-gradient(var(--color), var(--color)) center / 2px 100% no-repeat,
-    linear-gradient(var(--color), var(--color)) center / 100% 2px no-repeat;
+  fill: var(--color-event, var(--color-text-strong));
 }
 
-.crosshair::after {
-  position: absolute;
-  inset: 2px;
-  border: 2px solid var(--color);
-  border-radius: 50%;
-  background: var(--color-control-bg);
-  content: '';
+.crosshair circle {
+  fill: var(--color-control-bg);
+  stroke: var(--color-event, var(--color-text-strong));
+  stroke-width: 2;
+}
+
+.crosshair rect {
+  fill: var(--color-text);
 }
 
 .reason {
