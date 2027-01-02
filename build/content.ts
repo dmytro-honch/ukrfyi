@@ -68,6 +68,7 @@ export const eventsWithArticle = (events: EventFile[]) =>
 const articleOf = (event: EventFile, language: Language): EventArticle => ({
   title: event.title[language],
   start: event.start,
+  end: event.end,
   description: event.description![language],
   entries: event.entries.map((entry) => ({ ...entry, text: entry.text[language] })),
   images: event.images.map((image) => ({ ...image, caption: image.caption[language] })),

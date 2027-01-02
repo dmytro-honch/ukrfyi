@@ -1,0 +1,34 @@
+{
+  "id": "test-ancient-first",
+  "types": [
+    "culture"
+  ],
+  "start": {
+    "date": "-0750"
+  },
+  "end": {
+    "date": "-0651"
+  },
+  "title": {
+    "uk": "Тестова подія: антична епоха, перша дата",
+    "en": "Test event: Ancient era, first date",
+    "pl": "Wydarzenie testowe: Starożytność, pierwsza data"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "-0750",
+      "point": [
+        27,
+        49.5
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}

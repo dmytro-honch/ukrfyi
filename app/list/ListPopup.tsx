@@ -1,5 +1,5 @@
 import type { Map } from 'maplibre-gl'
-import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { EventsOnMap } from '../map/events-on-map.ts'
 
 /** From the middle of a merged icon to its list. */
@@ -24,7 +24,8 @@ export function ListPopup({ map, layer, ids, covered, children }: Props) {
   const popup = useRef<HTMLDivElement>(null)
   const coveredWidth = useEffectEvent(covered)
 
-  useEffect(() => {
+  // Before the browser draws the list: in the corner of the screen it could take a click for a moment.
+  useLayoutEffect(() => {
     const element = popup.current!
     const place = () => {
       const point = layer.placeOf(ids)

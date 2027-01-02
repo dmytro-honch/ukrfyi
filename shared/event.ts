@@ -193,6 +193,7 @@ export interface EventSummary extends Pick<
 export interface EventArticle {
   title: string
   start: EventFile['start']
+  end?: EventFile['end']
   description: string
   entries: { from: string; to: string; text: string }[]
   images: (Omit<EventFile['images'][number], 'caption'> & { caption: string })[]

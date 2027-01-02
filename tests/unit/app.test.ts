@@ -46,7 +46,10 @@ describe('the view in the address', () => {
     ['/', 'early-modern /uk/?date=1650'],
     ['/en/', 'early-modern /en/?date=1650'],
     ['/pl/?date=1700', 'early-modern /pl/?date=1700'],
-    ['/uk/?date=-0800', 'prehistoric /uk/?date=-0800'],
+    ['/uk/?date=-0800', 'prehistoric /uk/?date=-1000'],
+    ['/uk/?date=1655', 'early-modern /uk/?date=1650'],
+    ['/uk/?date=1655-03', 'early-modern /uk/?date=1650'],
+    ['/uk/events/test-event/?date=1655-03-04', 'early-modern /uk/events/test-event/?date=1650'],
     ['/uk/?date=1650&utm_source=test', 'early-modern /uk/?date=1650&utm_source=test'],
     ['/uk/?date=yesterday', 'early-modern /uk/?date=1650'],
     ['/uk/?date=-20000', 'early-modern /uk/?date=1650'],
@@ -60,8 +63,8 @@ describe('the view in the address', () => {
   it.each([
     ['1700', '1640'], // The event ended before the date.
     ['1600', '1640'], // The event starts after the date.
-    ['1645', '1645'], // It exists in the part of the step that the date covers.
-    ['-0800', '1640'],
+    ['1640', '1640'], // It exists in a part of the step.
+    ['-1000', '1640'],
   ])('at %s, picking an event of 1648 and 1649 selects %s', (date, expected) => {
     const event = { id: 'test-event', start: { date: '1648' }, end: { date: '1649' } }
     expect(withEvent({ language: 'uk', date }, event)).toEqual({

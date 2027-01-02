@@ -250,6 +250,7 @@ describe('data files', () => {
     expect(JSON.parse(files.get('data/uk/events/test-event.json')!)).toEqual({
       title: 'Тест',
       start: { date: '1600', approximate: true },
+      end: { date: '1700-05-01' },
       description: 'Тест',
       entries: [{ from: '1650', to: '1654', text: 'Тест' }],
       images: [{ ...image, caption: 'Тест' }],

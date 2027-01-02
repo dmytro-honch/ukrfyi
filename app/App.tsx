@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '../shared/dates.ts'
-import { eraAt, selectedPeriod, stepOf } from '../shared/eras.ts'
+import { eraAt, selectedPeriod, stepOf, type Era } from '../shared/eras.ts'
 import { isMapOnly } from '../shared/event-types.ts'
 import type { EventArticle, EventSummary } from '../shared/event.ts'
 import { overlaps } from '../shared/events-at.ts'
@@ -10,17 +10,21 @@ import { ArticleBody } from './article/ArticleBody.tsx'
 import { ArticlePanel } from './article/ArticlePanel.tsx'
 import { LoadError } from './LoadError.tsx'
 import { EventMap } from './map/EventMap.tsx'
+import { DateButtons } from './time/DateButtons.tsx'
+import { EraSelector } from './time/EraSelector.tsx'
 import { useData } from './useData.ts'
-import { clearEvent, pickEvent, setDate, useView } from './view.ts'
+import { clearEvent, openEra, pickEvent, setDate, useView } from './view.ts'
 
 const NO_EVENTS: EventSummary[] = []
 
 export function App() {
   const { t } = useTranslation()
   const { language, date, eventId, list } = useView()
-  const [unknownEvent, setUnknownEvent] = useState(false)
+  /** Why the event of a link does not show. */
+  const [linkProblem, setLinkProblem] = useState<'unknownEvent' | 'eventNotAtDate'>()
   const panel = useRef<HTMLElement>(null)
   const unselect = useRef<HTMLButtonElement>(null)
+  const dateBar = useRef<HTMLDivElement>(null)
 
   // Without a date there is no era yet: it comes with the article of the linked event.
   const era = date === undefined ? undefined : eraAt(date)
@@ -43,18 +47,25 @@ export function App() {
         : NO_EVENTS,
     [events, period, eventId],
   )
-  const title = article.data?.title ?? events.find(({ id }) => id === eventId)?.title
+  // The index of the next era can still load, and the article can be missing after a failure.
+  const selected = article.data ?? events.find(({ id }) => id === eventId)
+  const title = selected?.title
 
   useEffect(() => {
     if (article.status === 'missing') {
-      setUnknownEvent(true)
+      setLinkProblem('unknownEvent')
+      clearEvent()
+      return
+    }
+    if (article.data && period && !overlaps(article.data, period)) {
+      setLinkProblem('eventNotAtDate')
       clearEvent()
       return
     }
     // The message belongs to one link: any other event ends it.
-    if (eventId) setUnknownEvent(false)
+    if (eventId) setLinkProblem(undefined)
     if (article.data && date === undefined) setDate(stepOf(article.data.start.date))
-  }, [eventId, article.status, article.data, date])
+  }, [eventId, article.status, article.data, date, period])
 
   useEffect(() => {
     // The page of an event has its title before the app knows it.
@@ -73,8 +84,20 @@ export function App() {
   }, [eventId])
 
   const pick = (id: string) => {
-    if (id === eventId) clearEvent()
-    else pickEvent(events.find((event) => event.id === id)!)
+    if (id === eventId) return clearEvent()
+    // The map can still show an icon of the era that the visitor has just left.
+    const event = events.find((item) => item.id === id)
+    if (event) pickEvent(event)
+  }
+
+  // The message of a link is about the date the visitor leaves.
+  const moveTo = (step: string) => {
+    setLinkProblem(undefined)
+    setDate(step)
+  }
+  const chooseEra = (chosen: Era) => {
+    setLinkProblem(undefined)
+    openEra(chosen)
   }
 
   return (
@@ -89,6 +112,7 @@ export function App() {
         onPick={pick}
         panel={panel}
         unselect={unselect}
+        dateBar={dateBar}
       />
       {eventId && (
         <ArticlePanel
@@ -110,15 +134,24 @@ export function App() {
       )}
       <div className="messages">
         {__HAS_TEST_CONTENT__ && <p className="message">{t('testData')}</p>}
-        {unknownEvent && !eventId && (
+        {linkProblem && !eventId && (
           <p className="message" role="alert">
-            {t('unknownEvent')}
+            {t(linkProblem)}
           </p>
         )}
         {(eraEvents.status === 'failed' || eraEvents.status === 'missing') && (
           <LoadError text={t('eraError')} onRetry={eraEvents.retry} />
         )}
       </div>
+      <EraSelector era={era} language={language} onChoose={chooseEra} />
+      <DateButtons
+        date={date}
+        language={language}
+        isSelected={eventId !== undefined}
+        event={selected}
+        onMove={moveTo}
+        barRef={dateBar}
+      />
     </main>
   )
 }

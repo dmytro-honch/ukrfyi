@@ -38,6 +38,26 @@ export function stepOf(date: string): string {
   return textOfYear(yearOf(era.from) + stepsBefore(era, date) * era.step)
 }
 
+/** Where a date moves in time: -1 is earlier, 1 is later. */
+export type Direction = -1 | 1
+
+/**
+ * The step beside a date, also across the border of an era.
+ * There is none before the first era and after the current year.
+ */
+export function stepBeside(date: string, direction: Direction, currentYear: number) {
+  const era = eraAt(date)
+  if (!era) return undefined
+  const year = yearOf(stepOf(date)) + direction * era.step
+  if (year < yearOf(era.from)) {
+    const before = textOfYear(yearOf(era.from) - 1)
+    return eraAt(before) && stepOf(before)
+  }
+  if (era.to !== undefined && year >= yearOf(era.to)) return era.to
+  if (direction > 0 && year > currentYear) return undefined
+  return textOfYear(year)
+}
+
 /**
  * The period a selected date covers: up to the next step of its era.
  * Steps count from the era's start, also when the date lies between two of them.

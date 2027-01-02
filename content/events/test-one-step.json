@@ -1,0 +1,34 @@
+{
+  "id": "test-one-step",
+  "types": [
+    "military"
+  ],
+  "start": {
+    "date": "1750"
+  },
+  "end": {
+    "date": "1759"
+  },
+  "title": {
+    "uk": "Тестова подія: один крок",
+    "en": "Test event: one step",
+    "pl": "Wydarzenie testowe: jeden krok"
+  },
+  "description": {
+    "uk": "Вигадана подія для перевірки сайту.",
+    "en": "A made-up event for testing the site.",
+    "pl": "Zmyślone wydarzenie do testowania strony."
+  },
+  "shapes": [
+    {
+      "from": "1750",
+      "point": [
+        30,
+        50
+      ]
+    }
+  ],
+  "entries": [],
+  "images": [],
+  "sources": []
+}
