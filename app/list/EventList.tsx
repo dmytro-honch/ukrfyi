@@ -1,10 +1,10 @@
 import { useId, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import closeIcon from '../../design/icons/close.svg?raw'
-import { formatDate, formatRange } from '../../shared/dates.ts'
 import { EVENT_COLORS, isMapOnly } from '../../shared/event-types.ts'
 import type { EventSummary } from '../../shared/event.ts'
 import type { Language } from '../../shared/languages.ts'
+import { EventDates } from '../EventDates.tsx'
 import { Icon } from '../Icon.tsx'
 import { TYPE_ICONS } from '../type-icons.ts'
 
@@ -75,22 +75,9 @@ function Row({ event, language }: { event: EventSummary; language: Language }) {
       <span className="name">
         <span>{title}</span>
         <small>
-          <Dates event={event} language={language} />
+          <EventDates event={event} language={language} />
         </small>
       </span>
     </>
   )
-}
-
-function Dates({ event: { start, end }, language }: { event: EventSummary; language: Language }) {
-  const { t } = useTranslation()
-  const text = ({ date, approximate }: EventSummary['start']) => {
-    const formatted = formatDate(date, language)
-    return approximate ? t('approximate', { date: formatted }) : formatted
-  }
-  if (!end) return t('ongoing', { from: text(start) })
-  if (start.approximate || end.approximate) {
-    return start.date === end.date ? text({ ...start, approximate: true }) : `${text(start)} – ${text(end)}`
-  }
-  return formatRange(start.date, end.date, language)
 }

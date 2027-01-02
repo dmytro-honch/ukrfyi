@@ -13,7 +13,7 @@ The story works locally. The check on `https://ukr.fyi` is `NOT VERIFIED`: it ne
 
 ## Verification & AC Proof
 
-On Node 26: `npm run check:content` accepts 54 files, `npm run typecheck` and `npm run build` pass, `npm test`: 252 passed. Browser tests: 150 passed without a retry, against the built site with the real base map. They ran as four parallel shards against one preview server, with the settings of `playwright.config.ts`. In the table, "timeline" is `tests/browser/timeline.spec.ts` and "scale" is `tests/unit/timeline-scale.test.ts`.
+On Node 26: `npm run check:content` accepts 54 files, `npm run typecheck` and `npm run build` pass, `npm test`: 252 passed. Browser tests: 151 passed without a retry, against the built site with the real base map. They ran as four parallel shards against one preview server, with the settings of `playwright.config.ts`. In the table, "timeline" is `tests/browser/timeline.spec.ts` and "scale" is `tests/unit/timeline-scale.test.ts`.
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
@@ -62,6 +62,8 @@ Found by the tests, after the review: on a small turned phone the credits could 
 ## Changes after the maintainer's check
 
 On 2027-01-02 the maintainer asked for the selected date in the lower row, a look closer to Figma, and no length for an event of a single year. This changed the layout of the dates, the dots, the flags, the crosshair and the span. All checks above ran again on the result; the independent review did not cover it. The layout of a turned phone stays as it is until the list of events exists.
+
+Also on 2027-01-02, at the maintainer's request: the header of an article shows how long the event lasts instead of the selected date (`app/EventDates.tsx`, shared with the list of events; tested in `article.spec.ts`). The dates of an entry stay above its text.
 
 ## Left for the maintainer
 

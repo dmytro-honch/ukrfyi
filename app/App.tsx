@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { formatDate } from '../shared/dates.ts'
 import { eraAt, selectedPeriod, stepOf, type Era } from '../shared/eras.ts'
 import { EVENT_COLORS, isMapOnly, visibleType } from '../shared/event-types.ts'
 import type { EventArticle, EventSummary } from '../shared/event.ts'
@@ -8,6 +7,7 @@ import { overlaps } from '../shared/events-at.ts'
 import { pageTitle } from '../shared/page-title.ts'
 import { ArticleBody } from './article/ArticleBody.tsx'
 import { ArticlePanel } from './article/ArticlePanel.tsx'
+import { EventDates } from './EventDates.tsx'
 import { LoadError } from './LoadError.tsx'
 import { HIDDEN_TYPES } from './map/event-features.ts'
 import { EventMap } from './map/EventMap.tsx'
@@ -128,7 +128,7 @@ export function App() {
         <ArticlePanel
           key={eventId}
           title={title}
-          date={date && formatDate(date, language)}
+          dates={selected && <EventDates event={selected} language={language} />}
           loading={article.status === 'loading'}
           onClose={clearEvent}
           panelRef={panel}

@@ -6,7 +6,8 @@ import { Icon } from '../Icon.tsx'
 
 interface Props {
   title?: string
-  date?: string
+  /** How long the event lasts. */
+  dates?: ReactNode
   loading: boolean
   onClose: () => void
   panelRef: Ref<HTMLElement>
@@ -20,7 +21,7 @@ interface Props {
  * only there the style sheet shows the button that expands it and gives `expanded` a meaning.
  */
 export function ArticlePanel(props: Props) {
-  const { title, date, loading, onClose, panelRef, unselectRef, children } = props
+  const { title, dates, loading, onClose, panelRef, unselectRef, children } = props
   const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const titleId = useId()
@@ -38,7 +39,7 @@ export function ArticlePanel(props: Props) {
         <header onClick={() => setExpanded(!expanded)}>
           <div className="article-title">
             <h2 id={titleId}>{title}</h2>
-            <span>{date}</span>
+            <span>{dates}</span>
           </div>
           <button
             type="button"
