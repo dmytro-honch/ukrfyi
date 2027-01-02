@@ -65,9 +65,9 @@ Each fix has a browser test that failed before.
 
 - Not verified: old Safari versions may refuse more than 100 address changes in 30 seconds. The date would go on, and the address could stay behind after a hold of more than about 13 seconds.
 
-## Separate problem, not fixed
+## Separate problem, fixed at the maintainer's request
 
-`list.spec.ts` "the list stays on a narrow screen beside an article" fails at times, also before this story (2 of 15 runs). A new list of events stands in the corner of the screen for a moment before it gets its place, and can take a click there. With `useLayoutEffect` in `app/list/ListPopup.tsx` the test passed 40 of 40 runs; without it 34 of 40.
+`list.spec.ts` "the list stays on a narrow screen beside an article" failed at times, also before this story (2 of 15 runs). A new list of events stood in the corner of the screen for a moment before it got its place, and could take a click there. `app/list/ListPopup.tsx:28` now places the list before the browser draws it. Before the fix 34 of 40 runs passed, after it 40 of 40. All checks above passed again after this change. The independent review did not cover it.
 
 ## Left for the maintainer
 
