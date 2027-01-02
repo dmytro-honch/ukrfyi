@@ -67,6 +67,7 @@ export const eventsWithArticle = (events: EventFile[]) =>
 
 const articleOf = (event: EventFile, language: Language): EventArticle => ({
   title: event.title[language],
+  types: event.types,
   start: event.start,
   end: event.end,
   description: event.description![language],

@@ -32,6 +32,7 @@
   "era-modern": "Modern",
   "era-contemporary": "Contemporary",
   "date": "Date",
+  "timeline": "Timeline",
   "earlierDate": "Earlier date",
   "laterDate": "Later date",
   "firstDate": "This is the earliest date on the map.",

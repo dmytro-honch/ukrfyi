@@ -22,7 +22,7 @@ import {
 } from './merge-events.ts'
 
 // Filters do not exist yet, so no type is hidden.
-const HIDDEN_TYPES: ReadonlySet<EventType> = new Set()
+export const HIDDEN_TYPES: ReadonlySet<EventType> = new Set()
 
 /** What the map knows about a point. */
 export interface PointProperties extends IconShape {

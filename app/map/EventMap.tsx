@@ -37,11 +37,16 @@ interface Props {
   unselect: RefObject<HTMLElement | null>
   /** The date buttons at the bottom of the screen. */
   dateBar: RefObject<HTMLElement | null>
+  /** Below the date buttons, at the very bottom. */
+  timeline: RefObject<HTMLElement | null>
 }
+
+const creditsOf = (container: HTMLElement) =>
+  container.querySelector<HTMLElement>('.maplibregl-ctrl-attrib')
 
 export function EventMap(props: Props) {
   const { language, events, period, selectedId, articleReady, list, onPick } = props
-  const { panel, unselect, dateBar } = props
+  const { panel, unselect, dateBar, timeline } = props
   const { t } = useTranslation()
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<Map>(null)
@@ -90,7 +95,7 @@ export function EventMap(props: Props) {
       container: container.current!,
       style: mapStyle(language),
       bounds: UKRAINE_BOUNDS,
-      fitBoundsOptions: { padding: { top: 56, bottom: 48, left: 16, right: 16 } },
+      fitBoundsOptions: { padding: { top: 56, bottom: 102, left: 16, right: 16 } },
       minZoom: MIN_ZOOM,
       maxZoom: MAX_ZOOM,
       renderWorldCopies: false,
@@ -136,12 +141,22 @@ export function EventMap(props: Props) {
     const shown = [selectedId, longitude, latitude, articleReady].join()
     if (shown === lastShown.current) return
     lastShown.current = shown
-    panIntoView(map.current!, [longitude, latitude], panel.current, [
-      dateBar.current,
-      unselect.current,
-    ])
+    const shownMap = map.current!
+    const showPoint = () =>
+      panIntoView(shownMap, [longitude, latitude], panel.current, [
+        timeline.current,
+        creditsOf(container.current!),
+        dateBar.current,
+        unselect.current,
+      ])
+    showPoint()
+    // The credits are empty until the map loads, and can cover the point only then.
+    shownMap.once('load', showPoint)
+    return () => {
+      shownMap.off('load', showPoint)
+    }
     // The article gets its height when it is ready, and can cover the point only then.
-  }, [selectedId, longitude, latitude, articleReady, panel, unselect, dateBar])
+  }, [selectedId, longitude, latitude, articleReady, panel, unselect, dateBar, timeline])
 
   useEffect(() => {
     if (!listed) return
@@ -176,10 +191,11 @@ export function EventMap(props: Props) {
   const isKept = list !== undefined
   const closeOutside = useEffectEvent(({ target }: MouseEvent) => {
     // The map tells a click from a drag, so it closes the list itself. Another date keeps the list while the map
-    // has its icon.
+    // has its icon, and the timeline takes no clicks at all.
     const isInside = [
       listPanel.current,
       dateBar.current,
+      timeline.current,
       map.current!.getCanvasContainer(),
     ].some((element) => element?.contains(target as Node))
     if (!isInside) dismissList()
@@ -207,8 +223,9 @@ export function EventMap(props: Props) {
       // The credits stay visible above the list.
       style.setProperty('--list-height', `${bottomPanel.offsetHeight}px`)
       const place = drawn.current!.placeOf(listed)
-      const credits = container.current!.querySelector<HTMLElement>('.maplibregl-ctrl-attrib')
-      if (list && place) panIntoView(map.current!, place, bottomPanel, [credits])
+      if (list && place) {
+        panIntoView(map.current!, place, bottomPanel, [creditsOf(container.current!)])
+      }
     }
     // The height of the list also changes when the phone turns.
     const observer = new ResizeObserver(makeRoom)

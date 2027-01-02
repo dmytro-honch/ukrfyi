@@ -1,6 +1,7 @@
 /* Values come from design/figma/tokens/view.css. */
 :root {
   --color-panel: rgb(4 1 10 / 0.9);
+  --color-timeline-bg: rgb(0 0 0 / 0.8);
   --color-control-bg: #000000;
   --color-text-strong: #ffffff;
   --color-text: #cdcdcd;
@@ -12,8 +13,9 @@
   /* The width of the design, or less on a narrow window. */
   --article-width: min(500px, 45vw);
   --size-era-selector: 232px;
+  --size-timeline: 54px;
   /* From the bottom of the screen to the top of the date buttons. */
-  --date-bar-top: 80px;
+  --date-bar-top: calc(var(--size-timeline) + 60px);
   --font-family: 'Inter Variable', sans-serif;
   --font-size: 12px;
 }
@@ -179,7 +181,8 @@ main {
 
 .date-bar {
   position: absolute;
-  bottom: 36px;
+  /* The credits of the map can reach under the buttons. */
+  bottom: calc(var(--size-timeline) + 20px);
   left: 50%;
   transform: translateX(-50%);
 }
@@ -230,8 +233,120 @@ main {
 
 .selected-date output {
   min-height: 15px;
-  color: var(--color-text-strong);
+  /* The colour of the selected event. */
+  color: var(--color-event, var(--color-text-strong));
   font-weight: 700;
+}
+
+.timeline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--size-timeline);
+  background: var(--color-timeline-bg);
+  /* A drag must not select the dates. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scale {
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* `--at` is a place on the line from 0 to 1. The margins are also in `timeline-scale.ts`. */
+.scale > * {
+  --x: calc(14px + var(--at) * (100cqw - 28px));
+  position: absolute;
+  left: 0;
+}
+
+.scale > i {
+  translate: var(--x);
+}
+
+.step {
+  top: 26px;
+  width: 2px;
+  height: 2px;
+  margin-left: -1px;
+  background: var(--color-text);
+}
+
+.point {
+  top: 23px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+/* A date stands in the middle of its point, but never leaves the screen. */
+.other-date,
+.scale b {
+  --edge: 6px;
+  line-height: 14px;
+  white-space: nowrap;
+  translate: clamp(var(--edge), var(--x) - 50%, 100cqw - 100% - var(--edge));
+}
+
+.other-date {
+  top: 35px;
+}
+
+.scale b {
+  /* Beside the flags. */
+  --edge: 30px;
+  top: 2px;
+  color: var(--color-event, var(--color-text-strong));
+}
+
+.flag {
+  top: 3px;
+  width: 12px;
+  height: 17px;
+  margin-left: -1px;
+  background: var(--color-text);
+  clip-path: polygon(0 0, 2px 0, 2px 1px, 12px 6px, 2px 11px, 2px 100%, 0 100%);
+}
+
+.flag.until {
+  margin-left: -11px;
+  scale: -1 1;
+}
+
+.span {
+  top: 17px;
+  width: calc(var(--length) * (100cqw - 28px));
+  /* A short event in a long era stays visible. */
+  min-width: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-event);
+}
+
+.crosshair {
+  --color: var(--color-event, var(--color-text-strong));
+  top: 19px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  /* Four short lines around a ring. */
+  background:
+    linear-gradient(var(--color), var(--color)) center / 2px 100% no-repeat,
+    linear-gradient(var(--color), var(--color)) center / 100% 2px no-repeat;
+}
+
+.crosshair::after {
+  position: absolute;
+  inset: 2px;
+  border: 2px solid var(--color);
+  border-radius: 50%;
+  background: var(--color-control-bg);
+  content: '';
 }
 
 .reason {
@@ -251,6 +366,10 @@ main {
   text-align: center;
   transform: translateX(-50%);
   pointer-events: none;
+}
+
+.map .maplibregl-ctrl-bottom-right {
+  bottom: var(--size-timeline);
 }
 
 .map .maplibregl-ctrl-attrib {
@@ -292,8 +411,8 @@ main {
   flex-direction: column;
   width: 300px;
   max-width: calc(100vw - 16px);
-  /* Either above or below the icon there is always this much room. */
-  max-height: calc(50vh - 36px);
+  /* Either above the icon, or between it and the timeline, there is always this much room. */
+  max-height: calc(50vh - 51px);
   border-radius: var(--radius-control);
   background: var(--color-panel);
   color: var(--color-text);
@@ -547,7 +666,7 @@ main {
 @media (max-width: 767px) {
   main {
     --article-height: 148px;
-    --date-bar-top: 60px;
+    --date-bar-top: calc(var(--size-timeline) + 56px);
   }
 
   .messages {
@@ -557,12 +676,12 @@ main {
   /* The bar stays below the article and the list of events. */
   .date-bar {
     right: 0;
-    bottom: 0;
+    bottom: var(--size-timeline);
     left: 0;
     display: flex;
     justify-content: center;
     box-sizing: border-box;
-    height: var(--date-bar-top);
+    height: calc(var(--date-bar-top) - var(--size-timeline));
     padding-top: 8px;
     border-top: 1px solid var(--color-divider-subtle);
     background: var(--color-panel);
@@ -674,10 +793,25 @@ main {
 /* A turned phone: there is no room for the messages under the era selector. */
 @media (max-width: 767px) and (max-height: 500px) {
   main {
-    --article-height: 110px;
+    --article-height: 84px;
   }
 
   .messages {
     inset: 10px 10px auto calc(var(--size-era-selector) + 20px);
+  }
+
+  /* The icon of the list stays visible above it. */
+  .event-list.at-bottom {
+    max-height: min(50%, calc(100% - var(--date-bar-top) - 110px));
+  }
+}
+
+/* Nor is there room for "Unselect" above the article: it stands beside the date buttons. */
+@media (min-width: 480px) and (max-width: 767px) and (max-height: 500px) {
+  .unselect {
+    z-index: 1;
+    bottom: calc(var(--size-timeline) + 8px);
+    left: 8px;
+    transform: none;
   }
 }

@@ -336,7 +336,7 @@ test.describe('on a phone', () => {
     const expand = page.getByRole('button', { name: 'Розгорнути статтю' })
     const collapse = page.getByRole('button', { name: 'Згорнути статтю' })
     await expand.tap()
-    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.8)
+    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.75)
     await expect(unselect(page)).toBeHidden()
     await article(page).locator('.article-text').evaluate((text) => text.scrollTo(0, 500))
     await collapse.tap()
@@ -345,7 +345,7 @@ test.describe('on a phone', () => {
     await expect(unselect(page)).toBeVisible()
 
     await heading(page).tap()
-    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.8)
+    expect(await height(page)).toBeGreaterThan(PHONE.height * 0.75)
     await heading(page).tap()
     expect(await height(page)).toBe(collapsed)
   })

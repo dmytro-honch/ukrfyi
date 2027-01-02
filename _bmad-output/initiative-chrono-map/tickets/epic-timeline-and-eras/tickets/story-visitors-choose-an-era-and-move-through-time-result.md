@@ -1,7 +1,7 @@
 ---
 title: "Visitors choose an era and move through time"
 ticket: 1
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "8db25f006f22f2be40fc857791910aecfa2269e2"
